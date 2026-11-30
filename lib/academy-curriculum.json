@@ -53,49 +53,6 @@
       "id": "L01",
       "module": 1,
       "position": 1,
-      "title": "What you are building",
-      "slug": "what-you-are-building",
-      "estimated_minutes": 15,
-      "required": true,
-      "objective": "I chose one low-risk workflow with a success measure.",
-      "concept": "A directive explains the job, Claude orchestrates it, and an execution script performs repeatable work. Skills wrap repeatable workflows. The Academy teaches; local Claude runs the work.",
-      "why": "A loan officer needs a repeatable operating system, not another disconnected chat.",
-      "steps": [
-        "Read the three-layer diagram and examples in the course introduction.",
-        "List three repetitive responsibilities (e.g. overdue follow-up, meeting preparation, reporting).",
-        "Select one low-risk first use case and confirm company AI policy."
-      ],
-      "prompt_template": "Interview me about three responsibilities I repeat as a loan officer. For each, identify its inputs, expected output, time spent, and what requires human judgment. Explain how a directive, a skill, and an execution script could work together. Use no real borrower data. Recommend one simple first workflow, with a measurable success criterion.",
-      "expected_files": [],
-      "exercise": "Describe how a daily lead report would flow from SOP to Claude to script. Use three fictional tasks.",
-      "safety": "Never upload loan files, income documents, or credentials. No claim of live access.",
-      "checklist": [
-        {
-          "key": "L01-1",
-          "label": "I can explain the three layers.",
-          "required": true
-        },
-        {
-          "key": "L01-2",
-          "label": "I listed three recurring tasks.",
-          "required": true
-        },
-        {
-          "key": "L01-3",
-          "label": "I chose one low-risk workflow with a success measure.",
-          "required": true
-        }
-      ],
-      "troubleshooting": "No approved Claude account? Complete concept work with examples only; request IT guidance.",
-      "prerequisites": [],
-      "video_url": null,
-      "video_brief": "Record a short original NEO walkthrough demonstrating what you are building with synthetic data; show the checklist verification at the end. Do not display real accounts or credentials. Text lesson is complete without video.",
-      "module_slug": "ai-foundations"
-    },
-    {
-      "id": "L02",
-      "module": 1,
-      "position": 2,
       "title": "Install Visual Studio Code and Claude Code",
       "slug": "install-visual-studio-code-and-claude-code",
       "estimated_minutes": 25,
@@ -145,6 +102,49 @@
       "module_slug": "ai-foundations"
     },
     {
+      "id": "L02",
+      "module": 1,
+      "position": 2,
+      "title": "What you are building",
+      "slug": "what-you-are-building",
+      "estimated_minutes": 15,
+      "required": true,
+      "objective": "I chose one low-risk workflow with a success measure.",
+      "concept": "A directive explains the job, Claude orchestrates it, and an execution script performs repeatable work. Skills wrap repeatable workflows. The Academy teaches; local Claude runs the work.",
+      "why": "A loan officer needs a repeatable operating system, not another disconnected chat.",
+      "steps": [
+        "Read the three-layer diagram and examples in the course introduction.",
+        "List three repetitive responsibilities (e.g. overdue follow-up, meeting preparation, reporting).",
+        "Select one low-risk first use case and confirm company AI policy."
+      ],
+      "prompt_template": "Interview me about three responsibilities I repeat as a loan officer. For each, identify its inputs, expected output, time spent, and what requires human judgment. Explain how a directive, a skill, and an execution script could work together. Use no real borrower data. Recommend one simple first workflow, with a measurable success criterion.",
+      "expected_files": [],
+      "exercise": "Describe how a daily lead report would flow from SOP to Claude to script. Use three fictional tasks.",
+      "safety": "Never upload loan files, income documents, or credentials. No claim of live access.",
+      "checklist": [
+        {
+          "key": "L01-1",
+          "label": "I can explain the three layers.",
+          "required": true
+        },
+        {
+          "key": "L01-2",
+          "label": "I listed three recurring tasks.",
+          "required": true
+        },
+        {
+          "key": "L01-3",
+          "label": "I chose one low-risk workflow with a success measure.",
+          "required": true
+        }
+      ],
+      "troubleshooting": "No approved Claude account? Complete concept work with examples only; request IT guidance.",
+      "prerequisites": [],
+      "video_url": null,
+      "video_brief": "Record a short original NEO walkthrough demonstrating what you are building with synthetic data; show the checklist verification at the end. Do not display real accounts or credentials. Text lesson is complete without video.",
+      "module_slug": "ai-foundations"
+    },
+    {
       "id": "L03",
       "module": 1,
       "position": 3,
@@ -158,7 +158,7 @@
       "steps": [
         "Start a new Claude Code session in VS Code.",
         "Copy the complete prompt below; it begins with the exact phrase from the setup training.",
-        "Review Claude’s proposed Windows-compatible diff and confirm it preserves managed and existing settings.",
+        "Review Claude\u2019s proposed Windows-compatible diff and confirm it preserves managed and existing settings.",
         "Approve only the reviewed configuration. Open a fresh session and inspect loaded settings with supported status/config commands.",
         "Test matching using harmless fixtures or a permission evaluator; do not execute destructive commands."
       ],
@@ -472,7 +472,7 @@
         "config/outlook-memory.md",
         "directives/outlook.md"
       ],
-      "exercise": "Fresh-session prompt: “How do you access my email and calendar? Show three test inbox subjects using the existing integration.”",
+      "exercise": "Fresh-session prompt: \u201cHow do you access my email and calendar? Show three test inbox subjects using the existing integration.\u201d",
       "safety": "Apply only within authorized work projects; blocked route remains blocked.",
       "checklist": [
         {
@@ -576,7 +576,7 @@
         "directives/bntouch.md",
         "directives/connections.md"
       ],
-      "exercise": "Ask “Access my BNTouch CRM using my established method and show three permitted lead records.” Verify browser routing and no changes.",
+      "exercise": "Ask \u201cAccess my BNTouch CRM using my established method and show three permitted lead records.\u201d Verify browser routing and no changes.",
       "safety": "Never save raw session state to Git or the Academy. No unattended sign-in.",
       "checklist": [
         {
@@ -1210,7 +1210,7 @@
         "Assign actual owner, owed-to, due date or unknown, status, last touch and source.",
         "Use a bounded test mail sweep to propose additional commitments; approve each row before adding."
       ],
-      "prompt_template": "Work in my approved NEO AI Operating System folder. Read CLAUDE.md, directives/index.md, compliance.md and connections.md as applicable. Use only approved data; default to synthetic fixtures if live access is unavailable. Preserve existing files and show me proposed changes before saving. Never send communications or change source systems. State missing information and verify the result.\n\nCreate or update directives/commitments.md and an approved local tracker based on templates/commitments.csv. Capture my promises and others’ promises: stable ID, task, owner, owed to, due date (unknown if not stated), status, last touch, source reference, as-of date. Ask me for missing deadlines; do not invent them. Stale threshold: ask me; demo three business days. Done requires delivery evidence, not an acknowledgment. Use approved Classic Outlook inbox/sent read-only for a bounded 30-day sweep in weekly slices, read relevant threads and check if already delivered. Present candidate rows for my approval; add only approved open items and deduplicate. Draft chase previews only on request; never send.",
+      "prompt_template": "Work in my approved NEO AI Operating System folder. Read CLAUDE.md, directives/index.md, compliance.md and connections.md as applicable. Use only approved data; default to synthetic fixtures if live access is unavailable. Preserve existing files and show me proposed changes before saving. Never send communications or change source systems. State missing information and verify the result.\n\nCreate or update directives/commitments.md and an approved local tracker based on templates/commitments.csv. Capture my promises and others\u2019 promises: stable ID, task, owner, owed to, due date (unknown if not stated), status, last touch, source reference, as-of date. Ask me for missing deadlines; do not invent them. Stale threshold: ask me; demo three business days. Done requires delivery evidence, not an acknowledgment. Use approved Classic Outlook inbox/sent read-only for a bounded 30-day sweep in weekly slices, read relevant threads and check if already delivered. Present candidate rows for my approval; add only approved open items and deduplicate. Draft chase previews only on request; never send.",
       "expected_files": [
         "directives/commitments.md",
         "templates/commitments.csv",
@@ -1309,7 +1309,7 @@
         "Review top three priorities, meetings, overdue and waiting items.",
         "Correct prioritization rules and approve changes."
       ],
-      "prompt_template": "Work in my approved NEO AI Operating System folder. Read CLAUDE.md, directives/index.md, compliance.md and connections.md as applicable. Use only approved data; default to synthetic fixtures if live access is unavailable. Preserve existing files and show me proposed changes before saving. Never send communications or change source systems. State missing information and verify the result.\n\nRun or install .claude/skills/morning-brief/SKILL.md. Use approved Classic Outlook calendar and recent inbox/sent, established BNTouch browser for follow-up status, and my commitments tracker. If any source unavailable, show it explicitly and use demo only. Lead with three priorities and reasons: deadlines, blockers, urgent customer commitments; then today’s meetings, overdue oldest first, due within two business days, stale/waiting, and eligible follow-up review. Never treat missing data as zero. Provide source references and as-of time. Draft chase previews only if asked. Ask me whether priorities are right and propose improvements. Never send or change records.",
+      "prompt_template": "Work in my approved NEO AI Operating System folder. Read CLAUDE.md, directives/index.md, compliance.md and connections.md as applicable. Use only approved data; default to synthetic fixtures if live access is unavailable. Preserve existing files and show me proposed changes before saving. Never send communications or change source systems. State missing information and verify the result.\n\nRun or install .claude/skills/morning-brief/SKILL.md. Use approved Classic Outlook calendar and recent inbox/sent, established BNTouch browser for follow-up status, and my commitments tracker. If any source unavailable, show it explicitly and use demo only. Lead with three priorities and reasons: deadlines, blockers, urgent customer commitments; then today\u2019s meetings, overdue oldest first, due within two business days, stale/waiting, and eligible follow-up review. Never treat missing data as zero. Provide source references and as-of time. Draft chase previews only if asked. Ask me whether priorities are right and propose improvements. Never send or change records.",
       "expected_files": [
         ".claude/skills/morning-brief/SKILL.md",
         "directives/commitments.md"
@@ -1400,7 +1400,7 @@
       "estimated_minutes": 20,
       "required": true,
       "objective": "I selected a daily/weekly rhythm.",
-      "concept": "Close the loop by summarizing actual work and identifying tomorrow’s priorities.",
+      "concept": "Close the loop by summarizing actual work and identifying tomorrow\u2019s priorities.",
       "why": "Create accountability without extra reporting effort.",
       "steps": [
         "Review morning brief and approved activity sources.",
@@ -1505,7 +1505,7 @@
         "Build a fact-check table and identify unsupported statements, disclosures and review needs.",
         "Revise without inventing terms; submit via approved human review process."
       ],
-      "prompt_template": "Work in my approved NEO AI Operating System folder. Read CLAUDE.md, directives/index.md, compliance.md and connections.md as applicable. Use only approved data; default to synthetic fixtures if live access is unavailable. Preserve existing files and show me proposed changes before saving. Never send communications or change source systems. State missing information and verify the result.\n\nReview directives/compliance.md and mortgage-programs.md. Audit this fictional marketing claim: “Everyone qualifies for 100% financing and will save $500 per month.” Identify unsupported guarantees, qualification/rate/savings issues, misleading wording and needed review. Build a table: claim, exact source/date, calculation if applicable, match, uncertainty, correction, review owner. Use only approved sources; mark unverified and remove or flag. Check fair lending/fair housing, appropriate disclosures, privacy, consent, company advertising and referral rules. Do not give legal advice or independently declare compliance. Produce a safer education-only draft for human/compliance review, never publish.",
+      "prompt_template": "Work in my approved NEO AI Operating System folder. Read CLAUDE.md, directives/index.md, compliance.md and connections.md as applicable. Use only approved data; default to synthetic fixtures if live access is unavailable. Preserve existing files and show me proposed changes before saving. Never send communications or change source systems. State missing information and verify the result.\n\nReview directives/compliance.md and mortgage-programs.md. Audit this fictional marketing claim: \u201cEveryone qualifies for 100% financing and will save $500 per month.\u201d Identify unsupported guarantees, qualification/rate/savings issues, misleading wording and needed review. Build a table: claim, exact source/date, calculation if applicable, match, uncertainty, correction, review owner. Use only approved sources; mark unverified and remove or flag. Check fair lending/fair housing, appropriate disclosures, privacy, consent, company advertising and referral rules. Do not give legal advice or independently declare compliance. Produce a safer education-only draft for human/compliance review, never publish.",
       "expected_files": [
         "directives/compliance.md",
         "directives/mortgage-programs.md"
@@ -2046,7 +2046,7 @@
         "Specify inputs, output, constraints, errors and success criteria.",
         "Build SKILL.md and test on at least three examples."
       ],
-      "prompt_template": "Work in my approved NEO AI Operating System folder. Read CLAUDE.md, directives/index.md, compliance.md and connections.md as applicable. Use only approved data; default to synthetic fixtures if live access is unavailable. Preserve existing files and show me proposed changes before saving. Never send communications or change source systems. State missing information and verify the result.\n\nUse directives/skills.md and .claude/skills/skill-builder/SKILL.md. Interview me about recurring duties; for each estimate frequency, minutes, similarity (1–5), risk and approved sources. Rank by estimated weekly time saved, favor low-risk, repeatable work. Choose one task with me. Write “I give it X and get Y,” define inputs, workflow, outputs, error handling, allowed actions and stop conditions. Create or merge the relevant directive and .claude/skills/<approved-slug>/SKILL.md with valid front matter; explicit invocation for action-oriented tasks. Reuse existing scripts. Test three synthetic examples, including missing data and blocked action. Propose memory rule reminding me on the third repetition; show exact wording before saving. No external writes or sends.",
+      "prompt_template": "Work in my approved NEO AI Operating System folder. Read CLAUDE.md, directives/index.md, compliance.md and connections.md as applicable. Use only approved data; default to synthetic fixtures if live access is unavailable. Preserve existing files and show me proposed changes before saving. Never send communications or change source systems. State missing information and verify the result.\n\nUse directives/skills.md and .claude/skills/skill-builder/SKILL.md. Interview me about recurring duties; for each estimate frequency, minutes, similarity (1\u20135), risk and approved sources. Rank by estimated weekly time saved, favor low-risk, repeatable work. Choose one task with me. Write \u201cI give it X and get Y,\u201d define inputs, workflow, outputs, error handling, allowed actions and stop conditions. Create or merge the relevant directive and .claude/skills/<approved-slug>/SKILL.md with valid front matter; explicit invocation for action-oriented tasks. Reuse existing scripts. Test three synthetic examples, including missing data and blocked action. Propose memory rule reminding me on the third repetition; show exact wording before saving. No external writes or sends.",
       "expected_files": [
         "directives/skills.md",
         ".claude/skills/skill-builder/SKILL.md"

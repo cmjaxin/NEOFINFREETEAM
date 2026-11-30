@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-import { getLesson, getModule, getPrevNext, getLessonsForModule } from '@/lib/academy'
+import { getLesson, getModule, getPrevNext, lessons } from '@/lib/academy'
 import LessonClient from './LessonClient'
 
 export default async function LessonPage({ params }: { params: Promise<{ module: string; lesson: string }> }) {
@@ -11,7 +11,11 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
   if (!lesson || !mod) notFound()
 
   const { prev, next } = getPrevNext(lesson)
-  const moduleLessons = getLessonsForModule(moduleSlug)
+
+  // Global step number across all lessons sorted by module+position
+  const allSorted = [...lessons].sort((a, b) => a.module !== b.module ? a.module - b.module : a.position - b.position)
+  const stepNumber = allSorted.findIndex(l => l.id === lesson.id) + 1
+  const totalSteps = allSorted.length
 
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -23,22 +27,15 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
     .eq('lesson_id', lesson.id)
     .single()
 
-  const { data: allProgress } = await supabase
-    .from('academy_progress')
-    .select('lesson_id, status')
-    .eq('user_id', user!.id)
-
-  const completedIds = new Set((allProgress ?? []).filter(r => r.status === 'completed').map(r => r.lesson_id))
-
   return (
     <LessonClient
       lesson={lesson}
       mod={mod}
-      moduleLessons={moduleLessons}
       prev={prev ?? null}
       next={next ?? null}
+      stepNumber={stepNumber}
+      totalSteps={totalSteps}
       initialProgress={progressRow ?? null}
-      completedIds={[...completedIds]}
       userId={user!.id}
     />
   )
