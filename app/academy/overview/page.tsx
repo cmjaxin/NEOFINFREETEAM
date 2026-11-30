@@ -36,7 +36,7 @@ export default async function OverviewPage() {
         <div style={{ height: '100%', background: C.cyan, width: `${pct}%` }} />
       </div>
 
-      <div style={{ maxWidth: 680, margin: '0 auto', padding: '40px 24px' }}>
+      <div style={{ maxWidth: 720, margin: '0 auto', padding: '48px 32px', boxSizing: 'border-box' as const }}>
         <h1 style={{ fontSize: 26, fontWeight: 800, color: C.navy, marginBottom: 6 }}>All Steps</h1>
         <p style={{ fontSize: 14, color: C.muted, marginBottom: 36 }}>{doneCount} of {totalSteps} complete · {pct}%</p>
 

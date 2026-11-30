@@ -123,7 +123,27 @@ export default function LessonClient({ lesson, mod, next, prev, stepNumber, tota
 
         {/* Title */}
         <h1 style={{ fontSize: 30, fontWeight: 800, color: C.navy, margin: '0 0 8px', lineHeight: 1.2 }}>{lesson.title}</h1>
-        <div style={{ fontSize: 13, color: C.muted, marginBottom: 36 }}>~{lesson.estimated_minutes} min</div>
+        <div style={{ fontSize: 13, color: C.muted, marginBottom: stepNumber === 1 ? 20 : 36 }}>~{lesson.estimated_minutes} min</div>
+
+        {/* Step 1 special notice */}
+        {stepNumber === 1 && (
+          <div style={{ marginBottom: 28, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE', borderRadius: 10, padding: '14px 18px', display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+              <span style={{ fontSize: 20, flexShrink: 0 }}>👋</span>
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#1D4ED8', marginBottom: 3 }}>Colin will walk you through this step</div>
+                <div style={{ fontSize: 13, color: '#1E40AF', lineHeight: 1.5 }}>Setup is done together. Reach out to Colin before getting started — he'll guide you through the install and make sure everything is configured correctly.</div>
+              </div>
+            </div>
+            <div style={{ background: '#FFF7ED', border: '1.5px solid #FED7AA', borderRadius: 10, padding: '14px 18px', display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+              <span style={{ fontSize: 20, flexShrink: 0 }}>💻</span>
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#C2410C', marginBottom: 3 }}>Use a non-company computer</div>
+                <div style={{ fontSize: 13, color: '#7C2D12', lineHeight: 1.5 }}>This must be installed on a personal or approved non-company device — not your work laptop. Colin will provide one if needed.</div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Why it matters */}
         <div style={{ background: C.white, border: `1px solid ${C.border}`, borderLeft: `4px solid ${C.cyan}`, borderRadius: '0 10px 10px 0', padding: '16px 20px', marginBottom: 32 }}>
