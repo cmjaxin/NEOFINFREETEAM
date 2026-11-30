@@ -1,0 +1,45 @@
+import { notFound } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
+import { getLesson, getModule, getPrevNext, getLessonsForModule } from '@/lib/academy'
+import LessonClient from './LessonClient'
+
+export default async function LessonPage({ params }: { params: Promise<{ module: string; lesson: string }> }) {
+  const { module: moduleSlug, lesson: lessonSlug } = await params
+
+  const lesson = getLesson(moduleSlug, lessonSlug)
+  const mod = getModule(moduleSlug)
+  if (!lesson || !mod) notFound()
+
+  const { prev, next } = getPrevNext(lesson)
+  const moduleLessons = getLessonsForModule(moduleSlug)
+
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  const { data: progressRow } = await supabase
+    .from('academy_progress')
+    .select('status, checklist')
+    .eq('user_id', user!.id)
+    .eq('lesson_id', lesson.id)
+    .single()
+
+  const { data: allProgress } = await supabase
+    .from('academy_progress')
+    .select('lesson_id, status')
+    .eq('user_id', user!.id)
+
+  const completedIds = new Set((allProgress ?? []).filter(r => r.status === 'completed').map(r => r.lesson_id))
+
+  return (
+    <LessonClient
+      lesson={lesson}
+      mod={mod}
+      moduleLessons={moduleLessons}
+      prev={prev ?? null}
+      next={next ?? null}
+      initialProgress={progressRow ?? null}
+      completedIds={[...completedIds]}
+      userId={user!.id}
+    />
+  )
+}
