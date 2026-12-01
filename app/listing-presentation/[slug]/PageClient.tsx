@@ -837,7 +837,7 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
                     </div>
                   </div>
                 ) : null}
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', alignItems: 'stretch' }}>
                   {page.rate_scenarios.map((s: any, i: number) => {
                     const cards = getYearCards(s)
                     const hasBuydown = s.buydown_rate !== s.market_rate
@@ -846,7 +846,7 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
                     const totalMonths = termYears * 12
                     const buydownYears = cards.length - 1
                     return (
-                      <div key={i} style={{ borderTop: i > 0 ? `2px solid ${C.border}` : 'none' }}>
+                      <div key={i} style={{ borderLeft: i > 0 ? `2px solid ${C.border}` : 'none', display: 'flex', flexDirection: 'column' }}>
                         <div style={{ background: C.navy, padding: '20px 24px' }}>
                           <div style={{ fontSize: 13, fontWeight: 800, color: C.accent, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: hasBuydown ? 20 : 0 }}>
                             {hasBuydown ? cleanLabel(s.label) : 'Illustrative Comparison Rate'}
@@ -887,7 +887,7 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
                             </div>
                           )}
                         </div>
-                        <div style={{ padding: '20px 24px', background: '#fff' }}>
+                        <div style={{ padding: '20px 24px', background: '#fff', flex: 1 }}>
                           <div style={{ fontSize: 11, fontWeight: 700, color: C.muted, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12 }}>Estimated total monthly housing</div>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 10 }}>
                             {cards.map((card, ci) => {

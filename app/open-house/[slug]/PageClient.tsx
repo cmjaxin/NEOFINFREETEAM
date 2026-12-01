@@ -761,7 +761,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
                     </div>
                   </div>
                 ) : null}
-                <div style={{ display: 'grid', gridTemplateColumns: `repeat(${page.rate_scenarios.length}, 1fr)`, alignItems: 'stretch' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', alignItems: 'stretch' }}>
                   {page.rate_scenarios.map((s: any, i: number) => {
                     const cards = getYearCards(s)
                     const hasBuydown = s.buydown_rate !== s.market_rate
