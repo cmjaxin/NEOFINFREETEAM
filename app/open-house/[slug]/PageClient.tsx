@@ -761,7 +761,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
                     </div>
                   </div>
                 ) : null}
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: `repeat(${page.rate_scenarios.length}, 1fr)`, alignItems: 'stretch' }}>
                   {page.rate_scenarios.map((s: any, i: number) => {
                     const cards = getYearCards(s)
                     const hasBuydown = s.buydown_rate !== s.market_rate
@@ -770,7 +770,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
                     const totalMonths = termYears * 12
                     const buydownYears = cards.length - 1
                     return (
-                      <div key={i} style={{ borderTop: i > 0 ? `2px solid ${C.border}` : 'none' }}>
+                      <div key={i} style={{ borderLeft: i > 0 ? `2px solid ${C.border}` : 'none', display: 'flex', flexDirection: 'column' }}>
 
                         {/* Navy header with scenario label + rate stats */}
                         <div style={{ background: C.navy, padding: '20px 24px' }}>
@@ -819,7 +819,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
                         </div>
 
                         {/* Year payment cards */}
-                        <div style={{ padding: '20px 24px', background: '#fff' }}>
+                        <div style={{ padding: '20px 24px', background: '#fff', flex: 1 }}>
                           <div style={{ fontSize: 11, fontWeight: 700, color: C.muted, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12 }}>Estimated total monthly housing</div>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 10 }}>
                             {cards.map((card, ci) => {
