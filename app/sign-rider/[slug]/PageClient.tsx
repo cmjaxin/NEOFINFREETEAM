@@ -261,7 +261,7 @@ export default function SignRiderPage({ slug }: { slug: string }) {
                       {/* Navy header */}
                       <div style={{ background: C.navy, padding: '20px 24px' }}>
                         <div style={{ fontSize: 13, fontWeight: 800, color: C.accent, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: hasBuydown ? 20 : 0 }}>
-                          {hasBuydown ? cleanLabel(s.label) : 'Illustrative Comparison Rate'}
+                          {hasBuydown ? cleanLabel(s.label) : 'Market Rate'}
                         </div>
                         {hasBuydown && (
                           <div style={{ display: 'flex', gap: 0, flexWrap: 'wrap' }}>

@@ -775,7 +775,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
                         {/* Navy header with scenario label + rate stats */}
                         <div style={{ background: C.navy, padding: '20px 24px' }}>
                           <div style={{ fontSize: 13, fontWeight: 800, color: C.accent, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: hasBuydown ? 20 : 0 }}>
-                            {hasBuydown ? cleanLabel(s.label) : 'Illustrative Comparison Rate'}
+                            {hasBuydown ? cleanLabel(s.label) : 'Market Rate'}
                           </div>
 
                           {hasBuydown && (
