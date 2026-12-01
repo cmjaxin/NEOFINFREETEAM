@@ -57,12 +57,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
     { id: 'templates' as const,   label: 'Templates' },
   ]
 
-  const PROPERTIES_BETA: string[] = [
-    'colin.jenson@neohomeloans.com',
-    'skyler.ford@neohomeloans.com',
-    // add testers here before full rollout
-  ]
-  const canProperties = isAdmin || PROPERTIES_BETA.includes(profile?.email?.toLowerCase() ?? '')
+  const canProperties = true
 
   const advisorNavItems = [
     ...((profile?.can_production  ?? true)  ? [{ id: 'production' as const, label: 'Production' }] : []),
