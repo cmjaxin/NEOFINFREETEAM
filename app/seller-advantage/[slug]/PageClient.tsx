@@ -35,7 +35,7 @@ const ACCENT = '#5BCBF5'
 const WHITE = '#fff'
 
 function fmt(n: number) { return '$' + Math.round(n).toLocaleString() }
-function fmtRate(n: number) { return n.toFixed(3).replace(/\.?0+$/, '') + '%' }
+function fmtRate(n: number) { return n.toFixed(3) + '%' }
 
 export default function PageClient({ slug }: { slug: string }) {
   const [page, setPage] = useState<PageData | null>(null)
