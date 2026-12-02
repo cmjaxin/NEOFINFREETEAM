@@ -79,12 +79,11 @@ function ContactSection({ page }: { page: PageData }) {
 
         {/* Section label */}
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: ACCENT, marginBottom: 12 }}>Work With Us</div>
           <h2 style={{ fontSize: 'clamp(24px,4vw,38px)', fontWeight: 900, color: WHITE, margin: 0, letterSpacing: '-0.03em' }}>
             Ready to See Your Numbers?
           </h2>
           <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 15, margin: '12px auto 0', maxWidth: 480, lineHeight: 1.7 }}>
-            We&apos;ll show you exactly how a lender-paid 1/0 buydown changes your payment — for your specific home, loan type, and profile.
+            Contact us to see how you can qualify for below market interest rates.
           </p>
         </div>
 
