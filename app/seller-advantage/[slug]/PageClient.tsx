@@ -394,7 +394,13 @@ export default function PageClient({ slug }: { slug: string }) {
           </div>
 
           {/* CTA below cards */}
-          <div style={{ textAlign: 'center', marginTop: 28 }}>
+          <div style={{ textAlign: 'center', marginTop: 36 }}>
+            <div style={{ fontSize: 'clamp(22px,3vw,32px)', fontWeight: 900, color: WHITE, letterSpacing: '-0.02em', marginBottom: 10 }}>
+              Ready to See Your Numbers?
+            </div>
+            <div style={{ fontSize: 15, color: 'rgba(255,255,255,0.6)', marginBottom: 24, maxWidth: 420, margin: '0 auto 24px' }}>
+              Contact us to see how you can qualify for below market interest rates.
+            </div>
             <a href="#contact"
               style={{ display: 'inline-block', background: ACCENT, color: NAVY, fontWeight: 800, fontSize: 16, padding: '14px 40px', borderRadius: 10, textDecoration: 'none', letterSpacing: '-0.01em', boxShadow: `0 4px 24px ${ACCENT}44` }}>
               Show Me My Options →
