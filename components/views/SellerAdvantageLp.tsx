@@ -20,6 +20,13 @@ interface SAScenario {
   payment: number
 }
 
+interface SAScenarioDraft {
+  header: string
+  rate: string
+  apr: string
+  payment: string
+}
+
 interface SAPage {
   id: string
   slug: string
@@ -69,7 +76,9 @@ export default function SellerAdvantageLp() {
   const [salesPrice, setSalesPrice] = useState('545000')
   const [quoteDate, setQuoteDate] = useState(new Date().toISOString().slice(0, 10))
   const [subheadline, setSubheadline] = useState('')
-  const [scenarios, setScenarios] = useState<SAScenario[]>(DEFAULT_SCENARIOS)
+  const [drafts, setDrafts] = useState<SAScenarioDraft[]>(
+    DEFAULT_SCENARIOS.map(s => ({ header: s.header, rate: String(s.rate), apr: String(s.apr), payment: String(s.payment) }))
+  )
 
   useEffect(() => {
     if (!profile?.id) return
@@ -83,20 +92,28 @@ export default function SellerAdvantageLp() {
           setSalesPrice(String(data.sales_price ?? 545000))
           setQuoteDate(data.quote_date ?? new Date().toISOString().slice(0, 10))
           setSubheadline((data as any).subheadline ?? '')
-          setScenarios((data.scenarios as SAScenario[]) ?? DEFAULT_SCENARIOS)
+          const loaded: SAScenario[] = (data.scenarios as SAScenario[]) ?? DEFAULT_SCENARIOS
+          setDrafts(loaded.map(s => ({ header: s.header, rate: String(s.rate), apr: String(s.apr), payment: String(s.payment) })))
         }
         setLoading(false)
       })
   }, [profile?.id, supabase])
 
-  function updateScenario(i: number, field: keyof SAScenario, value: string) {
-    setScenarios(prev => prev.map((s, idx) => idx === i ? { ...s, [field]: field === 'header' ? value : parseFloat(value) || 0 } : s))
+  function updateDraft(i: number, field: keyof SAScenarioDraft, value: string) {
+    setDrafts(prev => prev.map((s, idx) => idx === i ? { ...s, [field]: value } : s))
   }
 
   async function save() {
     if (!profile) return
     setSaving(true)
     setMsg('')
+
+    const scenarios: SAScenario[] = drafts.map(d => ({
+      header: d.header,
+      rate: parseFloat(d.rate) || 0,
+      apr: parseFloat(d.apr) || 0,
+      payment: parseFloat(d.payment) || 0,
+    }))
 
     const slug = page?.slug ?? 'sa-' + slugify(profile.full_name || profile.email || profile.id)
     const payload = {
@@ -164,16 +181,16 @@ export default function SellerAdvantageLp() {
       </div>
 
       {/* Scenarios */}
-      {scenarios.map((s, i) => (
+      {drafts.map((s, i) => (
         <div key={i} style={{ background: C.white, borderRadius: 12, border: `1px solid ${C.border}`, padding: 20, marginBottom: 12 }}>
           <div style={{ fontWeight: 700, fontSize: 14, color: C.navy, marginBottom: 14, paddingBottom: 8, borderBottom: `1px solid ${C.border}` }}>
             Scenario {i + 1}
           </div>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <Field label="Column Header" value={s.header} onChange={v => updateScenario(i, 'header', v)} />
-            <Field label="Interest Rate (%)" value={String(s.rate)} onChange={v => updateScenario(i, 'rate', v)} half placeholder="6.75" />
-            <Field label="APR (%)" value={String(s.apr)} onChange={v => updateScenario(i, 'apr', v)} half placeholder="7.463" />
-            <Field label="Total Monthly Payment ($)" value={String(s.payment)} onChange={v => updateScenario(i, 'payment', v)} half placeholder="4103" note="Full monthly payment (P&I + MI + taxes)" />
+            <Field label="Column Header" value={s.header} onChange={v => updateDraft(i, 'header', v)} />
+            <Field label="Interest Rate (%)" value={s.rate} onChange={v => updateDraft(i, 'rate', v)} half placeholder="6.75" />
+            <Field label="APR (%)" value={s.apr} onChange={v => updateDraft(i, 'apr', v)} half placeholder="7.463" />
+            <Field label="Total Monthly Payment ($)" value={s.payment} onChange={v => updateDraft(i, 'payment', v)} half placeholder="4103" note="Full monthly payment (P&I + MI + taxes)" />
           </div>
         </div>
       ))}
