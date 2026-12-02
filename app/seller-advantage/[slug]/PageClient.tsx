@@ -26,6 +26,7 @@ interface PageData {
   schedule_url: string | null
   apply_url: string | null
   bntouch_user_id: string | null
+  subheadline: string | null
 }
 
 const NAVY = '#0A2540'
@@ -314,9 +315,11 @@ export default function PageClient({ slug }: { slug: string }) {
             Love the House.<br />
             <span style={{ color: ACCENT }}>Not the Monthly Payment?</span>
           </h1>
-          <p className="sa-sub" style={{ color: 'rgba(255,255,255,0.6)', margin: '0 auto 20px', maxWidth: 520, lineHeight: 1.65 }}>
-            A lender-paid 1/0 buydown could reduce your first-year payment by hundreds of dollars — no seller contribution required.
-          </p>
+          {page.subheadline && (
+            <p className="sa-sub" style={{ color: 'rgba(255,255,255,0.6)', margin: '0 auto 20px', maxWidth: 520, lineHeight: 1.65 }}>
+              {page.subheadline}
+            </p>
+          )}
 
           {page.sales_price > 0 && (
             <div className="sa-price-pill" style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 12, marginBottom: 20 }}>
@@ -396,51 +399,6 @@ export default function PageClient({ slug }: { slug: string }) {
               style={{ display: 'inline-block', background: ACCENT, color: NAVY, fontWeight: 800, fontSize: 16, padding: '14px 40px', borderRadius: 10, textDecoration: 'none', letterSpacing: '-0.01em', boxShadow: `0 4px 24px ${ACCENT}44` }}>
               Show Me My Options →
             </a>
-          </div>
-        </div>
-      </div>
-
-      {/* ── What Is the Seller Advantage Program? ── */}
-      <div style={{ background: WHITE, padding: '64px 24px' }}>
-        <div style={{ maxWidth: 820, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 52 }}>
-            <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: ACCENT, marginBottom: 12 }}>How It Works</div>
-            <h2 style={{ fontSize: 'clamp(26px,4vw,42px)', fontWeight: 900, color: NAVY, margin: 0, letterSpacing: '-0.03em' }}>What Is a Lender-Paid 1/0 Buydown?</h2>
-          </div>
-
-          <div className="sa-how-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', marginBottom: 52 }}>
-            <div style={{ background: '#F8FAFC', borderRadius: 16, padding: '28px 28px', border: '1px solid #E2E8F0' }}>
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: NAVY, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, marginBottom: 18 }}>🏷️</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, color: NAVY, margin: '0 0 10px', letterSpacing: '-0.01em' }}>A Lender-Paid Rate Reduction</h3>
-              <p style={{ fontSize: 14, color: '#64748B', lineHeight: 1.75, margin: 0 }}>
-                NEO covers the cost of a 1/0 buydown at closing — reducing your interest rate by 1% for the first year of your loan. No seller contribution required. It&apos;s a financing incentive built into your loan, not a negotiation tactic.
-              </p>
-            </div>
-            <div style={{ background: '#F8FAFC', borderRadius: 16, padding: '28px 28px', border: '1px solid #E2E8F0' }}>
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: NAVY, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, marginBottom: 18 }}>👥</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, color: NAVY, margin: '0 0 10px', letterSpacing: '-0.01em' }}>More Buyers Can Qualify</h3>
-              <p style={{ fontSize: 14, color: '#64748B', lineHeight: 1.75, margin: 0 }}>
-                A lower first-year rate means a lower monthly payment — and that lower payment can re-qualify buyers who were priced out at the current market rate. The seller doesn&apos;t need to contribute anything; NEO handles it.
-              </p>
-            </div>
-          </div>
-
-          {/* How the math works */}
-          <div className="sa-steps-box" style={{ background: NAVY, borderRadius: 16 }}>
-            <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: ACCENT, marginBottom: 16 }}>The Simple Version</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              {[
-                { step: '01', text: 'You purchase a home using NEO Home Loans financing — no special negotiation or seller contribution required.' },
-                { step: '02', text: 'NEO covers the cost of a 1/0 buydown, reducing your interest rate by 1% for your entire first year.' },
-                { step: '03', text: 'Your first-year payment drops — potentially by hundreds of dollars — without changing your purchase price or loan terms.' },
-                { step: '04', text: 'In year two, your rate adjusts to the note rate for the remaining life of the loan.' },
-              ].map(({ step, text }) => (
-                <div key={step} style={{ display: 'flex', gap: 20, alignItems: 'flex-start' }}>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: 'rgba(91,203,245,0.3)', lineHeight: 1, flexShrink: 0, fontVariantNumeric: 'tabular-nums', minWidth: 36 }}>{step}</div>
-                  <div style={{ fontSize: 15, color: 'rgba(255,255,255,0.75)', lineHeight: 1.65, paddingTop: 4 }}>{text}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 // SQL: alter table seller_advantage_pages enable row level security;
 // SQL: create policy "owner full access" on seller_advantage_pages for all using (auth.uid() = created_by) with check (auth.uid() = created_by);
 // SQL: create policy "public read" on seller_advantage_pages for select using (true);
+// SQL: alter table seller_advantage_pages add column if not exists subheadline text;
 'use client'
 import { useState, useEffect } from 'react'
 import { useApp } from '@/lib/appContext'
@@ -67,6 +68,7 @@ export default function SellerAdvantageLp() {
 
   const [salesPrice, setSalesPrice] = useState('545000')
   const [quoteDate, setQuoteDate] = useState(new Date().toISOString().slice(0, 10))
+  const [subheadline, setSubheadline] = useState('')
   const [scenarios, setScenarios] = useState<SAScenario[]>(DEFAULT_SCENARIOS)
 
   useEffect(() => {
@@ -80,6 +82,7 @@ export default function SellerAdvantageLp() {
           setPage(data as SAPage)
           setSalesPrice(String(data.sales_price ?? 545000))
           setQuoteDate(data.quote_date ?? new Date().toISOString().slice(0, 10))
+          setSubheadline((data as any).subheadline ?? '')
           setScenarios((data.scenarios as SAScenario[]) ?? DEFAULT_SCENARIOS)
         }
         setLoading(false)
@@ -101,6 +104,7 @@ export default function SellerAdvantageLp() {
       slug,
       sales_price: parseFloat(salesPrice.replace(/,/g, '')) || 0,
       quote_date: quoteDate,
+      subheadline: subheadline.trim() || null,
       scenarios,
       updated_at: new Date().toISOString(),
     }
@@ -145,6 +149,17 @@ export default function SellerAdvantageLp() {
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <Field label="Sales Price" value={salesPrice} onChange={setSalesPrice} half placeholder="545000" note="Used in the page header and disclaimer" />
           <Field label="Quote Date" value={quoteDate} onChange={setQuoteDate} half type="date" note="Displayed as 'Rates quoted as of…'" />
+          <div style={{ flex: '1 1 100%' }}>
+            <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: C.dim, marginBottom: 5, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Hero Subheadline</label>
+            <textarea
+              value={subheadline}
+              onChange={e => setSubheadline(e.target.value)}
+              placeholder="e.g. A lender-paid buydown could reduce your first-year payment — no seller contribution required."
+              rows={3}
+              style={{ width: '100%', border: `1.5px solid ${C.border}`, borderRadius: 8, padding: '10px 12px', fontSize: 13.5, color: C.text, background: '#fff', resize: 'vertical', boxSizing: 'border-box' as const, fontFamily: 'inherit' }}
+            />
+            <div style={{ fontSize: 11, color: C.muted, marginTop: 3 }}>Shown below the hero headline. Leave blank to hide.</div>
+          </div>
         </div>
       </div>
 
