@@ -151,8 +151,8 @@ html,body{width:8.5in;height:11in;overflow:hidden;font-family:'Arial',Helvetica,
   <div class="hero-content">
     <div class="hero-address"><div class="hero-street">${p.address}</div>${location ? `<div class="hero-city">${location}</div>` : ''}</div>
     <div class="hero-logo">
-      ${p.partner_logo ? `<img class="partner-logo" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" /><div class="logo-sep"></div>` : ''}
       <img class="neo-logo" src="${NEO_BIG_LOGO}" alt="NEO Home Loans" />
+      ${p.partner_logo ? `<div class="logo-sep"></div><img class="partner-logo" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" />` : ''}
     </div>
   </div>
 </div>
@@ -264,8 +264,8 @@ html,body{width:8.5in;height:11in;overflow:hidden;font-family:'Arial',Helvetica,
       <div class="photo-top">
         <div class="oh-badge">Open House</div>
         <div class="photo-logos">
-          ${p.partner_logo ? `<img class="partner-logo" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" /><div class="logo-sep"></div>` : ''}
           <img class="neo-logo" src="${NEO_BIG_LOGO}" alt="NEO Home Loans" />
+          ${p.partner_logo ? `<div class="logo-sep"></div><img class="partner-logo" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" />` : ''}
         </div>
       </div>
       <div class="photo-bottom">
@@ -388,9 +388,8 @@ html,body{width:8.5in;height:11in;overflow:hidden;font-family:'Arial',Helvetica,
     <div class="hero-top">
       <div class="oh-badge">Open House</div>
       <div class="hero-logos">
-        ${p.partner_logo ? `<img class="partner-logo" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" />` : ''}
-        ${p.partner_logo ? `<div class="sep"></div>` : ''}
         <img class="neo-logo" src="${NEO_BIG_LOGO}" alt="NEO Home Loans" />
+        ${p.partner_logo ? `<div class="sep"></div><img class="partner-logo" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" />` : ''}
       </div>
     </div>
     <div class="hero-bottom">
@@ -509,8 +508,8 @@ html,body{width:8.5in;height:11in;overflow:hidden;font-family:'Arial',Helvetica,
   <div class="top-header">
     <div class="th-oh">Open House</div>
     <div class="th-logo">
-      ${p.partner_logo ? `<img class="partner-img" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" /><div class="th-logo-sep"></div>` : ''}
       <img class="neo-img" src="${NEO_WHITE_LOGO}" alt="NEO Home Loans" />
+      ${p.partner_logo ? `<div class="th-logo-sep"></div><img class="partner-img" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" />` : ''}
     </div>
   </div>
   <div class="hero">
@@ -540,8 +539,8 @@ html,body{width:8.5in;height:11in;overflow:hidden;font-family:'Arial',Helvetica,
     ${p.advisor_name ? `<div class="cb-person">${p.advisor_photo ? `<img class="cb-photo" src="${p.advisor_photo}" alt="${p.advisor_name}" />` : `<div class="cb-init">${(p.advisor_name[0]??'?').toUpperCase()}</div>`}<div class="cb-info"><div class="cb-name">${p.advisor_name}</div><div class="cb-role">${p.advisor_title||'Mortgage Advisor'}</div><div class="cb-detail">${[advisorNmls, p.advisor_email, p.advisor_phone].filter(Boolean).join('<br>')}</div></div></div>` : ''}
     ${(p.advisor_name && p.partner_name) ? '<div class="cb-sep"></div>' : ''}
     <div class="cb-center">
-      ${p.partner_logo ? `<img class="partner-logo" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" /><div class="cb-center-sep"></div>` : ''}
       <img class="neo-logo" src="${NEO_WHITE_LOGO}" alt="NEO Home Loans" />
+      ${p.partner_logo ? `<div class="cb-center-sep"></div><img class="partner-logo" src="${p.partner_logo}" alt="Partner" style="-webkit-print-color-adjust:exact;print-color-adjust:exact;" />` : ''}
     </div>
     ${(p.advisor_name && p.partner_name) ? '<div class="cb-sep"></div>' : ''}
     ${p.partner_name ? `<div class="cb-person-right"><div class="cb-info-right"><div class="cb-name">${p.partner_name}</div><div class="cb-role">${p.partner_title||'Listing Agent'}</div><div class="cb-detail">${[partnerNmls, p.partner_email, p.partner_phone].filter(Boolean).join('<br>')}</div></div>${p.partner_photo ? `<img class="cb-photo" src="${p.partner_photo}" alt="${p.partner_name}" />` : `<div class="cb-init">${(p.partner_name[0]??'?').toUpperCase()}</div>`}</div>` : ''}
