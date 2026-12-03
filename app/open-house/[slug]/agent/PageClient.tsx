@@ -844,9 +844,7 @@ function socialSquareBold(p: PageData, edits: Record<string,string>) {
 *{box-sizing:border-box;margin:0;padding:0}@page{size:1080px 1080px;margin:0}
 html,body{width:1080px;height:1080px;overflow:hidden;background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:1080px;height:1080px;position:relative}
-.bg{position:absolute;inset:0}
-.bg img{width:100%;height:100%;object-fit:cover;display:block}
-.bg-fallback{width:100%;height:100%;background:linear-gradient(135deg,${NEO},#0d3060)}
+.bg{position:absolute;inset:0;background:${hero?`url('${hero}') center/cover no-repeat`:`linear-gradient(135deg,${NEO},#0d3060)`}}
 .overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.05) 30%,rgba(0,0,0,0.75) 65%,rgba(0,0,0,0.97) 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .top{position:absolute;top:0;left:0;right:0;padding:50px 54px;display:flex;align-items:center;justify-content:space-between}
 .top-badge{background:${BADGE};color:#000;font-family:'Montserrat',sans-serif;font-size:17px;font-weight:900;letter-spacing:0.18em;text-transform:uppercase;padding:11px 28px;border-radius:99px}
@@ -869,7 +867,7 @@ html,body{width:1080px;height:1080px;overflow:hidden;background:#000;-webkit-pri
 .b-agent-detail{font-family:'Montserrat',sans-serif;font-size:15px;color:rgba(255,255,255,0.5);margin-top:3px}
 </style></head><body>
 <div class="page">
-  <div class="bg">${hero?`<img src="${hero}" alt="" />`:`<div class="bg-fallback"></div>`}</div>
+  <div class="bg"></div>
   <div class="overlay"></div>
   <div class="top">
     <div class="top-badge">${headline}</div>
@@ -1329,8 +1327,31 @@ const SOCIALS = [
   },
 ]
 
+// Fetch an external image and return a data URI so html2canvas can render it without CORS issues
+async function toDataUri(src: string): Promise<string> {
+  if (!src || src.startsWith('data:')) return src
+  try {
+    const res = await fetch(`/api/proxy-image?url=${encodeURIComponent(src)}`)
+    if (!res.ok) return src
+    const blob = await res.blob()
+    return await new Promise<string>(resolve => {
+      const r = new FileReader()
+      r.onload = () => resolve(r.result as string)
+      r.readAsDataURL(blob)
+    })
+  } catch { return src }
+}
+
 // Wraps social HTML in a download-as-PNG page using html2canvas from CDN (blob tabs have no CSP)
-function openSocialBlob(html: string, filename: string) {
+async function openSocialBlob(html: string, filename: string, imageUrls: string[] = []) {
+  // Pre-fetch all external images as data URIs so html2canvas can render them
+  let processedHtml = html.replace(/<script>window\.onload=function\(\)\{window\.print\(\)\}<\/script>/g,'')
+  for (const url of imageUrls) {
+    if (!url) continue
+    const dataUri = await toDataUri(url)
+    if (dataUri !== url) processedHtml = processedHtml.split(url).join(dataUri)
+  }
+
   const wrapper = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>
 <style>*{margin:0;padding:0;box-sizing:border-box}body{background:#1a1a1a;display:flex;flex-direction:column;align-items:center;padding:32px 24px;gap:20px;font-family:system-ui,sans-serif}
@@ -1339,7 +1360,7 @@ function openSocialBlob(html: string, filename: string) {
 #wrap{display:inline-block;}</style></head><body>
 <button class="dl-btn" onclick="dl()">⬇ Download PNG</button>
 <div class="hint">Or right-click the image below → Save Image As</div>
-<div id="wrap">${html.replace(/<script>window\.onload=function\(\)\{window\.print\(\)\}<\/script>/g,'')}</div>
+<div id="wrap">${processedHtml}</div>
 <script>
 function dl(){
   html2canvas(document.getElementById('wrap'),{scale:1,useCORS:true,allowTaint:true,logging:false}).then(c=>{
@@ -1697,7 +1718,15 @@ export default function AgentPageClient({ slug }: { slug: string }) {
                       <button
                         onClick={() => {
                           const address = [page.address, page.city].filter(Boolean).join('-').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase()
-                          openSocialBlob(s.gen(page, finalEdits), `${s.key}-${address}`)
+                          const imageUrls = [
+                            ...(page.photos ?? []),
+                            page.partner_logo,
+                            page.advisor_photo,
+                            page.partner_photo,
+                            NEO_WHITE_LOGO,
+                            NEO_BIG_LOGO,
+                          ].filter(Boolean) as string[]
+                          openSocialBlob(s.gen(page, finalEdits), `${s.key}-${address}`, imageUrls)
                         }}
                         style={{ marginTop: 'auto', width: '100%', padding: '11px 0', background: C.navy, color: '#fff', border: 'none', borderRadius: 8, fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>
                         ⬇ Download PNG
