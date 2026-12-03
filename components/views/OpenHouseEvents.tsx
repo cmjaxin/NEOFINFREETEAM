@@ -92,7 +92,7 @@ function openFlyer(page: OHEPage) {
   const photos = page.photos ?? []
   const hero = photos[0] ?? ''
   const small = [photos[1] ?? '', photos[2] ?? '', photos[3] ?? '']
-  const desc = (page.description ?? '').slice(0, 900)
+  const desc = (page.description ?? '').slice(0, 1000)
   const price = page.list_price ? fmtPrice(page.list_price) : ''
   const location = [page.city, page.state, page.zip].filter(Boolean).join(', ')
   const advisorNmls = page.advisor_nmls ? `NMLS# ${page.advisor_nmls}` : ''
@@ -462,7 +462,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
         ...(data.sqft      != null  ? { sqft:        String(data.sqft) }             : {}),
         ...(data.lot_size  ? { lot_size:    data.lot_size }                          : {}),
         ...(data.year_built != null ? { year_built:  String(data.year_built) }       : {}),
-        ...(data.description ? { description: data.description.slice(0, 900) }      : {}),
+        ...(data.description ? { description: data.description.slice(0, 1000) }      : {}),
         ...(data.photos?.length > 0 ? { photos: data.photos }                        : {}),
       }))
       if (data.partial && data.hint) {
@@ -749,14 +749,14 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
             <div style={{ marginTop: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 5 }}>
                 <label style={{ fontSize: 11.5, fontWeight: 700, color: C.dim, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Description</label>
-                <span style={{ fontSize: 11, color: form.description.length > 900 ? C.red : C.muted }}>{form.description.length} / 900</span>
+                <span style={{ fontSize: 11, color: form.description.length > 1000 ? C.red : C.muted }}>{form.description.length} / 1000</span>
               </div>
               <textarea
                 placeholder="Describe the property…"
                 value={form.description}
-                onChange={e => set('description', e.target.value.slice(0, 900))}
+                onChange={e => set('description', e.target.value.slice(0, 1000))}
                 rows={3}
-                style={{ width: '100%', padding: '9px 12px', border: `1px solid ${form.description.length >= 900 ? C.red : C.border}`, borderRadius: 8, fontSize: 14, color: C.text, outline: 'none', background: C.white, resize: 'vertical' }}
+                style={{ width: '100%', padding: '9px 12px', border: `1px solid ${form.description.length >= 1000 ? C.red : C.border}`, borderRadius: 8, fontSize: 14, color: C.text, outline: 'none', background: C.white, resize: 'vertical' }}
               />
             </div>
           </section>
