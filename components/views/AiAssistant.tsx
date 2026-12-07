@@ -1,5 +1,5 @@
 'use client'
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { useApp } from '@/lib/appContext'
 
 const C = {
@@ -9,11 +9,7 @@ const C = {
 }
 
 interface Assistant {
-  id: string
-  label: string
-  icon: string
-  description: string
-  starters: string[]
+  id: string; label: string; icon: string; description: string; starters: string[]
 }
 
 const ASSISTANTS: Assistant[] = [
@@ -31,22 +27,16 @@ const ASSISTANTS: Assistant[] = [
   },
 ]
 
-interface Message {
-  role: 'user' | 'assistant'
-  content: string
-}
+interface Message { role: 'user' | 'assistant'; content: string }
+interface ConvSummary { id: string; title: string; assistant_id: string; updated_at: string }
 
 function TypingDots() {
   return (
     <div style={{ display: 'flex', gap: 4, alignItems: 'center', padding: '4px 0' }}>
       {[0, 1, 2].map(i => (
-        <div key={i} style={{
-          width: 7, height: 7, borderRadius: '50%', background: C.muted,
-          animation: 'bounce 1.2s infinite',
-          animationDelay: `${i * 0.2}s`,
-        }} />
+        <div key={i} style={{ width: 7, height: 7, borderRadius: '50%', background: C.muted, animation: 'bounce 1.2s infinite', animationDelay: `${i * 0.2}s` }} />
       ))}
-      <style>{`@keyframes bounce { 0%,80%,100%{transform:scale(0.6);opacity:0.4} 40%{transform:scale(1);opacity:1} }`}</style>
+      <style>{`@keyframes bounce{0%,80%,100%{transform:scale(0.6);opacity:0.4}40%{transform:scale(1);opacity:1}}`}</style>
     </div>
   )
 }
@@ -56,21 +46,16 @@ function MessageBubble({ msg }: { msg: Message }) {
   return (
     <div style={{ display: 'flex', justifyContent: isUser ? 'flex-end' : 'flex-start', marginBottom: 12 }}>
       {!isUser && (
-        <div style={{ width: 32, height: 32, borderRadius: '50%', background: C.navy, color: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 800, flexShrink: 0, marginRight: 10, marginTop: 2 }}>
-          AI
-        </div>
+        <div style={{ width: 32, height: 32, borderRadius: '50%', background: C.navy, color: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 800, flexShrink: 0, marginRight: 10, marginTop: 2 }}>AI</div>
       )}
       <div style={{
-        maxWidth: '75%',
-        padding: '12px 16px',
+        maxWidth: '75%', padding: '12px 16px',
         borderRadius: isUser ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
         background: isUser ? C.navy : C.white,
         color: isUser ? '#fff' : C.text,
-        fontSize: 14,
-        lineHeight: 1.65,
+        fontSize: 14, lineHeight: 1.65,
         border: isUser ? 'none' : `1px solid ${C.border}`,
-        whiteSpace: 'pre-wrap',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+        whiteSpace: 'pre-wrap', boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
       }}>
         {msg.content}
       </div>
@@ -78,10 +63,32 @@ function MessageBubble({ msg }: { msg: Message }) {
   )
 }
 
+function groupByDate(convs: ConvSummary[]) {
+  const today = new Date(); today.setHours(0, 0, 0, 0)
+  const yesterday = new Date(today); yesterday.setDate(yesterday.getDate() - 1)
+  const weekAgo = new Date(today); weekAgo.setDate(weekAgo.getDate() - 7)
+  const groups: { label: string; items: ConvSummary[] }[] = [
+    { label: 'Today', items: [] },
+    { label: 'Yesterday', items: [] },
+    { label: 'Last 7 days', items: [] },
+    { label: 'Older', items: [] },
+  ]
+  for (const c of convs) {
+    const d = new Date(c.updated_at); d.setHours(0, 0, 0, 0)
+    if (d >= today) groups[0].items.push(c)
+    else if (d >= yesterday) groups[1].items.push(c)
+    else if (d >= weekAgo) groups[2].items.push(c)
+    else groups[3].items.push(c)
+  }
+  return groups.filter(g => g.items.length > 0)
+}
+
 export default function AiAssistant() {
   const { supabase, profile } = useApp()
+  const isAdmin = profile?.role === 'admin'
   const [activeTab, setActiveTab] = useState(ASSISTANTS[0].id)
-  const [messages, setMessages] = useState<Record<string, Message[]>>({})
+  const [messages, setMessages] = useState<Message[]>([])
+  const [conversationId, setConversationId] = useState<string | null>(null)
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [transcript, setTranscript] = useState<string | null>(null)
@@ -92,16 +99,48 @@ export default function AiAssistant() {
   const [docContent, setDocContent] = useState('')
   const [uploadingDoc, setUploadingDoc] = useState(false)
   const [docMsg, setDocMsg] = useState('')
+  const [conversations, setConversations] = useState<ConvSummary[]>([])
+  const [convLoading, setConvLoading] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const docFileRef = useRef<HTMLInputElement>(null)
 
   const assistant = ASSISTANTS.find(a => a.id === activeTab)!
-  const threadMessages = messages[activeTab] ?? []
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, loading])
+  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages, loading])
+
+  const loadConversations = useCallback(async () => {
+    setConvLoading(true)
+    const res = await fetch(`/api/ai-conversations?assistantId=${activeTab}`)
+    if (res.ok) setConversations(await res.json())
+    setConvLoading(false)
+  }, [activeTab])
+
+  useEffect(() => { loadConversations() }, [loadConversations])
+
+  async function loadConversation(id: string) {
+    const res = await fetch(`/api/ai-conversations?id=${id}`)
+    if (!res.ok) return
+    const data = await res.json()
+    setMessages((data.messages as Message[]) ?? [])
+    setConversationId(id)
+    setShowDocs(false)
+  }
+
+  function newChat() {
+    setMessages([])
+    setConversationId(null)
+    setTranscript(null)
+    setTranscriptName(null)
+    setShowDocs(false)
+  }
+
+  async function deleteConversation(id: string, e: React.MouseEvent) {
+    e.stopPropagation()
+    await fetch(`/api/ai-conversations?id=${id}`, { method: 'DELETE' })
+    if (conversationId === id) newChat()
+    loadConversations()
+  }
 
   async function loadDocs() {
     const res = await fetch(`/api/ai-documents?assistantId=${activeTab}`)
@@ -116,32 +155,32 @@ export default function AiAssistant() {
     setInput('')
 
     const userMsg: Message = { role: 'user', content }
-    const prevMsgs = messages[activeTab] ?? []
-    const nextMsgs = [...prevMsgs, userMsg]
-    setMessages(m => ({ ...m, [activeTab]: nextMsgs }))
+    const nextMsgs = [...messages, userMsg]
+    setMessages(nextMsgs)
     setLoading(true)
 
     try {
       const res = await fetch('/api/ai-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          assistantId: activeTab,
-          messages: nextMsgs,
-          transcript,
-        }),
+        body: JSON.stringify({ assistantId: activeTab, messages: nextMsgs, transcript, conversationId }),
       })
       const data = await res.json()
       if (data.reply) {
-        setMessages(m => ({ ...m, [activeTab]: [...nextMsgs, { role: 'assistant', content: data.reply }] }))
-        // Clear transcript after first use
+        setMessages([...nextMsgs, { role: 'assistant', content: data.reply }])
+        if (data.conversationId && !conversationId) {
+          setConversationId(data.conversationId)
+          loadConversations()
+        } else if (conversationId) {
+          loadConversations()
+        }
         setTranscript(null)
         setTranscriptName(null)
       } else {
-        setMessages(m => ({ ...m, [activeTab]: [...nextMsgs, { role: 'assistant', content: `Error: ${data.error ?? 'Something went wrong'}` }] }))
+        setMessages([...nextMsgs, { role: 'assistant', content: `Error: ${data.error ?? 'Something went wrong'}` }])
       }
-    } catch (e: any) {
-      setMessages(m => ({ ...m, [activeTab]: [...nextMsgs, { role: 'assistant', content: 'Connection error. Please try again.' }] }))
+    } catch {
+      setMessages([...nextMsgs, { role: 'assistant', content: 'Connection error. Please try again.' }])
     }
     setLoading(false)
   }
@@ -149,8 +188,7 @@ export default function AiAssistant() {
   async function handleTranscriptFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
-    const text = await file.text()
-    setTranscript(text)
+    setTranscript(await file.text())
     setTranscriptName(file.name)
     e.currentTarget.value = ''
   }
@@ -158,31 +196,21 @@ export default function AiAssistant() {
   async function handleDocFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
-    const text = await file.text()
-    setDocContent(text)
+    setDocContent(await file.text())
     setDocTitle(file.name.replace(/\.[^.]+$/, ''))
     e.currentTarget.value = ''
   }
 
   async function uploadDoc() {
     if (!docTitle.trim() || !docContent.trim()) return
-    setUploadingDoc(true)
-    setDocMsg('')
+    setUploadingDoc(true); setDocMsg('')
     const res = await fetch('/api/ai-documents', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title: docTitle, content: docContent, assistantId: activeTab }),
     })
-    if (res.ok) {
-      setDocMsg('Document added!')
-      setDocTitle('')
-      setDocContent('')
-      loadDocs()
-      setTimeout(() => setDocMsg(''), 3000)
-    } else {
-      const d = await res.json()
-      setDocMsg('Error: ' + d.error)
-    }
+    if (res.ok) { setDocMsg('Document added!'); setDocTitle(''); setDocContent(''); loadDocs(); setTimeout(() => setDocMsg(''), 3000) }
+    else { const d = await res.json(); setDocMsg('Error: ' + d.error) }
     setUploadingDoc(false)
   }
 
@@ -191,58 +219,79 @@ export default function AiAssistant() {
     loadDocs()
   }
 
-  function clearChat() {
-    setMessages(m => ({ ...m, [activeTab]: [] }))
-    setTranscript(null)
-    setTranscriptName(null)
-  }
+  const grouped = groupByDate(conversations)
 
   return (
     <div style={{ display: 'flex', height: '100vh', background: C.bg, fontFamily: "'Montserrat', system-ui, sans-serif", overflow: 'hidden' }}>
 
-      {/* Left sidebar — tabs */}
-      <div style={{ width: 220, background: C.navy, display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
-        <div style={{ padding: '24px 16px 16px' }}>
-          <div style={{ fontSize: 11, fontWeight: 800, color: C.accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 16 }}>
-            AI Assistants
-          </div>
+      {/* Left nav — assistant tabs */}
+      <div style={{ width: 200, background: C.navy, display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
+        <div style={{ padding: '20px 14px 12px' }}>
+          <div style={{ fontSize: 10, fontWeight: 800, color: C.accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12 }}>Assistants</div>
           {ASSISTANTS.map(a => (
-            <button
-              key={a.id}
-              onClick={() => { setActiveTab(a.id); setShowDocs(false) }}
-              style={{
-                width: '100%', textAlign: 'left', padding: '10px 12px', borderRadius: 8,
-                background: activeTab === a.id && !showDocs ? 'rgba(91,203,245,0.15)' : 'transparent',
-                border: activeTab === a.id && !showDocs ? '1px solid rgba(91,203,245,0.3)' : '1px solid transparent',
-                cursor: 'pointer', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 10,
-              }}>
-              <span style={{ fontSize: 18 }}>{a.icon}</span>
-              <div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>{a.label}</div>
-              </div>
+            <button key={a.id} onClick={() => { setActiveTab(a.id); newChat(); setShowDocs(false) }}
+              style={{ width: '100%', textAlign: 'left', padding: '9px 10px', borderRadius: 8, background: activeTab === a.id && !showDocs ? 'rgba(91,203,245,0.15)' : 'transparent', border: activeTab === a.id && !showDocs ? '1px solid rgba(91,203,245,0.3)' : '1px solid transparent', cursor: 'pointer', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ fontSize: 16 }}>{a.icon}</span>
+              <span style={{ fontSize: 12, fontWeight: 700, color: '#fff' }}>{a.label}</span>
             </button>
           ))}
         </div>
+        {isAdmin && (
+          <div style={{ padding: '0 14px', marginTop: 4 }}>
+            <button onClick={() => setShowDocs(v => !v)}
+              style={{ width: '100%', padding: '8px 10px', borderRadius: 8, background: showDocs ? 'rgba(91,203,245,0.15)' : 'transparent', border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.6)', fontSize: 11, fontWeight: 700, cursor: 'pointer', textAlign: 'left' }}>
+              📁 Manage Docs
+            </button>
+          </div>
+        )}
+        <div style={{ flex: 1 }} />
+      </div>
 
-        <div style={{ marginTop: 'auto', padding: '12px 16px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <button
-            onClick={() => setShowDocs(v => !v)}
-            style={{ width: '100%', padding: '8px 12px', borderRadius: 8, background: showDocs ? 'rgba(91,203,245,0.15)' : 'transparent', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.7)', fontSize: 12, fontWeight: 700, cursor: 'pointer', textAlign: 'left' }}>
-            📁 Manage Docs
+      {/* Chat history panel */}
+      <div style={{ width: 220, background: '#0d2d4a', display: 'flex', flexDirection: 'column', flexShrink: 0, borderRight: '1px solid rgba(255,255,255,0.08)' }}>
+        <div style={{ padding: '20px 14px 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>History</div>
+          <button onClick={newChat}
+            style={{ fontSize: 11, fontWeight: 700, color: C.accent, background: 'rgba(91,203,245,0.12)', border: '1px solid rgba(91,203,245,0.25)', borderRadius: 6, padding: '4px 10px', cursor: 'pointer' }}>
+            + New
           </button>
+        </div>
+        <div style={{ flex: 1, overflow: 'auto', padding: '0 8px 16px' }}>
+          {convLoading ? (
+            <div style={{ padding: '20px 8px', fontSize: 12, color: 'rgba(255,255,255,0.3)', textAlign: 'center' }}>Loading…</div>
+          ) : grouped.length === 0 ? (
+            <div style={{ padding: '20px 8px', fontSize: 12, color: 'rgba(255,255,255,0.3)', textAlign: 'center', lineHeight: 1.5 }}>No conversations yet. Start chatting!</div>
+          ) : (
+            grouped.map(group => (
+              <div key={group.label} style={{ marginBottom: 12 }}>
+                <div style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '6px 8px 4px' }}>{group.label}</div>
+                {group.items.map(c => (
+                  <div key={c.id}
+                    onClick={() => loadConversation(c.id)}
+                    style={{ padding: '8px 10px', borderRadius: 8, cursor: 'pointer', background: conversationId === c.id ? 'rgba(91,203,245,0.15)' : 'transparent', border: conversationId === c.id ? '1px solid rgba(91,203,245,0.25)' : '1px solid transparent', marginBottom: 2, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 4, group: 'true' as any }}
+                    onMouseEnter={e => { if (conversationId !== c.id) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)' }}
+                    onMouseLeave={e => { if (conversationId !== c.id) (e.currentTarget as HTMLElement).style.background = 'transparent' }}>
+                    <div style={{ fontSize: 12, color: conversationId === c.id ? '#fff' : 'rgba(255,255,255,0.65)', lineHeight: 1.4, flex: 1, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as any }}>
+                      {c.title}
+                    </div>
+                    <button
+                      onClick={e => deleteConversation(c.id, e)}
+                      style={{ flexShrink: 0, background: 'none', border: 'none', color: 'rgba(255,255,255,0.25)', cursor: 'pointer', fontSize: 14, lineHeight: 1, padding: '1px 2px', marginTop: 1 }}
+                      title="Delete">×</button>
+                  </div>
+                ))}
+              </div>
+            ))
+          )}
         </div>
       </div>
 
       {/* Main area */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-
-        {showDocs ? (
-          /* Doc management panel */
+        {showDocs && isAdmin ? (
           <div style={{ flex: 1, overflow: 'auto', padding: 32, maxWidth: 760 }}>
             <div style={{ fontWeight: 800, fontSize: 20, color: C.navy, marginBottom: 4 }}>Knowledge Base — {assistant.label}</div>
             <div style={{ fontSize: 13, color: C.muted, marginBottom: 24 }}>Upload documents, guidelines, or reference material for this assistant to use when answering questions.</div>
-
-            {/* Upload form */}
             <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, marginBottom: 20 }}>
               <div style={{ fontWeight: 700, fontSize: 14, color: C.navy, marginBottom: 14 }}>Add Document</div>
               <div style={{ marginBottom: 12 }}>
@@ -258,7 +307,7 @@ export default function AiAssistant() {
                     <input ref={docFileRef} type="file" accept=".txt,.md,.docx" style={{ display: 'none' }} onChange={handleDocFile} />
                   </label>
                 </div>
-                <textarea value={docContent} onChange={e => setDocContent(e.target.value)} rows={5} placeholder="Paste document text or upload a file above..."
+                <textarea value={docContent} onChange={e => setDocContent(e.target.value)} rows={5} placeholder="Paste document text or upload a file above…"
                   style={{ width: '100%', padding: '9px 12px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 13, resize: 'vertical', fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' as const }} />
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -269,8 +318,6 @@ export default function AiAssistant() {
                 {docMsg && <span style={{ fontSize: 13, color: docMsg.startsWith('Error') ? '#dc2626' : C.green, fontWeight: 600 }}>{docMsg}</span>}
               </div>
             </div>
-
-            {/* Doc list */}
             {docs.length > 0 ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {docs.map((d: any) => (
@@ -279,10 +326,7 @@ export default function AiAssistant() {
                       <div style={{ fontWeight: 700, fontSize: 14, color: C.navy }}>{d.title}</div>
                       <div style={{ fontSize: 12, color: C.muted }}>{new Date(d.created_at).toLocaleDateString()}</div>
                     </div>
-                    <button onClick={() => deleteDoc(d.id)}
-                      style={{ background: 'none', border: `1px solid #FCA5A5`, color: '#dc2626', borderRadius: 6, padding: '5px 12px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
-                      Remove
-                    </button>
+                    <button onClick={() => deleteDoc(d.id)} style={{ background: 'none', border: `1px solid #FCA5A5`, color: '#dc2626', borderRadius: 6, padding: '5px 12px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>Remove</button>
                   </div>
                 ))}
               </div>
@@ -292,28 +336,28 @@ export default function AiAssistant() {
           </div>
         ) : (
           <>
-            {/* Chat header */}
-            <div style={{ background: C.white, borderBottom: `1px solid ${C.border}`, padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+            {/* Header */}
+            <div style={{ background: C.white, borderBottom: `1px solid ${C.border}`, padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ fontSize: 24 }}>{assistant.icon}</span>
+                <span style={{ fontSize: 22 }}>{assistant.icon}</span>
                 <div>
-                  <div style={{ fontWeight: 800, fontSize: 17, color: C.navy }}>{assistant.label}</div>
+                  <div style={{ fontWeight: 800, fontSize: 16, color: C.navy }}>{assistant.label}</div>
                   <div style={{ fontSize: 12, color: C.muted }}>{assistant.description}</div>
                 </div>
               </div>
-              {threadMessages.length > 0 && (
-                <button onClick={clearChat} style={{ fontSize: 12, color: C.muted, background: 'none', border: `1px solid ${C.border}`, borderRadius: 6, padding: '5px 12px', cursor: 'pointer', fontWeight: 600 }}>
-                  Clear chat
+              {messages.length > 0 && (
+                <button onClick={newChat} style={{ fontSize: 12, color: C.muted, background: 'none', border: `1px solid ${C.border}`, borderRadius: 6, padding: '5px 12px', cursor: 'pointer', fontWeight: 600 }}>
+                  + New chat
                 </button>
               )}
             </div>
 
             {/* Messages */}
             <div style={{ flex: 1, overflow: 'auto', padding: '24px 24px 8px' }}>
-              {threadMessages.length === 0 ? (
-                <div style={{ maxWidth: 560, margin: '32px auto 0' }}>
-                  <div style={{ textAlign: 'center', marginBottom: 28 }}>
-                    <div style={{ fontSize: 48, marginBottom: 8 }}>{assistant.icon}</div>
+              {messages.length === 0 ? (
+                <div style={{ maxWidth: 520, margin: '32px auto 0' }}>
+                  <div style={{ textAlign: 'center', marginBottom: 24 }}>
+                    <div style={{ fontSize: 44, marginBottom: 8 }}>{assistant.icon}</div>
                     <div style={{ fontWeight: 800, fontSize: 18, color: C.navy, marginBottom: 6 }}>{assistant.label}</div>
                     <div style={{ fontSize: 14, color: C.muted, lineHeight: 1.6 }}>{assistant.description}</div>
                   </div>
@@ -328,13 +372,11 @@ export default function AiAssistant() {
                 </div>
               ) : (
                 <>
-                  {threadMessages.map((m, i) => <MessageBubble key={i} msg={m} />)}
+                  {messages.map((m, i) => <MessageBubble key={i} msg={m} />)}
                   {loading && (
                     <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: 12 }}>
                       <div style={{ width: 32, height: 32, borderRadius: '50%', background: C.navy, color: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 800, flexShrink: 0, marginRight: 10, marginTop: 2 }}>AI</div>
-                      <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: '18px 18px 18px 4px', padding: '12px 16px' }}>
-                        <TypingDots />
-                      </div>
+                      <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: '18px 18px 18px 4px', padding: '12px 16px' }}><TypingDots /></div>
                     </div>
                   )}
                   <div ref={bottomRef} />
@@ -342,57 +384,33 @@ export default function AiAssistant() {
               )}
             </div>
 
-            {/* Input area */}
+            {/* Input */}
             <div style={{ padding: '12px 24px 20px', background: C.white, borderTop: `1px solid ${C.border}`, flexShrink: 0 }}>
-              {/* Transcript attachment indicator */}
               {transcriptName && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, padding: '8px 12px', background: 'rgba(91,203,245,0.1)', borderRadius: 8, border: `1px solid rgba(91,203,245,0.3)` }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, padding: '8px 12px', background: 'rgba(91,203,245,0.1)', borderRadius: 8, border: '1px solid rgba(91,203,245,0.3)' }}>
                   <span style={{ fontSize: 14 }}>📄</span>
                   <span style={{ fontSize: 13, color: C.navy, fontWeight: 600 }}>{transcriptName}</span>
-                  <button onClick={() => { setTranscript(null); setTranscriptName(null) }}
-                    style={{ marginLeft: 'auto', background: 'none', border: 'none', color: C.muted, cursor: 'pointer', fontSize: 16, lineHeight: 1 }}>×</button>
+                  <button onClick={() => { setTranscript(null); setTranscriptName(null) }} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: C.muted, cursor: 'pointer', fontSize: 16, lineHeight: 1 }}>×</button>
                 </div>
               )}
-
               <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
-                {/* Transcript upload */}
                 <label title="Upload call transcript" style={{ flexShrink: 0, width: 40, height: 40, borderRadius: 10, border: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 18, background: C.bg }}>
                   📎
                   <input ref={fileRef} type="file" accept=".txt,.doc,.docx,.pdf" style={{ display: 'none' }} onChange={handleTranscriptFile} />
                 </label>
-
-                <textarea
-                  value={input}
-                  onChange={e => setInput(e.target.value)}
+                <textarea value={input} onChange={e => setInput(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
-                  placeholder={transcriptName ? 'Ask for feedback on the transcript, or type your message…' : 'Ask a question or upload a call transcript…'}
+                  placeholder={transcriptName ? 'Ask for feedback on the transcript…' : 'Ask a question or upload a call transcript…'}
                   rows={1}
-                  style={{
-                    flex: 1, padding: '10px 14px', border: `1.5px solid ${C.border}`, borderRadius: 12,
-                    fontSize: 14, fontFamily: 'inherit', outline: 'none', resize: 'none',
-                    maxHeight: 120, overflowY: 'auto', lineHeight: 1.5, color: C.text,
-                  }}
-                  onInput={e => {
-                    const t = e.currentTarget
-                    t.style.height = 'auto'
-                    t.style.height = Math.min(t.scrollHeight, 120) + 'px'
-                  }}
-                />
-
-                <button
-                  onClick={() => send()}
-                  disabled={!input.trim() || loading}
-                  style={{
-                    flexShrink: 0, width: 40, height: 40, borderRadius: 10,
-                    background: input.trim() && !loading ? C.navy : C.border,
-                    border: 'none', color: '#fff', fontSize: 18, cursor: input.trim() && !loading ? 'pointer' : 'default',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}>
+                  style={{ flex: 1, padding: '10px 14px', border: `1.5px solid ${C.border}`, borderRadius: 12, fontSize: 14, fontFamily: 'inherit', outline: 'none', resize: 'none', maxHeight: 120, overflowY: 'auto', lineHeight: 1.5, color: C.text }}
+                  onInput={e => { const t = e.currentTarget; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px' }} />
+                <button onClick={() => send()} disabled={!input.trim() || loading}
+                  style={{ flexShrink: 0, width: 40, height: 40, borderRadius: 10, background: input.trim() && !loading ? C.navy : C.border, border: 'none', color: '#fff', fontSize: 18, cursor: input.trim() && !loading ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   ↑
                 </button>
               </div>
               <div style={{ fontSize: 11, color: C.muted, marginTop: 8, textAlign: 'center' }}>
-                Answers are based on NEO's internal knowledge base only · Enter to send, Shift+Enter for new line
+                Answers based on NEO's internal knowledge base only · Enter to send, Shift+Enter for new line
               </div>
             </div>
           </>

@@ -62,12 +62,12 @@ export async function POST(req: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-    const { assistantId, messages, transcript } = await req.json()
+    const { assistantId, messages, transcript, conversationId } = await req.json()
 
     const config = ASSISTANT_CONFIGS[assistantId]
     if (!config) return NextResponse.json({ error: 'Unknown assistant' }, { status: 400 })
 
-    // Fetch relevant knowledge base documents for this assistant
+    // Fetch knowledge base docs
     const { data: docs } = await supabase
       .from('ai_documents')
       .select('title, content, excerpt')
@@ -75,14 +75,12 @@ export async function POST(req: NextRequest) {
       .eq('active', true)
       .order('created_at', { ascending: false })
 
-    // Build context from docs
     let knowledgeContext = ''
     if (docs && docs.length > 0) {
       knowledgeContext = '\n\n---\nKNOWLEDGE BASE CONTEXT:\n' +
         docs.map((d: any) => `[${d.title}]\n${d.excerpt || d.content?.slice(0, 3000)}`).join('\n\n---\n')
     }
 
-    // If a transcript was uploaded, prepend it
     const systemPrompt = config.systemPrompt + knowledgeContext +
       (transcript ? `\n\n---\nCALL TRANSCRIPT UPLOADED FOR ANALYSIS:\n${transcript}` : '')
 
@@ -94,16 +92,43 @@ export async function POST(req: NextRequest) {
     })
 
     const reply = response.content[0].type === 'text' ? response.content[0].text : ''
+    const userMessage = messages[messages.length - 1]?.content ?? ''
 
-    // Save conversation turn
-    await supabase.from('ai_conversations').insert({
-      user_id: user.id,
-      assistant_id: assistantId,
-      user_message: messages[messages.length - 1]?.content ?? '',
-      assistant_message: reply,
-    })
+    // Create or update conversation
+    let convId = conversationId
+    if (!convId) {
+      // New conversation — title from first user message (truncated)
+      const title = userMessage.slice(0, 80) + (userMessage.length > 80 ? '…' : '')
+      const { data: conv } = await supabase.from('ai_conversations').insert({
+        user_id: user.id,
+        assistant_id: assistantId,
+        title,
+        messages: [
+          { role: 'user', content: userMessage },
+          { role: 'assistant', content: reply },
+        ],
+        updated_at: new Date().toISOString(),
+      }).select('id').single()
+      convId = conv?.id ?? null
+    } else {
+      // Append to existing conversation
+      const { data: existing } = await supabase
+        .from('ai_conversations')
+        .select('messages')
+        .eq('id', convId)
+        .single()
+      const prevMsgs = (existing?.messages as any[]) ?? []
+      await supabase.from('ai_conversations').update({
+        messages: [
+          ...prevMsgs,
+          { role: 'user', content: userMessage },
+          { role: 'assistant', content: reply },
+        ],
+        updated_at: new Date().toISOString(),
+      }).eq('id', convId)
+    }
 
-    return NextResponse.json({ reply })
+    return NextResponse.json({ reply, conversationId: convId })
   } catch (err: any) {
     console.error('AI chat error:', err)
     return NextResponse.json({ error: err.message ?? 'Unknown error' }, { status: 500 })
