@@ -544,7 +544,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
         const fetchExtras = async () => {
           const [profileRes, partnerRes, dbPartnerRes] = await Promise.all([
             row.created_by
-              ? sb.from('profiles').select('bntouch_user_id, schedule_url, apply_url').eq('id', row.created_by).single()
+              ? sb.from('profiles').select('bntouch_user_id, schedule_url, apply_url, full_name, title, phone, email, headshot_url, nmls').eq('id', row.created_by).single()
               : Promise.resolve({ data: null }),
             pageData.partner_name
               ? sb.from('marketing_partners').select('logo_url, name')
@@ -553,12 +553,25 @@ export default function OpenHousePage({ slug }: { slug: string }) {
               ? sb.from('partners').select('slug').eq('id', row.partner_id).single()
               : Promise.resolve({ data: null }),
           ])
-          const profileData = profileRes.data as { bntouch_user_id?: string; schedule_url?: string; apply_url?: string } | null
+          const profileData = profileRes.data as { bntouch_user_id?: string; schedule_url?: string; apply_url?: string; full_name?: string; title?: string; phone?: string; email?: string; headshot_url?: string; nmls?: string } | null
           const bntouchUserId = profileData?.bntouch_user_id ?? pageData.bntouch_user_id ?? null
           const scheduleUrl = profileData?.schedule_url ?? pageData.schedule_url ?? null
           const applyUrl = profileData?.apply_url ?? pageData.apply_url ?? null
           const partnerSlug = (dbPartnerRes.data as { slug: string } | null)?.slug ?? null
-          let finalData = { ...pageData, bntouch_user_id: bntouchUserId, schedule_url: scheduleUrl, apply_url: applyUrl, partner_slug: partnerSlug, created_by: row.created_by ?? null }
+          let finalData = {
+            ...pageData,
+            bntouch_user_id: bntouchUserId,
+            schedule_url: scheduleUrl,
+            apply_url: applyUrl,
+            partner_slug: partnerSlug,
+            created_by: row.created_by ?? null,
+            advisor_name: profileData?.full_name ?? pageData.advisor_name,
+            advisor_title: profileData?.title ?? pageData.advisor_title,
+            advisor_phone: profileData?.phone ?? pageData.advisor_phone,
+            advisor_email: profileData?.email ?? pageData.advisor_email,
+            advisor_photo: profileData?.headshot_url ?? pageData.advisor_photo,
+            advisor_nmls: profileData?.nmls ?? pageData.advisor_nmls,
+          }
           if (partnerRes.data) {
             const match = (partnerRes.data as { name: string; logo_url: string }[]).find(p =>
               p.name.toLowerCase().trim() === pageData.partner_name.toLowerCase().trim()
