@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { createClient } from '@/lib/supabase/server'
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
-
 const ASSISTANT_CONFIGS: Record<string, { name: string; systemPrompt: string }> = {
   'appraisal-guru': {
     name: 'Appraisal GURU',
@@ -197,6 +195,10 @@ Use the knowledge base context provided to ground your answers. If the answer is
 
 export async function POST(req: NextRequest) {
   try {
+    if (!process.env.ANTHROPIC_API_KEY) {
+      return NextResponse.json({ error: 'ANTHROPIC_API_KEY is not set in environment variables' }, { status: 500 })
+    }
+    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
