@@ -32,6 +32,7 @@ export default async function PartnerHubPage({ params }: { params: Promise<{ slu
     .select('id, slug, address, city, state, zip, list_price, beds, baths, sqft, photos, status, tca_url, loom_url, rate_scenarios, apply_url, bntouch_user_id, advisor_name')
     .eq('partner_name', partner.name)
     .eq('status', 'active')
+    .eq('page_type', 'listing')
     .order('created_at', { ascending: false })
 
   const headersList = await headers()
