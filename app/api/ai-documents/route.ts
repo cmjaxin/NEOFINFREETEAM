@@ -23,11 +23,9 @@ export async function POST(req: NextRequest) {
   const { title, content, assistantId } = await req.json()
   if (!title || !content || !assistantId) return NextResponse.json({ error: 'Missing fields' }, { status: 400 })
 
-  const excerpt = content.slice(0, 4000)
   const { data, error } = await supabase.from('ai_documents').insert({
     title,
     content,
-    excerpt,
     assistant_id: assistantId,
     uploaded_by: user.id,
     active: true,

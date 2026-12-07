@@ -209,7 +209,7 @@ export async function POST(req: NextRequest) {
     // Fetch knowledge base docs
     const { data: docs } = await supabase
       .from('ai_documents')
-      .select('title, content, excerpt')
+      .select('title, content')
       .eq('assistant_id', assistantId)
       .eq('active', true)
       .order('created_at', { ascending: false })
@@ -217,7 +217,7 @@ export async function POST(req: NextRequest) {
     let knowledgeContext = ''
     if (docs && docs.length > 0) {
       knowledgeContext = '\n\n---\nKNOWLEDGE BASE CONTEXT:\n' +
-        docs.map((d: any) => `[${d.title}]\n${d.excerpt || d.content?.slice(0, 3000)}`).join('\n\n---\n')
+        docs.map((d: any) => `[${d.title}]\n${d.content?.slice(0, 3000)}`).join('\n\n---\n')
     }
 
     const systemPrompt = config.systemPrompt + knowledgeContext +
