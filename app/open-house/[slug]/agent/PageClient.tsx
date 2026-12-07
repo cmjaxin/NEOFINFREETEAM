@@ -1027,13 +1027,27 @@ body{width:8.5in;height:11in;font-family:'Montserrat',sans-serif;background:#fff
 }
 
 // ─── FLYER 5: Seller Advantage Program Handout (2-page) ───────────────────────
-function flyerSellerAdvantage(p: PageData) {
+const SA_DEFAULT_BUILDERS = [
+  { name: 'Edge Homes', rate: '1.99%', desc: 'Interest rate incentive on homes that complete and close within a set window, paired with a no-cost refinance guarantee if rates drop further.' },
+  { name: 'McArthur Homes', rate: '4.75%', desc: 'Marketed directly against the market average of 6.5%, quantified for the buyer as "$352/month savings" on a specific community.' },
+  { name: 'Bach Homes', rate: '4.99%', desc: '"End of Summer Savings" campaign, positioned against buyers "still reading about high rates" as a permanent fixed-rate offer.' },
+  { name: 'Visionary Homes', rate: '4.99%', desc: '"Built Around What Matters" leads with "save $450/month," not a price, on select quick move-in inventory.' },
+  { name: 'David Weekley Homes', rate: '2.99%–4.99%', desc: '"Summer Savings Event" advertising a starting rate as low as 2.99% (6.275% APR) on select ARM financing, stacked with move-in package incentives.' },
+]
+
+function flyerSellerAdvantage(p: PageData, edits: Record<string,string> = {}) {
   const advisorNmls = p.advisor_nmls ? `NMLS# ${p.advisor_nmls}` : ''
   const price = Number(p.list_price) > 0 ? fmtPrice(p.list_price) : '$500,000'
   const scheduleUrl = (p as any).schedule_url ?? ''
   const qrTarget = scheduleUrl || `https://neofinfree.com/open-house/${p.slug}`
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(qrTarget)}&size=300x300&margin=2&color=000000`
-  const DISC = `Illustrative example only, based on a ${price} purchase price. *APR and **payment estimates exclude taxes and insurance. Actual rate, payment, and closing costs vary by borrower, property, and market conditions at application; not a commitment to lend. ARM payment may adjust after the initial period. Builder promotions shown reflect publicly advertised Utah offers, for illustration only; terms are set by each builder and subject to change. This information is provided for educational and informational purposes only and should not be considered financial, legal, tax, or investment advice. Loan programs, rates, terms, and eligibility requirements are subject to change and may vary based on individual circumstances. Your actual rate, payment, and costs could be higher. Get an official Loan Estimate before choosing a loan.`
+  const marketIntro = edits.market_intro || 'Live promotions from builders active in Utah markets today. None lead with a discounted price. Every one leads with a number that makes the payment work.'
+  const builders = SA_DEFAULT_BUILDERS.map((d, i) => ({
+    name: edits[`b${i+1}_name`] || d.name,
+    rate: edits[`b${i+1}_rate`] || d.rate,
+    desc: edits[`b${i+1}_desc`] || d.desc,
+  }))
+  const DISC = `Illustrative example only, based on a ${price} purchase price. *APR and **payment estimates exclude taxes and insurance. Actual rate, payment, and closing costs vary by borrower, property, and market conditions at application; not a commitment to lend. ARM payment may adjust after the initial period. Builder promotions shown are for illustration only; terms are set by each builder and subject to change. This information is provided for educational and informational purposes only and should not be considered financial, legal, tax, or investment advice. Loan programs, rates, terms, and eligibility requirements are subject to change and may vary based on individual circumstances. Your actual rate, payment, and costs could be higher. Get an official Loan Estimate before choosing a loan.`
 
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Seller Advantage — ${p.address || 'Handout'}</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1148,36 +1162,36 @@ table.ct{width:100%;border-collapse:collapse;font-size:11.5px}
 
     <div style="margin-bottom:10px">
       <div class="sec-head">What Builders Are Marketing Right Now</div>
-      <p class="body-p">Live promotions from builders active in Utah markets today. None lead with a discounted price. Every one leads with a number that makes the payment work.</p>
+      <p class="body-p">${marketIntro}</p>
     </div>
 
     <div class="bg-top">
       <div class="bc">
-        <div class="bc-brand">Edge Homes</div>
-        <div class="bc-rate">1.99%</div>
-        <div class="bc-desc">Interest rate incentive on homes that complete and close within a set window, paired with a no-cost refinance guarantee if rates drop further.</div>
+        <div class="bc-brand">${builders[0].name}</div>
+        <div class="bc-rate">${builders[0].rate}</div>
+        <div class="bc-desc">${builders[0].desc}</div>
       </div>
       <div class="bc">
-        <div class="bc-brand">McArthur Homes</div>
-        <div class="bc-rate">4.75%</div>
-        <div class="bc-desc">Marketed directly against the market average of 6.5%, quantified for the buyer as "$352/month savings" on a specific community.</div>
+        <div class="bc-brand">${builders[1].name}</div>
+        <div class="bc-rate">${builders[1].rate}</div>
+        <div class="bc-desc">${builders[1].desc}</div>
       </div>
       <div class="bc">
-        <div class="bc-brand">Bach Homes</div>
-        <div class="bc-rate">4.99%</div>
-        <div class="bc-desc">"End of Summer Savings" campaign, positioned against buyers "still reading about high rates" as a permanent fixed-rate offer.</div>
+        <div class="bc-brand">${builders[2].name}</div>
+        <div class="bc-rate">${builders[2].rate}</div>
+        <div class="bc-desc">${builders[2].desc}</div>
       </div>
     </div>
     <div class="bg-bot">
       <div class="bc">
-        <div class="bc-brand">Visionary Homes</div>
-        <div class="bc-rate">4.99%</div>
-        <div class="bc-desc">"Built Around What Matters" leads with "save $450/month," not a price, on select quick move-in inventory.</div>
+        <div class="bc-brand">${builders[3].name}</div>
+        <div class="bc-rate">${builders[3].rate}</div>
+        <div class="bc-desc">${builders[3].desc}</div>
       </div>
       <div class="bc">
-        <div class="bc-brand">David Weekley Homes</div>
-        <div class="bc-rate">2.99%–4.99%</div>
-        <div class="bc-desc">"Summer Savings Event" advertising a starting rate as low as 2.99% (6.275% APR) on select ARM financing, stacked with move-in package incentives.</div>
+        <div class="bc-brand">${builders[4].name}</div>
+        <div class="bc-rate">${builders[4].rate}</div>
+        <div class="bc-desc">${builders[4].desc}</div>
       </div>
     </div>
 
@@ -1287,7 +1301,26 @@ const FLYERS = [
   { key: 'modern', label: 'Modern Split', sub: 'Details left, full-bleed photo right — clean and editorial', icon: '◧', color: '#1a3a5c', gen: flyerModern },
   { key: 'qrsheet', label: 'QR Code Sheet', sub: 'Standalone printable QR card — cut out and place at the open house', icon: '⬛', color: '#0e7490', gen: qrSheet },
   { key: 'bold', label: 'Bold Dark', sub: 'All-dark design with framed hero photo and cyan accents', icon: '🌙', color: '#080F1A', gen: flyerBold },
-  { key: 'selleradvantage', label: 'Seller Advantage', sub: '2-page program handout — auto-filled with your info and TCA scenario', icon: '🏷', color: '#0A2540', gen: flyerSellerAdvantage },
+  { key: 'selleradvantage', label: 'Seller Advantage', sub: '2-page program handout — auto-filled with your info and TCA scenario', icon: '🏷', color: '#0A2540', gen: flyerSellerAdvantage,
+    fields: [
+      { key: 'market_intro', label: 'Builder section intro', placeholder: 'Live promotions from builders active in your market today.', multiline: true },
+      { key: 'b1_name', label: 'Builder 1 name', placeholder: 'Edge Homes' },
+      { key: 'b1_rate', label: 'Builder 1 rate', placeholder: '1.99%' },
+      { key: 'b1_desc', label: 'Builder 1 description', placeholder: '', multiline: true },
+      { key: 'b2_name', label: 'Builder 2 name', placeholder: 'McArthur Homes' },
+      { key: 'b2_rate', label: 'Builder 2 rate', placeholder: '4.75%' },
+      { key: 'b2_desc', label: 'Builder 2 description', placeholder: '', multiline: true },
+      { key: 'b3_name', label: 'Builder 3 name', placeholder: 'Bach Homes' },
+      { key: 'b3_rate', label: 'Builder 3 rate', placeholder: '4.99%' },
+      { key: 'b3_desc', label: 'Builder 3 description', placeholder: '', multiline: true },
+      { key: 'b4_name', label: 'Builder 4 name', placeholder: 'Visionary Homes' },
+      { key: 'b4_rate', label: 'Builder 4 rate', placeholder: '4.99%' },
+      { key: 'b4_desc', label: 'Builder 4 description', placeholder: '', multiline: true },
+      { key: 'b5_name', label: 'Builder 5 name', placeholder: 'David Weekley Homes' },
+      { key: 'b5_rate', label: 'Builder 5 rate', placeholder: '2.99%–4.99%' },
+      { key: 'b5_desc', label: 'Builder 5 description', placeholder: '', multiline: true },
+    ]
+  },
 ]
 
 const SOCIALS = [
@@ -1381,6 +1414,7 @@ export default function AgentPageClient({ slug }: { slug: string }) {
   const [dbError, setDbError] = useState<string | null>(null)
   const [socialEditing, setSocialEditing] = useState<string | null>(null)
   const [socialEdits, setSocialEdits] = useState<Record<string, Record<string,string>>>({})
+  const [flyerEdits, setFlyerEdits] = useState<Record<string, Record<string,string>>>({})
   const [rateVals, setRateVals] = useState({ rate: '', apr: '', promo_payment: '', promo_date: '', promo_savings: '' })
   const [rateRendering, setRateRendering] = useState(false)
   const rateCanvasRef = useRef<HTMLCanvasElement>(null)
@@ -1428,14 +1462,23 @@ export default function AgentPageClient({ slug }: { slug: string }) {
         const fetchExtras = async () => {
           const [profileRes, partnerRes] = await Promise.all([
             row.created_by
-              ? sb.from('profiles').select('schedule_url').eq('id', row.created_by).single()
+              ? sb.from('profiles').select('schedule_url, full_name, title, phone, email, headshot_url, nmls').eq('id', row.created_by).single()
               : Promise.resolve({ data: null }),
             pageData.partner_name
               ? sb.from('marketing_partners').select('logo_url, name')
               : Promise.resolve({ data: null }),
           ])
-          const scheduleUrl = (profileRes.data as { schedule_url?: string } | null)?.schedule_url ?? null
-          let finalData = { ...pageData, schedule_url: scheduleUrl }
+          const prof = profileRes.data as { schedule_url?: string; full_name?: string; title?: string; phone?: string; email?: string; headshot_url?: string; nmls?: string } | null
+          let finalData: PageData = {
+            ...pageData,
+            schedule_url: prof?.schedule_url ?? pageData.schedule_url,
+            advisor_name: prof?.full_name ?? pageData.advisor_name,
+            advisor_title: prof?.title ?? pageData.advisor_title,
+            advisor_phone: prof?.phone ?? pageData.advisor_phone,
+            advisor_email: prof?.email ?? pageData.advisor_email,
+            advisor_photo: prof?.headshot_url ?? pageData.advisor_photo,
+            advisor_nmls: prof?.nmls ?? pageData.advisor_nmls,
+          }
           if (partnerRes.data) {
             const match = (partnerRes.data as { name: string; logo_url: string }[]).find(p =>
               p.name.toLowerCase().trim() === pageData.partner_name.toLowerCase().trim()
@@ -1543,19 +1586,67 @@ export default function AgentPageClient({ slug }: { slug: string }) {
 
         {/* Flyers section */}
         <Section title="Property Flyers" sub="Print-ready 8.5 × 11 in. Each opens in a new tab and triggers the print dialog." icon="🖨">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 16 }}>
-            {FLYERS.map(f => (
-              <TemplateCard
-                key={f.key}
-                icon={f.icon}
-                label={f.label}
-                sub={f.sub}
-                accentColor={f.color}
-                onOpen={() => openBlob(f.gen(page))}
-                badge="8.5 × 11 in"
-                previewHtml={f.gen(page).replace('<script>window.onload=function(){window.print()}</script>', '')}
-              />
-            ))}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {/* Simple flyers grid */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 16 }}>
+              {FLYERS.filter((f: any) => !f.fields).map(f => (
+                <TemplateCard
+                  key={f.key}
+                  icon={f.icon}
+                  label={f.label}
+                  sub={f.sub}
+                  accentColor={f.color}
+                  onOpen={() => openBlob(f.gen(page))}
+                  badge="8.5 × 11 in"
+                  previewHtml={f.gen(page).replace('<script>window.onload=function(){window.print()}</script>', '')}
+                />
+              ))}
+            </div>
+            {/* Editable flyers */}
+            {(FLYERS.filter((f: any) => f.fields) as any[]).map((f: any) => {
+              const edits = flyerEdits[f.key] ?? {}
+              return (
+                <div key={f.key} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden' }}>
+                  <div style={{ padding: '16px 22px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${C.border}` }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                      <span style={{ fontSize: 20 }}>{f.icon}</span>
+                      <div>
+                        <div style={{ fontWeight: 800, fontSize: 16, color: C.navy }}>{f.label}</div>
+                        <div style={{ fontSize: 12, color: C.muted, marginTop: 1 }}>{f.sub}</div>
+                      </div>
+                    </div>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: C.muted, background: C.bg, padding: '3px 10px', borderRadius: 6 }}>8.5 × 11 in</span>
+                  </div>
+                  <div style={{ padding: '18px 22px' }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: C.accent, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 14 }}>Customize Copy</div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12, marginBottom: 18 }}>
+                      {f.fields.map((field: { key: string; label: string; placeholder?: string; multiline?: boolean }) => {
+                        const val = edits[field.key] ?? ''
+                        return (
+                          <div key={field.key}>
+                            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: C.navy, marginBottom: 4, letterSpacing: '0.04em', textTransform: 'uppercase' }}>{field.label}</label>
+                            {field.multiline ? (
+                              <textarea value={val} placeholder={field.placeholder ?? ''} rows={2}
+                                onChange={e => setFlyerEdits(prev => ({ ...prev, [f.key]: { ...(prev[f.key]??{}), [field.key]: e.target.value } }))}
+                                style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 6, fontSize: 12, resize: 'vertical', fontFamily: 'inherit', color: C.dim, outline: 'none', boxSizing: 'border-box' as const }} />
+                            ) : (
+                              <input type="text" value={val} placeholder={field.placeholder ?? ''}
+                                onChange={e => setFlyerEdits(prev => ({ ...prev, [f.key]: { ...(prev[f.key]??{}), [field.key]: e.target.value } }))}
+                                style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 6, fontSize: 12, fontFamily: 'inherit', color: C.dim, outline: 'none', boxSizing: 'border-box' as const }} />
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+                    <button
+                      onClick={() => openBlob(f.gen(page, edits))}
+                      style={{ background: C.navy, color: '#fff', border: 'none', borderRadius: 8, padding: '11px 24px', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>
+                      🖨 Open for Print
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </Section>
 
