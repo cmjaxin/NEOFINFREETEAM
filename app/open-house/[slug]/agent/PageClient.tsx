@@ -1415,6 +1415,7 @@ export default function AgentPageClient({ slug }: { slug: string }) {
   const [socialEditing, setSocialEditing] = useState<string | null>(null)
   const [socialEdits, setSocialEdits] = useState<Record<string, Record<string,string>>>({})
   const [flyerEdits, setFlyerEdits] = useState<Record<string, Record<string,string>>>({})
+  const [flyerExpanded, setFlyerExpanded] = useState<Record<string, boolean>>({})
   const [rateVals, setRateVals] = useState({ rate: '', apr: '', promo_payment: '', promo_date: '', promo_savings: '' })
   const [rateRendering, setRateRendering] = useState(false)
   const rateCanvasRef = useRef<HTMLCanvasElement>(null)
@@ -1604,9 +1605,12 @@ export default function AgentPageClient({ slug }: { slug: string }) {
             {/* Editable flyers */}
             {(FLYERS.filter((f: any) => f.fields) as any[]).map((f: any) => {
               const edits = flyerEdits[f.key] ?? {}
+              const expanded = flyerExpanded[f.key] ?? false
               return (
                 <div key={f.key} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden' }}>
-                  <div style={{ padding: '16px 22px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${C.border}` }}>
+                  <div
+                    onClick={() => setFlyerExpanded(prev => ({ ...prev, [f.key]: !prev[f.key] }))}
+                    style={{ padding: '16px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', userSelect: 'none' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <span style={{ fontSize: 20 }}>{f.icon}</span>
                       <div>
@@ -1614,35 +1618,40 @@ export default function AgentPageClient({ slug }: { slug: string }) {
                         <div style={{ fontSize: 12, color: C.muted, marginTop: 1 }}>{f.sub}</div>
                       </div>
                     </div>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: C.muted, background: C.bg, padding: '3px 10px', borderRadius: 6 }}>8.5 × 11 in</span>
-                  </div>
-                  <div style={{ padding: '18px 22px' }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: C.accent, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 14 }}>Customize Copy</div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12, marginBottom: 18 }}>
-                      {f.fields.map((field: { key: string; label: string; placeholder?: string; multiline?: boolean }) => {
-                        const val = edits[field.key] ?? ''
-                        return (
-                          <div key={field.key}>
-                            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: C.navy, marginBottom: 4, letterSpacing: '0.04em', textTransform: 'uppercase' }}>{field.label}</label>
-                            {field.multiline ? (
-                              <textarea value={val} placeholder={field.placeholder ?? ''} rows={2}
-                                onChange={e => setFlyerEdits(prev => ({ ...prev, [f.key]: { ...(prev[f.key]??{}), [field.key]: e.target.value } }))}
-                                style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 6, fontSize: 12, resize: 'vertical', fontFamily: 'inherit', color: C.dim, outline: 'none', boxSizing: 'border-box' as const }} />
-                            ) : (
-                              <input type="text" value={val} placeholder={field.placeholder ?? ''}
-                                onChange={e => setFlyerEdits(prev => ({ ...prev, [f.key]: { ...(prev[f.key]??{}), [field.key]: e.target.value } }))}
-                                style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 6, fontSize: 12, fontFamily: 'inherit', color: C.dim, outline: 'none', boxSizing: 'border-box' as const }} />
-                            )}
-                          </div>
-                        )
-                      })}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: C.muted, background: C.bg, padding: '3px 10px', borderRadius: 6 }}>8.5 × 11 in</span>
+                      <span style={{ fontSize: 18, color: C.muted, lineHeight: 1 }}>{expanded ? '▲' : '▼'}</span>
                     </div>
-                    <button
-                      onClick={() => openBlob(f.gen(page, edits))}
-                      style={{ background: C.navy, color: '#fff', border: 'none', borderRadius: 8, padding: '11px 24px', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>
-                      🖨 Open for Print
-                    </button>
                   </div>
+                  {expanded && (
+                    <div style={{ borderTop: `1px solid ${C.border}`, padding: '18px 22px' }}>
+                      <div style={{ fontSize: 11, fontWeight: 700, color: C.accent, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 14 }}>Customize Copy</div>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12, marginBottom: 18 }}>
+                        {f.fields.map((field: { key: string; label: string; placeholder?: string; multiline?: boolean }) => {
+                          const val = edits[field.key] ?? ''
+                          return (
+                            <div key={field.key}>
+                              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: C.navy, marginBottom: 4, letterSpacing: '0.04em', textTransform: 'uppercase' }}>{field.label}</label>
+                              {field.multiline ? (
+                                <textarea value={val} placeholder={field.placeholder ?? ''} rows={2}
+                                  onChange={e => setFlyerEdits(prev => ({ ...prev, [f.key]: { ...(prev[f.key]??{}), [field.key]: e.target.value } }))}
+                                  style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 6, fontSize: 12, resize: 'vertical', fontFamily: 'inherit', color: C.dim, outline: 'none', boxSizing: 'border-box' as const }} />
+                              ) : (
+                                <input type="text" value={val} placeholder={field.placeholder ?? ''}
+                                  onChange={e => setFlyerEdits(prev => ({ ...prev, [f.key]: { ...(prev[f.key]??{}), [field.key]: e.target.value } }))}
+                                  style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 6, fontSize: 12, fontFamily: 'inherit', color: C.dim, outline: 'none', boxSizing: 'border-box' as const }} />
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                      <button
+                        onClick={e => { e.stopPropagation(); openBlob(f.gen(page, edits)) }}
+                        style={{ background: C.navy, color: '#fff', border: 'none', borderRadius: 8, padding: '11px 24px', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>
+                        🖨 Open for Print
+                      </button>
+                    </div>
+                  )}
                 </div>
               )
             })}
