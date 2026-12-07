@@ -1445,7 +1445,6 @@ export default function AgentPageClient({ slug }: { slug: string }) {
     sb.from('open_house_pages')
       .select('*')
       .eq('slug', slug)
-      .eq('page_type', 'open_house')
       .eq('status', 'active')
       .limit(1)
       .then(({ data, error }) => {
