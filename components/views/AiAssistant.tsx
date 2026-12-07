@@ -268,7 +268,7 @@ export default function AiAssistant() {
                 {group.items.map(c => (
                   <div key={c.id}
                     onClick={() => loadConversation(c.id)}
-                    style={{ padding: '8px 10px', borderRadius: 8, cursor: 'pointer', background: conversationId === c.id ? 'rgba(91,203,245,0.15)' : 'transparent', border: conversationId === c.id ? '1px solid rgba(91,203,245,0.25)' : '1px solid transparent', marginBottom: 2, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 4, group: 'true' as any }}
+                    style={{ padding: '8px 10px', borderRadius: 8, cursor: 'pointer', background: conversationId === c.id ? 'rgba(91,203,245,0.15)' : 'transparent', border: conversationId === c.id ? '1px solid rgba(91,203,245,0.25)' : '1px solid transparent', marginBottom: 2, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 4 }}
                     onMouseEnter={e => { if (conversationId !== c.id) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)' }}
                     onMouseLeave={e => { if (conversationId !== c.id) (e.currentTarget as HTMLElement).style.background = 'transparent' }}>
                     <div style={{ fontSize: 12, color: conversationId === c.id ? '#fff' : 'rgba(255,255,255,0.65)', lineHeight: 1.4, flex: 1, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as any }}>
