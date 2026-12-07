@@ -65,7 +65,7 @@ export function AppProvider({ profile, children }: { profile: Profile; children:
   const [state, setState] = useState<AppState>({
     profile, employees: [], children: {}, coaching: {}, wins: {}, completions: {},
     welcomeTemplate: DEFAULT_WELCOME, pendingProfiles: [],
-    view: (() => { try { return (sessionStorage.getItem('hq_view') as View) ?? 'production' } catch { return 'production' } })(),
+    view: (() => { try { return (sessionStorage.getItem('hq_view') as View) ?? 'properties' } catch { return 'properties' } })(),
     selectedId: null, profileTab: 'profile', profileFrom: 'dashboard',
     showAdd: false, showSettings: false, search: '', dirSearch: '', roleFilter: 'all',
     pendingEditId: null, pendingEditType: null,
