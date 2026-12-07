@@ -60,7 +60,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
   const canProperties = true
 
   const advisorNavItems = [
-    ...((profile?.can_production  ?? true)  ? [{ id: 'production' as const, label: 'Production' }] : []),
+    // Production hidden: ...((profile?.can_production ?? true) ? [{ id: 'production' as const, label: 'Production' }] : []),
     ...((profile?.can_wins        ?? true)  ? [{ id: 'wins'       as const, label: 'Monthly Wins' }] : []),
     ...((profile?.can_marketing   ?? true)  ? [{ id: 'marketing'  as const, label: 'Marketing' }] : []),
     ...[{ id: 'partners' as const, label: 'Partners' }],
