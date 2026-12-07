@@ -18,6 +18,7 @@ import AffordabilityLp from '@/components/views/AffordabilityLp'
 import EmployeeProfile from '@/components/views/EmployeeProfile'
 import Properties from '@/components/views/Properties'
 import Partners from '@/components/views/Partners'
+import AiAssistant from '@/components/views/AiAssistant'
 import AddEmployeeModal from '@/components/modals/AddEmployeeModal'
 import SettingsModal from '@/components/modals/SettingsModal'
 import { useApp } from '@/lib/appContext'
@@ -151,6 +152,7 @@ function Shell() {
           {view === 'affordabilitylp' && <AffordabilityLp />}
           {view === 'properties' && <Properties />}
           {view === 'partners' && <Partners />}
+          {view === 'ai' && <AiAssistant />}
         </div>{/* end main-content */}
       </main>
 

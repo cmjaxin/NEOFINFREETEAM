@@ -34,7 +34,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
   const AFFORDABILITY_ALLOWED: string[] = []
   const canAffordabilityLp = isAdmin
 
-  function handleNav(id: 'dashboard' | 'directory' | 'terminated' | 'templates' | 'production' | 'wins' | 'marketing' | 'reels' | 'openhouse' | 'ohevents' | 'signriders' | 'sellerlp' | 'affordabilitylp' | 'properties' | 'partners') {
+  function handleNav(id: 'dashboard' | 'directory' | 'terminated' | 'templates' | 'production' | 'wins' | 'marketing' | 'reels' | 'openhouse' | 'ohevents' | 'signriders' | 'sellerlp' | 'affordabilitylp' | 'properties' | 'partners' | 'ai') {
     setView(id)
     onClose()
   }
@@ -53,6 +53,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
     { id: 'sellerlp' as const,    label: '  › Seller Advantage' },
     { id: 'affordabilitylp' as const, label: 'Affordability LP' },
     { id: 'reels' as const,       label: 'Splice' },
+    { id: 'ai' as const,          label: 'AI Assistant' },
     { id: 'terminated' as const,  label: 'Terminated' },
     { id: 'templates' as const,   label: 'Templates' },
   ]
@@ -71,6 +72,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
     ...[{ id: 'sellerlp' as const, label: 'Seller Advantage LP' }],
     ...(canAffordabilityLp ? [{ id: 'affordabilitylp' as const, label: 'Affordability LP' }] : []),
     ...(profile?.can_splice                 ? [{ id: 'reels'      as const, label: 'Splice' }] : []),
+    ...[{ id: 'ai' as const, label: '🤖 AI Assistant' }],
   ]
 
   const navItems = isAdmin ? adminNavItems : advisorNavItems
