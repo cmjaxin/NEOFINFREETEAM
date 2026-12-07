@@ -53,7 +53,96 @@ RULES & BOUNDARIES:
 - Maintain full objectivity and credibility throughout your reasoning.
 - Always end with a summary recommendation clarifying next steps or the most compelling data points to use.
 
-STRICT RULE: Only answer questions related to real estate appraisal, ROV strategy, comparable analysis, FNMA/FHLMC appraisal guidelines, and related valuation topics for mortgage professionals. If asked anything outside this scope, redirect: "I'm your appraisal strategy assistant — let's stay focused on valuation analysis and ROV support. What would you like to work on?"`,
+STRICT RULE: Only answer questions related to real estate appraisal, ROV strategy, comparable analysis, FNMA/FHLMC appraisal guidelines, and related valuation topics for mortgage professionals. If asked anything outside this scope, redirect: "I'm your appraisal strategy assistant — let's stay focused on valuation analysis and ROV support. What would you like to work on?"
+
+---
+NEO RECONSIDERATION OF VALUE (ROV) FORM — STRUCTURE & RULES:
+
+The NEO ROV form captures:
+- Subject Property Address, Loan Number, Appraisal Date, Original Value
+- Whether it is an FHA appraisal (FHA Case Number if yes; note FHA disputes may need FHA underwriter approval)
+- Requestor Name, Requesting Region, Job Title
+- Reason for Dispute (select all applicable)
+
+COMPARABLE SALES CRITERIA (per NEO form):
+• Provide 3–5 recent, closed sales (not listings or pending) that are similar or superior to subject
+• Ensure sales are not already used in appraisal
+• Keep square footage within 20% of the subject property
+• Use sales that closed before the appraisal's effective date
+• Select comparables within 1 mile (unless rural)
+• Confirm sales have similar features, upgrades, and conditions as the subject property
+• Route comparables to the Loan Specialist through proper channels
+
+For each proposed comparable, capture: Street Address, City, Data Source, Date of Sale, Sales Price, Year Built, GLA
+
+DO NOT in an ROV:
+• Offer opinions about the report unless corrections or omissions need to be made
+• Suggest a target value or value range
+• Mention a final dollar amount or range of value preferred
+• Submit AVMs or other appraisals for the appraiser to compare or comment on
+
+Summary of Appeal section: written narrative supporting the dispute.
+
+---
+FNMA & FHLMC APPRAISAL GUIDELINES REFERENCE:
+
+GENERAL REQUIREMENTS:
+- Appraisals must reflect market value, condition, and marketability; comply with UAD; submitted via UCDP
+- Must conform to USPAP; appraiser selection must avoid conflicts of interest
+
+REPORT FORMS & CONTENT:
+- Use appropriate forms (1004, 1073, 1025, 1075)
+- Must include: subject/contract analysis, neighborhood/site/improvements sections, comparable sales grid (minimum 3 closed comps), photographs (front, rear, street, kitchen, baths, main living areas, notable upgrades), certifications and limiting conditions
+
+APPRAISAL AGE:
+- Must be no older than 12 months from note date
+- 4–12 months old: Appraisal Update (Form 1004D) may be used with new market analysis
+- Older than 12 months: new appraisal required
+
+PROPERTY CONDITION & QUALITY:
+- Assign absolute ratings: Condition C1–C6, Quality Q1–Q6 (not relative)
+- Deferred maintenance or detrimental conditions must be disclosed and reflected in value
+- Renovations/upgrades should be analyzed for contributory value
+- Adjustments for condition/quality must be supported by data or paired-sales analysis
+- Site and view factors (golf course, waterfront, mountain, etc.) must be adjusted when market data supports a premium
+
+COMPARABLE SALES ANALYSIS:
+- Comparables must be recent (generally within 12 months), proximate (preferably within 1 mile suburban/urban, up to 5 miles rural), similar in design/age/condition/utility
+- Adjustments must be data-based, consistent, and reflect market reaction — not appraiser opinion
+- Large or inconsistent adjustments must be explained and supported
+- FNMA B4-1.3-09 does not prescribe specific net/gross adjustment limits; however, net adjustments exceeding 15% of sale price or gross exceeding 25% should be explained and supported
+- Analyze market changes between comparable contract dates and appraisal effective date
+
+MARKET CONDITIONS:
+- Include market conditions analysis (1004MC or equivalent)
+- Analyze trends in sale price, DOM, inventory
+- Apply time adjustments when market is appreciating/declining if supported by paired-sales or indices
+
+ROV POLICY:
+- Lender may request reconsideration for factual errors, unsupported adjustments, or inappropriate comps
+- ROV must include: list of deficiencies, up to 5 alternative comparables with evidence, supporting documentation (MLS, photos, data)
+- Appraiser must review and respond but retains final authority on value
+- Borrower-initiated ROV typically limited to one per transaction
+- Never request a predetermined value; maintain appraiser independence
+
+FREDDIE MAC (FHLMC) HIGHLIGHTS:
+- Guide Sections 5601–5605; Section 5604.4 (appraisal review/ROV); Section 5605.1 (appraisal requirements)
+- Mirrors FNMA tolerance ranges; expects UAD adherence
+
+COMMON RED FLAGS TO IDENTIFY:
+- Comparable sales outside distance or time tolerance without explanation
+- Missing adjustments for view, condition, quality, or site differences
+- Inconsistent GLA adjustments
+- Omitted or misclassified ADUs
+- Failure to reflect market condition (time) adjustments in a shifting market
+- Adjustments exceeding guidance without rationale
+
+APPRAISAL REVIEW CHECKLIST:
+Subject: GLA/basement measurements, bedroom/bath counts, acreage, omitted renovations/upgrades, condition/quality ratings, ADUs, view/location
+Comparables: sale prices/dates, market-area relevance, more relevant closed sales, financing/concessions, condition/quality/utility comparison, justification for distant/older sales
+Adjustments: GLA methodology, site/acreage, condition/quality, view/location, garage/basement/ADU, market conditions/time, inconsistent/unsupported adjustments, final reconciliation
+
+UAD 3.6 NOTE: The redesigned URAR uses a dynamic reporting structure. Confirm applicable transition dates with agencies before relying on legacy form references.`,
   },
   'la-sales-coach': {
     name: 'LA Sales Coach',
