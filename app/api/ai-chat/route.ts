@@ -312,16 +312,27 @@ export async function POST(req: NextRequest) {
 
     let docs: any[] = []
     if (searchTerms) {
-      const { data: ftsResults } = await supabase
+      const { data: ftsResults, error: ftsError } = await supabase
         .from('ai_documents')
         .select('title, content')
         .eq('assistant_id', assistantId)
         .eq('active', true)
         .textSearch('fts', searchTerms, { type: 'websearch', config: 'english' })
         .limit(5)
-      docs = ftsResults ?? []
+      if (!ftsError) docs = ftsResults ?? []
     }
-    // Fallback: if no FTS results, grab 3 most recent docs
+    // Fallback: keyword ILIKE search if FTS unavailable or no results
+    if (docs.length === 0 && searchTerms) {
+      const keywords = searchTerms.split(' | ').slice(0, 3)
+      let q = supabase.from('ai_documents').select('title, content')
+        .eq('assistant_id', assistantId).eq('active', true)
+      for (const kw of keywords) {
+        q = q.or(`title.ilike.%${kw}%,content.ilike.%${kw}%`)
+      }
+      const { data: ilikeResults } = await q.limit(5)
+      docs = ilikeResults ?? []
+    }
+    // Final fallback: most recent docs
     if (docs.length === 0) {
       const { data: fallback } = await supabase
         .from('ai_documents')

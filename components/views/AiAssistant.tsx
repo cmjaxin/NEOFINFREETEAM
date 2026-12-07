@@ -133,6 +133,8 @@ export default function AiAssistant() {
   const [docContent, setDocContent] = useState('')
   const [uploadingDoc, setUploadingDoc] = useState(false)
   const [docMsg, setDocMsg] = useState('')
+  const [seeding, setSeeding] = useState(false)
+  const [seedMsg, setSeedMsg] = useState('')
   const [conversations, setConversations] = useState<ConvSummary[]>([])
   const [convLoading, setConvLoading] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -182,6 +184,36 @@ export default function AiAssistant() {
   }
 
   useEffect(() => { if (showDocs) loadDocs() }, [showDocs, activeTab])
+
+  async function seedKnowledgeBase() {
+    setSeeding(true)
+    setSeedMsg('Loading knowledge base files...')
+    try {
+      const dataRes = await fetch('/kb-seed-data.json')
+      const allDocs: any[] = await dataRes.json()
+      const toSeed = allDocs.filter(d => d.assistant_id === activeTab)
+      setSeedMsg(`Uploading ${toSeed.length} documents in batches...`)
+      const batchSize = 20
+      let inserted = 0
+      for (let i = 0; i < toSeed.length; i += batchSize) {
+        const batch = toSeed.slice(i, i + batchSize)
+        const res = await fetch('/api/admin/seed-kb', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ docs: batch }),
+        })
+        const data = await res.json()
+        if (!res.ok) { setSeedMsg(`Error: ${data.error}`); setSeeding(false); return }
+        inserted += data.inserted
+        setSeedMsg(`Uploaded ${inserted} of ${toSeed.length} documents...`)
+      }
+      setSeedMsg(`✓ Done! ${inserted} documents loaded.`)
+      loadDocs()
+    } catch (e: any) {
+      setSeedMsg(`Error: ${e.message}`)
+    }
+    setSeeding(false)
+  }
 
   async function send(text?: string) {
     const content = (text ?? input).trim()
@@ -352,7 +384,30 @@ export default function AiAssistant() {
                 {docMsg && <span style={{ fontSize: 13, color: docMsg.startsWith('Error') ? '#dc2626' : C.green, fontWeight: 600 }}>{docMsg}</span>}
               </div>
             </div>
-            {docs.length > 0 ? (
+            {activeTab === 'la-sales-coach' && docs.length === 0 && !seeding && (
+            <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 12, padding: 20, marginBottom: 20 }}>
+              <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 6 }}>Load Training Library</div>
+              <div style={{ fontSize: 13, color: C.dim, marginBottom: 16, lineHeight: 1.6 }}>
+                200 documents ready — Discipline 1–5 transcripts, podcast episodes, success scripts, and <em>Exactly What to Say</em>. Click once to load everything.
+              </div>
+              <button onClick={seedKnowledgeBase}
+                style={{ background: C.navy, color: '#fff', border: 'none', borderRadius: 8, padding: '10px 24px', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
+                Load Knowledge Base
+              </button>
+            </div>
+          )}
+          {seeding && (
+            <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 12, padding: 20, marginBottom: 20 }}>
+              <div style={{ fontSize: 14, color: C.navy, fontWeight: 600 }}>{seedMsg}</div>
+              <div style={{ marginTop: 10, height: 4, background: '#BFDBFE', borderRadius: 2 }}>
+                <div style={{ height: '100%', background: C.navy, borderRadius: 2, width: seedMsg.includes('of') ? `${Math.round(parseInt(seedMsg) / 200 * 100)}%` : '10%', transition: 'width 0.3s' }} />
+              </div>
+            </div>
+          )}
+          {seedMsg && !seeding && seedMsg.startsWith('✓') && (
+            <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 10, padding: '12px 16px', marginBottom: 16, fontSize: 14, color: C.green, fontWeight: 600 }}>{seedMsg}</div>
+          )}
+          {docs.length > 0 ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {docs.map((d: any) => (
                   <div key={d.id} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 10, padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
