@@ -306,7 +306,7 @@ export async function POST(req: NextRequest) {
       .replace(/[^a-zA-Z0-9 ]/g, ' ')
       .trim()
       .split(/\s+/)
-      .filter(w => w.length > 3)
+      .filter((w: string) => w.length > 3)
       .slice(0, 8)
       .join(' | ')
 
@@ -347,14 +347,14 @@ export async function POST(req: NextRequest) {
     let knowledgeContext = ''
     if (docs.length > 0) {
       // Extract the most relevant window from each doc (keyword density search)
-      const keywords = searchTerms.split(' | ').map(k => k.toLowerCase())
+      const keywords = searchTerms.split(' | ').map((k: string) => k.toLowerCase())
       const getRelevantWindow = (content: string, windowSize = 4000) => {
         if (content.length <= windowSize) return content
         const lower = content.toLowerCase()
         let bestScore = -1, bestStart = 0
         for (let i = 0; i < content.length - windowSize; i += 500) {
           const window = lower.slice(i, i + windowSize)
-          const score = keywords.reduce((s, k) => s + (window.split(k).length - 1), 0)
+          const score = keywords.reduce((s: number, k: string) => s + (window.split(k).length - 1), 0)
           if (score > bestScore) { bestScore = score; bestStart = i }
         }
         return content.slice(bestStart, bestStart + windowSize)
