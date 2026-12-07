@@ -300,18 +300,56 @@ export async function POST(req: NextRequest) {
     const config = ASSISTANT_CONFIGS[assistantId]
     if (!config) return NextResponse.json({ error: 'Unknown assistant' }, { status: 400 })
 
-    // Fetch knowledge base docs
-    const { data: docs } = await supabase
-      .from('ai_documents')
-      .select('title, content')
-      .eq('assistant_id', assistantId)
-      .eq('active', true)
-      .order('created_at', { ascending: false })
+    // Fetch relevant knowledge base docs via full-text search on user's query
+    const userQuery = messages[messages.length - 1]?.content ?? ''
+    const searchTerms = userQuery
+      .replace(/[^a-zA-Z0-9 ]/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(w => w.length > 3)
+      .slice(0, 8)
+      .join(' | ')
+
+    let docs: any[] = []
+    if (searchTerms) {
+      const { data: ftsResults } = await supabase
+        .from('ai_documents')
+        .select('title, content')
+        .eq('assistant_id', assistantId)
+        .eq('active', true)
+        .textSearch('fts', searchTerms, { type: 'websearch', config: 'english' })
+        .limit(5)
+      docs = ftsResults ?? []
+    }
+    // Fallback: if no FTS results, grab 3 most recent docs
+    if (docs.length === 0) {
+      const { data: fallback } = await supabase
+        .from('ai_documents')
+        .select('title, content')
+        .eq('assistant_id', assistantId)
+        .eq('active', true)
+        .order('created_at', { ascending: false })
+        .limit(3)
+      docs = fallback ?? []
+    }
 
     let knowledgeContext = ''
-    if (docs && docs.length > 0) {
+    if (docs.length > 0) {
+      // Extract the most relevant window from each doc (keyword density search)
+      const keywords = searchTerms.split(' | ').map(k => k.toLowerCase())
+      const getRelevantWindow = (content: string, windowSize = 4000) => {
+        if (content.length <= windowSize) return content
+        const lower = content.toLowerCase()
+        let bestScore = -1, bestStart = 0
+        for (let i = 0; i < content.length - windowSize; i += 500) {
+          const window = lower.slice(i, i + windowSize)
+          const score = keywords.reduce((s, k) => s + (window.split(k).length - 1), 0)
+          if (score > bestScore) { bestScore = score; bestStart = i }
+        }
+        return content.slice(bestStart, bestStart + windowSize)
+      }
       knowledgeContext = '\n\n---\nKNOWLEDGE BASE CONTEXT:\n' +
-        docs.map((d: any) => `[${d.title}]\n${d.content?.slice(0, 3000)}`).join('\n\n---\n')
+        docs.map((d: any) => `[${d.title}]\n${getRelevantWindow(d.content ?? '')}`).join('\n\n---\n')
     }
 
     const systemPrompt = config.systemPrompt + knowledgeContext +
