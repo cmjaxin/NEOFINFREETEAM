@@ -53,6 +53,26 @@ function TypingDots() {
   )
 }
 
+function renderMarkdown(text: string): string {
+  return text
+    // Horizontal rules
+    .replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #E4E8EC;margin:12px 0">')
+    // H2/H3 headings
+    .replace(/^### (.+)$/gm, '<h3 style="font-size:14px;font-weight:800;margin:14px 0 4px">$1</h3>')
+    .replace(/^## (.+)$/gm, '<h2 style="font-size:15px;font-weight:800;margin:16px 0 6px">$1</h2>')
+    // Bold+italic, bold, italic
+    .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    // Checkmarks and bullets
+    .replace(/^✓ (.+)$/gm, '<div style="display:flex;gap:8px;margin:3px 0"><span style="color:#16a34a;font-weight:700">✓</span><span>$1</span></div>')
+    .replace(/^[•\-] (.+)$/gm, '<div style="display:flex;gap:8px;margin:3px 0"><span style="color:#6B7280">•</span><span>$1</span></div>')
+    .replace(/^\d+\. (.+)$/gm, '<div style="margin:4px 0 4px 4px">$1</div>')
+    // Blank lines to spacing
+    .replace(/\n\n/g, '<div style="height:8px"></div>')
+    .replace(/\n/g, '<br>')
+}
+
 function MessageBubble({ msg }: { msg: Message }) {
   const isUser = msg.role === 'user'
   return (
@@ -67,9 +87,11 @@ function MessageBubble({ msg }: { msg: Message }) {
         color: isUser ? '#fff' : C.text,
         fontSize: 14, lineHeight: 1.65,
         border: isUser ? 'none' : `1px solid ${C.border}`,
-        whiteSpace: 'pre-wrap', boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
-      }}>
-        {msg.content}
+        boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+      }}
+        {...(!isUser ? { dangerouslySetInnerHTML: { __html: renderMarkdown(msg.content) } } : {})}
+      >
+        {isUser ? msg.content : null}
       </div>
     </div>
   )
