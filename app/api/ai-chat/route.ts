@@ -198,7 +198,7 @@ export async function POST(req: NextRequest) {
       (transcript ? `\n\n---\nCALL TRANSCRIPT UPLOADED FOR ANALYSIS:\n${transcript}` : '')
 
     const response = await client.messages.create({
-      model: 'claude-haiku-4-5',
+      model: 'claude-haiku-5-5',
       max_tokens: 2048,
       system: systemPrompt,
       messages: messages.map((m: any) => ({ role: m.role, content: m.content })),

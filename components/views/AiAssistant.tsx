@@ -213,8 +213,8 @@ export default function AiAssistant() {
       } else {
         setMessages([...nextMsgs, { role: 'assistant', content: `Error: ${data.error ?? 'Something went wrong'}` }])
       }
-    } catch {
-      setMessages([...nextMsgs, { role: 'assistant', content: 'Connection error. Please try again.' }])
+    } catch (err: any) {
+      setMessages([...nextMsgs, { role: 'assistant', content: `Error: ${err?.message ?? 'Connection failed — check API key in Vercel env vars'}` }])
     }
     setLoading(false)
   }
