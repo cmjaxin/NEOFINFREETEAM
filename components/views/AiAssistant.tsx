@@ -25,6 +25,18 @@ const ASSISTANTS: Assistant[] = [
       'Give me feedback on this sales call transcript',
     ],
   },
+  {
+    id: 'appraisal-guru',
+    label: 'Appraisal GURU',
+    icon: '🏠',
+    description: 'Certified appraisal strategy for challenging low valuations. Upload an appraisal and get a professional ROV rebuttal with FNMA/FHLMC compliance.',
+    starters: [
+      'Review this appraisal for missed value opportunities',
+      'Help me write a Reconsideration of Value letter',
+      'What comps should I challenge in this appraisal?',
+      'Explain FNMA guidelines on comparable selection',
+    ],
+  },
 ]
 
 interface Message { role: 'user' | 'assistant'; content: string }
