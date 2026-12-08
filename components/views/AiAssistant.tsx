@@ -207,13 +207,16 @@ export default function AiAssistant() {
       setSeedMsg(`Uploading ${toSeed.length} documents in batches...`)
       const batchSize = 20
       let inserted = 0
+      // First batch sends assistantId so the server clears old docs before inserting
+      let isFirst = true
       for (let i = 0; i < toSeed.length; i += batchSize) {
         const batch = toSeed.slice(i, i + batchSize)
         const res = await fetch('/api/admin/seed-kb', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ docs: batch }),
+          body: JSON.stringify({ docs: batch, assistantId: isFirst ? activeTab : undefined }),
         })
+        isFirst = false
         const data = await res.json()
         if (!res.ok) { setSeedMsg(`Error: ${data.error}`); setSeeding(false); return }
         inserted += data.inserted

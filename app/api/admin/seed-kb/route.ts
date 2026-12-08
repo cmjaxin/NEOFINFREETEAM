@@ -9,8 +9,17 @@ export async function POST(req: NextRequest) {
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
   if (profile?.role !== 'admin') return NextResponse.json({ error: 'Admin only' }, { status: 403 })
 
-  const { docs } = await req.json()
+  const { docs, assistantId } = await req.json()
   if (!Array.isArray(docs)) return NextResponse.json({ error: 'Invalid payload' }, { status: 400 })
+
+  // Delete existing docs for this assistant first (clean replace)
+  if (assistantId) {
+    const { error: delError } = await supabase
+      .from('ai_documents')
+      .delete()
+      .eq('assistant_id', assistantId)
+    if (delError) return NextResponse.json({ error: `Delete failed: ${delError.message}` }, { status: 500 })
+  }
 
   const rows = docs.map((d: any) => ({
     assistant_id: d.assistant_id,
