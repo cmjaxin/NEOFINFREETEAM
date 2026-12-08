@@ -15,8 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const supabase = await createClient()
   const { data } = await supabase.from('marketing_partners').select('name')
   const match = (data ?? []).find((p: any) => slugify(p.name) === slug)
-  if (!match) return { title: 'Partner Hub' }
-  return { title: `${match.name} — Partner Hub | NEO Home Loans` }
+  if (match) return { title: `${match.name} — Partner Hub | NEO Home Loans` }
+  // Fall back to listing partner_name
+  const { data: names } = await supabase.from('open_house_pages').select('partner_name').eq('status', 'active').eq('page_type', 'listing').not('partner_name', 'is', null)
+  const nameMatch = (names ?? []).find((r: any) => slugify(r.partner_name) === slug)
+  if (nameMatch) return { title: `${nameMatch.partner_name} — Partner Hub | NEO Home Loans` }
+  return { title: 'Partner Hub' }
 }
 
 export default async function PartnerHubPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -24,8 +28,20 @@ export default async function PartnerHubPage({ params }: { params: Promise<{ slu
   const supabase = await createClient()
 
   const { data: allPartners } = await supabase.from('marketing_partners').select('*')
-  const partner = (allPartners ?? []).find((p: any) => slugify(p.name) === slug)
-  if (!partner) notFound()
+  let partner = (allPartners ?? []).find((p: any) => slugify(p.name) === slug) as any
+
+  // If not in marketing_partners, look for a matching partner_name on a listing
+  if (!partner) {
+    const { data: allNames } = await supabase
+      .from('open_house_pages')
+      .select('partner_name')
+      .eq('status', 'active')
+      .eq('page_type', 'listing')
+      .not('partner_name', 'is', null)
+    const match = (allNames ?? []).find((r: any) => slugify(r.partner_name) === slug)
+    if (!match) notFound()
+    partner = { name: match.partner_name }
+  }
 
   const { data: listings } = await supabase
     .from('open_house_pages')
