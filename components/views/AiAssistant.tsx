@@ -27,7 +27,7 @@ const ASSISTANTS: Assistant[] = [
   },
   {
     id: 'deal-desk',
-    label: 'Deal Desk',
+    label: 'Better Jumbo & Non-Delegated Deal Desk',
     icon: '📋',
     description: 'Jumbo, Non-QM & non-delegated underwriting. Guideline-based eligibility answers with direct citations from uploaded investor guidelines.',
     starters: [
@@ -442,7 +442,7 @@ export default function AiAssistant() {
                 {docMsg && <span style={{ fontSize: 13, color: docMsg.startsWith('Error') ? '#dc2626' : C.green, fontWeight: 600 }}>{docMsg}</span>}
               </div>
             </div>
-            {activeTab === 'la-sales-coach' && docs.length === 0 && !seeding && (
+            {(activeTab === 'la-sales-coach' || activeTab === 'deal-desk') && docs.length === 0 && !seeding && (
             <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 12, padding: 20, marginBottom: 20 }}>
               <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 6 }}>Load Training Library</div>
               <div style={{ fontSize: 13, color: C.dim, marginBottom: 16, lineHeight: 1.6 }}>
