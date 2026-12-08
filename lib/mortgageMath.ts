@@ -81,16 +81,20 @@ export function calculateScenario(inputs: ScenarioInputs): ScenarioResult {
   } = inputs
 
   const downAmt = listPrice * downPct / 100
-  const loanAmount = listPrice - downAmt
-  const ltv = (loanAmount / listPrice) * 100
+  const baseLoanAmount = listPrice - downAmt
+  const ltv = (baseLoanAmount / listPrice) * 100
 
-  // MI
+  // FHA finances the 1.75% UFMIP into the loan amount for PI calculation
+  const ufmip = loanType === 'FHA' ? baseLoanAmount * 0.0175 : 0
+  const loanAmount = baseLoanAmount + ufmip
+
+  // MI (annual MIP calculated on base loan, not including UFMIP)
   let mi = 0
   const miRate = inputs.miRatePct
   if (loanType === 'FHA') {
-    mi = fhaMonthlyMIP(loanAmount, termYears, ltv)
+    mi = fhaMonthlyMIP(baseLoanAmount, termYears, ltv)
   } else if (loanType === 'Conventional' && ltv > 80) {
-    mi = convMI(loanAmount, miRate ?? estimateConvMI(ltv, noteRate))
+    mi = convMI(baseLoanAmount, miRate ?? estimateConvMI(ltv, noteRate))
   }
 
   const extras = monthlyTax + monthlyInsurance + monthlyHoa + mi
