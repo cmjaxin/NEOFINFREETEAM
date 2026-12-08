@@ -1610,7 +1610,7 @@ function RateGraphicModal({ page, onClose }: { page: OHPage; onClose: () => void
 }
 
 function PageCard({ page, onEdit, onDelete }: { page: OHPage; onEdit: () => void; onDelete: () => void }) {
-  const { supabase, profile } = useApp()
+  const { supabase } = useApp()
   const url = `/listing-presentation/${page.slug}`
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [showCreateOH, setShowCreateOH] = useState(false)
@@ -1619,64 +1619,6 @@ function PageCard({ page, onEdit, onDelete }: { page: OHPage; onEdit: () => void
   const [showRateGraphic, setShowRateGraphic] = useState(false)
   const [createdSlug, setCreatedSlug] = useState<string | null>(null)
   const [linkedOH, setLinkedOH] = useState<OHPage[]>([])
-  const [showSRPicker, setShowSRPicker] = useState(false)
-  const [srSlots, setSrSlots] = useState<OHPage[]>([])
-  const [srLoading, setSrLoading] = useState(false)
-  const [srSaving, setSrSaving] = useState(false)
-
-  async function openSRPicker() {
-    setShowSRPicker(true)
-    if (srSlots.length > 0) return
-    setSrLoading(true)
-    const { data } = await supabase.from('open_house_pages').select('*')
-      .eq('created_by', profile!.id).eq('page_type', 'sign_rider').order('slug')
-    setSrSlots((data ?? []) as OHPage[])
-    setSrLoading(false)
-  }
-
-  async function pushToSignRider(slot: OHPage) {
-    setSrSaving(true)
-    // Find linked open house for this listing by address
-    const { data: ohRows } = await supabase.from('open_house_pages').select('*')
-      .eq('address', page.address).eq('page_type', 'open_house').eq('status', 'active').limit(1)
-    const src: OHPage = ohRows && ohRows.length > 0 ? ohRows[0] as OHPage : page
-    await supabase.from('open_house_pages').update({
-      address:        src.address,
-      city:           src.city,
-      state:          src.state,
-      zip:            src.zip,
-      beds:           src.beds,
-      baths:          src.baths,
-      sqft:           src.sqft,
-      lot_size:       src.lot_size,
-      year_built:     src.year_built,
-      description:    src.description,
-      list_price:     src.list_price,
-      photos:         src.photos,
-      tca_url:        (src as any).tca_url ?? null,
-      tca_screenshot: (src as any).tca_screenshot ?? null,
-      loom_url:       (src as any).loom_url ?? null,
-      callout_text:   (src as any).callout_text ?? null,
-      rate_scenarios: (src as any).rate_scenarios ?? null,
-      advisor_name:   src.advisor_name,
-      advisor_title:  src.advisor_title,
-      advisor_email:  src.advisor_email,
-      advisor_phone:  src.advisor_phone,
-      advisor_nmls:   src.advisor_nmls,
-      advisor_photo:  src.advisor_photo,
-      partner_name:   src.partner_name,
-      partner_title:  src.partner_title,
-      partner_email:  src.partner_email,
-      partner_phone:  src.partner_phone,
-      partner_nmls:   src.partner_nmls,
-      partner_photo:  src.partner_photo,
-      partner_logo:   src.partner_logo,
-      updated_at:     new Date().toISOString(),
-    }).eq('id', slot.id)
-    setSrSaving(false)
-    setShowSRPicker(false)
-  }
-
   async function deleteOH(oh: OHPage) {
     const { error } = await supabase.from('open_house_pages').delete().eq('id', oh.id)
     if (error) {
@@ -1746,10 +1688,6 @@ function PageCard({ page, onEdit, onDelete }: { page: OHPage; onEdit: () => void
               style={{ padding: '8px 12px', background: 'rgba(91,203,245,0.08)', border: `1px solid rgba(91,203,245,0.35)`, borderRadius: 8, fontSize: 12, color: C.navy, cursor: 'pointer', fontWeight: 700 }}>
               + Open House
             </button>
-            <button onClick={openSRPicker}
-              style={{ padding: '8px 12px', background: 'rgba(91,203,245,0.08)', border: `1px solid rgba(91,203,245,0.35)`, borderRadius: 8, fontSize: 12, color: C.navy, cursor: 'pointer', fontWeight: 700 }}>
-              🪧 Sign Rider
-            </button>
             {linkedOH.map(oh => (
               <span key={oh.id} style={{ display: 'contents' }}>
                 <button onClick={() => setEditingOH(oh)}
@@ -1818,44 +1756,6 @@ function PageCard({ page, onEdit, onDelete }: { page: OHPage; onEdit: () => void
         </div>
       )}
       {showRateGraphic && <RateGraphicModal page={page} onClose={() => setShowRateGraphic(false)} />}
-      {showSRPicker && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
-          onClick={() => setShowSRPicker(false)}>
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(10,37,64,0.65)', backdropFilter: 'blur(4px)' }} />
-          <div style={{ position: 'relative', background: '#fff', borderRadius: 20, width: '100%', maxWidth: 420, maxHeight: '80vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 60px rgba(0,0,0,0.3)', overflow: 'hidden' }}
-            onClick={e => e.stopPropagation()}>
-            <div style={{ background: C.navy, padding: '18px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div>
-                <div style={{ color: '#fff', fontWeight: 800, fontSize: 15 }}>Push to Sign Rider</div>
-                <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: 12, marginTop: 2 }}>{page.address}</div>
-              </div>
-              <button onClick={() => setShowSRPicker(false)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: 8, padding: '6px 10px', color: '#fff', cursor: 'pointer', fontSize: 14 }}>✕</button>
-            </div>
-            <div style={{ overflowY: 'auto', flex: 1 }}>
-              {srLoading ? (
-                <div style={{ padding: 24, textAlign: 'center', color: C.muted }}>Loading slots…</div>
-              ) : srSlots.length === 0 ? (
-                <div style={{ padding: 24, textAlign: 'center', color: C.muted }}>No sign rider slots found. Set them up in the Sign Riders tab.</div>
-              ) : srSlots.map((slot, i) => {
-                const slotNum = Number(slot.slug.split('-').pop())
-                const inUse = slot.address && !slot.address.startsWith('Sign Rider ')
-                return (
-                  <button key={slot.id} disabled={srSaving} onClick={() => pushToSignRider(slot)}
-                    style={{ width: '100%', textAlign: 'left', padding: '12px 20px', background: 'transparent', border: 'none', borderBottom: `1px solid ${C.border}`, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 13, color: C.navy }}>Slot {slotNum || i + 1}</div>
-                      <div style={{ fontSize: 11, color: inUse ? C.muted : '#9CA3AF', marginTop: 1 }}>{inUse ? slot.address : 'Empty'}</div>
-                    </div>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: inUse ? '#D97706' : C.accent, background: inUse ? '#FEF3C7' : 'rgba(91,203,245,0.1)', borderRadius: 6, padding: '3px 8px', flexShrink: 0 }}>
-                      {srSaving ? '…' : inUse ? 'Replace' : 'Use'}
-                    </div>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      )}
       {createdSlug && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
           onClick={() => { setCreatedSlug(null); setShowCreateOH(false) }}>

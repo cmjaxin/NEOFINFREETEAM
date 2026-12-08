@@ -73,56 +73,9 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
   const [importLoading, setImportLoading] = useState(false)
   const [importError, setImportError] = useState('')
   const [showImport, setShowImport] = useState(false)
-  const [openHouses, setOpenHouses] = useState<SRPage[]>([])
-  const [showOHPicker, setShowOHPicker] = useState(false)
   const photoRef = useRef<HTMLInputElement>(null)
   const tcaRef = useRef<HTMLInputElement>(null)
   const [marketingPartners, setMarketingPartners] = useState<MarketingPartner[]>([])
-
-  useEffect(() => {
-    if (!profile?.id) return
-    supabase.from('open_house_pages').select('*')
-      .eq('created_by', profile.id).eq('page_type', 'open_house').eq('status', 'active')
-      .order('created_at', { ascending: false })
-      .then(({ data }) => setOpenHouses((data ?? []) as SRPage[]))
-  }, [profile?.id])
-
-  function applyOpenHouse(oh: SRPage) {
-    setForm(f => ({
-      ...f,
-      address:       oh.address       || f.address,
-      city:          oh.city          || f.city,
-      state:         oh.state         || f.state,
-      zip:           oh.zip           || f.zip,
-      beds:          oh.beds          != null ? String(oh.beds)       : f.beds,
-      baths:         oh.baths         != null ? String(oh.baths)      : f.baths,
-      sqft:          oh.sqft          != null ? String(oh.sqft)       : f.sqft,
-      lot_size:      oh.lot_size      || f.lot_size,
-      year_built:    oh.year_built    != null ? String(oh.year_built) : f.year_built,
-      description:   oh.description   || f.description,
-      list_price:    oh.list_price    != null ? String(oh.list_price) : f.list_price,
-      photos:        oh.photos?.length > 0 ? oh.photos : f.photos,
-      tca_url:       oh.tca_url       || f.tca_url,
-      tca_screenshot: oh.tca_screenshot || f.tca_screenshot,
-      loom_url:      oh.loom_url      || f.loom_url,
-      advisor_name:  oh.advisor_name  || f.advisor_name,
-      advisor_title: oh.advisor_title || f.advisor_title,
-      advisor_email: oh.advisor_email || f.advisor_email,
-      advisor_phone: oh.advisor_phone || f.advisor_phone,
-      advisor_nmls:  oh.advisor_nmls  || f.advisor_nmls,
-      advisor_photo: oh.advisor_photo || f.advisor_photo,
-      partner_name:  oh.partner_name  || f.partner_name,
-      partner_title: oh.partner_title || f.partner_title,
-      partner_email: oh.partner_email || f.partner_email,
-      partner_phone: oh.partner_phone || f.partner_phone,
-      partner_nmls:  oh.partner_nmls  || f.partner_nmls,
-      partner_photo: oh.partner_photo || f.partner_photo,
-      partner_logo:  oh.partner_logo  || f.partner_logo,
-      rate_scenarios: oh.rate_scenarios?.length > 0 ? oh.rate_scenarios : f.rate_scenarios,
-    }))
-    if (oh.partner_name) setShowPartner(true)
-    setShowOHPicker(false)
-  }
 
   useEffect(() => {
     if (!profile?.email) return
@@ -467,33 +420,13 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
 
           {/* Property Info */}
           <section>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
               <SectionHead title="Property" />
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button type="button" onClick={() => setShowOHPicker(v => !v)}
-                  style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(91,203,245,0.1)', border: '1px solid rgba(91,203,245,0.4)', borderRadius: 8, padding: '6px 12px', fontSize: 12, fontWeight: 700, color: C.navy, cursor: 'pointer' }}>
-                  🏡 Import from Open House
-                </button>
-                <button type="button" onClick={() => { setShowImport(v => !v); setImportError('') }}
-                  style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 8, padding: '6px 12px', fontSize: 12, fontWeight: 700, color: '#1D4ED8', cursor: 'pointer' }}>
-                  ✨ Import from listing link
-                </button>
-              </div>
+              <button type="button" onClick={() => { setShowImport(v => !v); setImportError('') }}
+                style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 8, padding: '6px 12px', fontSize: 12, fontWeight: 700, color: '#1D4ED8', cursor: 'pointer' }}>
+                ✨ Import from listing link
+              </button>
             </div>
-            {showOHPicker && (
-              <div style={{ marginBottom: 16, background: C.white, border: `1px solid ${C.border}`, borderRadius: 10, overflow: 'hidden' }}>
-                <div style={{ padding: '10px 14px', background: C.navy, color: '#fff', fontSize: 12, fontWeight: 700 }}>Select an Open House to import from</div>
-                {openHouses.length === 0 ? (
-                  <div style={{ padding: 16, fontSize: 13, color: C.muted }}>No active open houses found.</div>
-                ) : openHouses.map(oh => (
-                  <button key={oh.id} type="button" onClick={() => applyOpenHouse(oh)}
-                    style={{ width: '100%', textAlign: 'left', padding: '10px 14px', background: 'transparent', border: 'none', borderBottom: `1px solid ${C.border}`, cursor: 'pointer', fontSize: 13, color: C.text }}>
-                    <div style={{ fontWeight: 700 }}>{oh.address}</div>
-                    <div style={{ fontSize: 11, color: C.muted }}>{oh.city}{oh.city && oh.state ? ', ' : ''}{oh.state}{oh.list_price ? ' · $' + Math.round(oh.list_price).toLocaleString() : ''}</div>
-                  </button>
-                ))}
-              </div>
-            )}
             {showImport && (
               <div style={{ marginBottom: 16, padding: 16, background: '#F8FAFC', border: '1px solid #E4E8EC', borderRadius: 10 }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: '#374151', marginBottom: 4 }}>Paste a Zillow, Realtor.com, or MLS listing URL</div>
@@ -798,10 +731,63 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
 }
 
 // ─── Page Card ────────────────────────────────────────────────────────────────
-function PageCard({ page, onEdit, slotNum, onClear }: { page: SRPage; onEdit: () => void; slotNum: number; onClear: () => void }) {
+function PageCard({ page, onEdit, slotNum, onClear, onRefresh }: { page: SRPage; onEdit: () => void; slotNum: number; onClear: () => void; onRefresh: () => void }) {
+  const { supabase, profile } = useApp()
   const url = `/sign-rider/${page.slug}`
   const [copied, setCopied] = useState(false)
   const [confirmClear, setConfirmClear] = useState(false)
+  const [showPushPicker, setShowPushPicker] = useState(false)
+  const [listings, setListings] = useState<SRPage[]>([])
+  const [pushSaving, setPushSaving] = useState(false)
+
+  async function openPushPicker() {
+    setShowPushPicker(true)
+    if (listings.length > 0) return
+    const { data } = await supabase.from('open_house_pages').select('*')
+      .eq('created_by', profile!.id).eq('page_type', 'open_house').eq('status', 'active')
+      .order('created_at', { ascending: false })
+    setListings((data ?? []) as SRPage[])
+  }
+
+  async function pushFrom(src: SRPage) {
+    setPushSaving(true)
+    await supabase.from('open_house_pages').update({
+      address:        src.address,
+      city:           src.city,
+      state:          src.state,
+      zip:            src.zip,
+      beds:           src.beds,
+      baths:          src.baths,
+      sqft:           src.sqft,
+      lot_size:       src.lot_size,
+      year_built:     src.year_built,
+      description:    src.description,
+      list_price:     src.list_price,
+      photos:         src.photos,
+      tca_url:        (src as any).tca_url ?? null,
+      tca_screenshot: (src as any).tca_screenshot ?? null,
+      loom_url:       (src as any).loom_url ?? null,
+      callout_text:   (src as any).callout_text ?? null,
+      rate_scenarios: (src as any).rate_scenarios ?? null,
+      advisor_name:   src.advisor_name,
+      advisor_title:  src.advisor_title,
+      advisor_email:  src.advisor_email,
+      advisor_phone:  src.advisor_phone,
+      advisor_nmls:   src.advisor_nmls,
+      advisor_photo:  src.advisor_photo,
+      partner_name:   src.partner_name,
+      partner_title:  src.partner_title,
+      partner_email:  src.partner_email,
+      partner_phone:  src.partner_phone,
+      partner_nmls:   src.partner_nmls,
+      partner_photo:  src.partner_photo,
+      partner_logo:   src.partner_logo,
+      updated_at:     new Date().toISOString(),
+    }).eq('id', page.id)
+    setPushSaving(false)
+    setShowPushPicker(false)
+    onRefresh()
+  }
 
   function copyLink() {
     navigator.clipboard.writeText(window.location.origin + url)
@@ -874,6 +860,10 @@ function PageCard({ page, onEdit, slotNum, onClear }: { page: SRPage; onEdit: ()
               style={{ flex: 1, padding: '8px 0', background: C.navy, borderRadius: 8, color: '#fff', fontSize: 12, fontWeight: 700, textAlign: 'center', textDecoration: 'none' }}>
               View Page
             </a>
+            <button onClick={openPushPicker}
+              style={{ padding: '8px 12px', background: 'rgba(91,203,245,0.08)', border: `1px solid rgba(91,203,245,0.35)`, borderRadius: 8, fontSize: 12, color: C.navy, cursor: 'pointer', fontWeight: 700 }}>
+              🏡 Push from Listing
+            </button>
             <button onClick={onEdit}
               style={{ padding: '8px 12px', background: C.bg, border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 12, color: C.dim, cursor: 'pointer', fontWeight: 600 }}>
               Edit
@@ -885,6 +875,38 @@ function PageCard({ page, onEdit, slotNum, onClear }: { page: SRPage; onEdit: ()
           </div>
         )}
       </div>
+      {showPushPicker && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
+          onClick={() => setShowPushPicker(false)}>
+          <div style={{ position: 'absolute', inset: 0, background: 'rgba(10,37,64,0.65)', backdropFilter: 'blur(4px)' }} />
+          <div style={{ position: 'relative', background: '#fff', borderRadius: 20, width: '100%', maxWidth: 420, maxHeight: '80vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 60px rgba(0,0,0,0.3)', overflow: 'hidden' }}
+            onClick={e => e.stopPropagation()}>
+            <div style={{ background: C.navy, padding: '18px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div>
+                <div style={{ color: '#fff', fontWeight: 800, fontSize: 15 }}>Push to Sign Rider {slotNum}</div>
+                <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: 12, marginTop: 2 }}>Select a listing to import all data from</div>
+              </div>
+              <button onClick={() => setShowPushPicker(false)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: 8, padding: '6px 10px', color: '#fff', cursor: 'pointer', fontSize: 14 }}>✕</button>
+            </div>
+            <div style={{ overflowY: 'auto', flex: 1 }}>
+              {listings.length === 0 ? (
+                <div style={{ padding: 24, textAlign: 'center', color: C.muted }}>No active open house listings found.</div>
+              ) : listings.map(oh => (
+                <button key={oh.id} disabled={pushSaving} onClick={() => pushFrom(oh)}
+                  style={{ width: '100%', textAlign: 'left', padding: '12px 20px', background: 'transparent', border: 'none', borderBottom: `1px solid ${C.border}`, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: 13, color: C.navy }}>{oh.address}</div>
+                    <div style={{ fontSize: 11, color: C.muted, marginTop: 1 }}>{oh.city}{oh.city && oh.state ? ', ' : ''}{oh.state}{oh.list_price ? ' · $' + Math.round(oh.list_price as any).toLocaleString() : ''}</div>
+                  </div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: C.accent, background: 'rgba(91,203,245,0.1)', borderRadius: 6, padding: '3px 8px', flexShrink: 0 }}>
+                    {pushSaving ? '…' : 'Push'}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -978,7 +1000,7 @@ export default function SignRidersView() {
         <>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20 }}>
           {visibleSlots.map((p, i) => p ? (
-            <PageCard key={p.id} page={p} slotNum={i + 1} onEdit={() => setEditingPage(p)} onClear={async () => {
+            <PageCard key={p.id} page={p} slotNum={i + 1} onRefresh={reload} onEdit={() => setEditingPage(p)} onClear={async () => {
               await supabase.from('open_house_pages').update({
                 address: `Sign Rider ${i + 1}`, city: '', state: 'UT', zip: '',
                 beds: null, baths: null, sqft: null, list_price: null,
