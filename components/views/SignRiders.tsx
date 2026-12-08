@@ -744,13 +744,20 @@ function PageCard({ page, onEdit, slotNum, onClear, onRefresh }: { page: SRPage;
     setShowPushPicker(true)
     if (listings.length > 0) return
     const { data } = await supabase.from('open_house_pages').select('*')
-      .eq('created_by', profile!.id).eq('page_type', 'open_house').eq('status', 'active')
+      .eq('created_by', profile!.id).in('page_type', ['listing', 'open_house']).eq('status', 'active')
       .order('created_at', { ascending: false })
     setListings((data ?? []) as SRPage[])
   }
 
   async function pushFrom(src: SRPage) {
     setPushSaving(true)
+    // Also fetch the parent listing row to get rate_scenarios if the open house doesn't have them
+    const { data: listingRows } = await supabase.from('open_house_pages').select('rate_scenarios')
+      .eq('address', src.address).eq('page_type', 'listing').eq('status', 'active').limit(1)
+    const listingRateScenarios = listingRows?.[0]?.rate_scenarios
+    const rateScenarios = (src as any).rate_scenarios?.length > 0
+      ? (src as any).rate_scenarios
+      : listingRateScenarios?.length > 0 ? listingRateScenarios : null
     await supabase.from('open_house_pages').update({
       address:        src.address,
       city:           src.city,
@@ -768,7 +775,7 @@ function PageCard({ page, onEdit, slotNum, onClear, onRefresh }: { page: SRPage;
       tca_screenshot: (src as any).tca_screenshot ?? null,
       loom_url:       (src as any).loom_url ?? null,
       callout_text:   (src as any).callout_text ?? null,
-      rate_scenarios: (src as any).rate_scenarios ?? null,
+      rate_scenarios: rateScenarios,
       advisor_name:   src.advisor_name,
       advisor_title:  src.advisor_title,
       advisor_email:  src.advisor_email,
