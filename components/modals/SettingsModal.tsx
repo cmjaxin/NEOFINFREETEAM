@@ -6,13 +6,14 @@ import { Input, Label } from '@/components/ui/Input'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 
-async function uploadFile(supabase: any, file: File): Promise<string> {
-  const ext = file.name.split('.').pop()
-  const path = `profile-headshots/${Date.now()}.${ext}`
-  const { error } = await supabase.storage.from('marketing-assets').upload(path, file, { contentType: file.type, upsert: true })
-  if (error) throw error
-  const { data } = supabase.storage.from('marketing-assets').getPublicUrl(path)
-  return data.publicUrl
+async function uploadFile(_supabase: unknown, file: File): Promise<string> {
+  const fd = new FormData()
+  fd.append('file', file)
+  fd.append('folder', 'profile-headshots')
+  const res = await fetch('/api/upload-asset', { method: 'POST', body: fd })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error ?? 'Upload failed')
+  return data.url
 }
 
 export default function SettingsModal() {

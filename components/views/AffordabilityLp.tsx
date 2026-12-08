@@ -102,16 +102,17 @@ export default function AffordabilityLp() {
     if (!profile?.id) return
     setUploadingIdx(idx)
     setMsg('')
-    const ext = file.name.split('.').pop() ?? 'png'
-    const path = `affordability/${profile.id}/chart-${idx + 1}-${Date.now()}.${ext}`
-    const { error } = await supabase.storage.from('marketing-assets').upload(path, file, { upsert: true })
-    if (error) {
-      setMsg('Upload failed: ' + error.message)
+    const fd = new FormData()
+    fd.append('file', file)
+    fd.append('folder', `affordability/${profile.id}`)
+    const uploadRes = await fetch('/api/upload-asset', { method: 'POST', body: fd })
+    const uploadData = await uploadRes.json()
+    if (!uploadRes.ok) {
+      setMsg('Upload failed: ' + (uploadData.error ?? 'Unknown error'))
       setUploadingIdx(null)
       return
     }
-    const { data: urlData } = supabase.storage.from('marketing-assets').getPublicUrl(path)
-    const url = urlData.publicUrl
+    const url = uploadData.url
     setImageUrls(prev => {
       const next = [...prev]
       next[idx] = url

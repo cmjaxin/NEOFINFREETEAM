@@ -303,12 +303,14 @@ function DropZone({ onFile, label = 'Drop image here or click to browse', small 
 
 // ─── Image upload helper ──────────────────────────────────────────────────────
 
-async function uploadFile(supabase: any, file: File, folder: string): Promise<string> {
-  const path = `${folder}/${uid()}.${file.name.split('.').pop()}`
-  const { error } = await supabase.storage.from('marketing-assets').upload(path, file, { contentType: file.type })
-  if (error) throw error
-  const { data } = supabase.storage.from('marketing-assets').getPublicUrl(path)
-  return data.publicUrl
+async function uploadFile(_supabase: unknown, file: File, folder: string): Promise<string> {
+  const fd = new FormData()
+  fd.append('file', file)
+  fd.append('folder', folder)
+  const res = await fetch('/api/upload-asset', { method: 'POST', body: fd })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error ?? 'Upload failed')
+  return data.url
 }
 
 // ─── Partner Form Modal ───────────────────────────────────────────────────────
