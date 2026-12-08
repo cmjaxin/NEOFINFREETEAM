@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .select('address, city, state, list_price, description, photos')
     .eq('slug', slug)
     .eq('status', 'active')
-    .eq('page_type', 'open_house')
+    .eq('page_type', 'sign_rider')
     .single()
 
   if (!data) {
@@ -48,5 +48,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { slug } = await params
-  return <PageClient slug={slug} pageType="open_house" />
+  return <PageClient slug={slug} />
 }
