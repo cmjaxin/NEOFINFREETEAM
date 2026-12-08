@@ -26,6 +26,18 @@ const ASSISTANTS: Assistant[] = [
     ],
   },
   {
+    id: 'deal-desk',
+    label: 'Deal Desk',
+    icon: '📋',
+    description: 'Jumbo, Non-QM & non-delegated underwriting. Guideline-based eligibility answers with direct citations from uploaded investor guidelines.',
+    starters: [
+      'Compare Jumbo guidelines for a loan scenario',
+      'What are the reserve requirements for Chase Jumbo?',
+      'Review this scenario for guideline eligibility',
+      'What are the DSCR requirements for a Non-QM loan?',
+    ],
+  },
+  {
     id: 'appraisal-guru',
     label: 'Appraisal GURU',
     icon: '🏠',
