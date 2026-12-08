@@ -1419,6 +1419,10 @@ export default function AgentPageClient({ slug }: { slug: string }) {
   const [rateVals, setRateVals] = useState({ rate: '', apr: '', promo_payment: '', promo_date: '', promo_savings: '' })
   const [rateRendering, setRateRendering] = useState(false)
   const rateCanvasRef = useRef<HTMLCanvasElement>(null)
+  const [tcaUrl, setTcaUrl] = useState('')
+  const [tcaImporting, setTcaImporting] = useState(false)
+  const [tcaErr, setTcaErr] = useState('')
+  const [tcaSaved, setTcaSaved] = useState('')
 
   const renderRateCanvas = useCallback(async () => {
     if (!page || !rateCanvasRef.current) return
@@ -1439,6 +1443,44 @@ export default function AgentPageClient({ slug }: { slug: string }) {
   }, [page, rateVals, slug])
 
   useEffect(() => { renderRateCanvas() }, [renderRateCanvas])
+
+  async function runTcaImport() {
+    if (!tcaUrl || !page) return
+    setTcaImporting(true); setTcaErr(''); setTcaSaved('')
+    try {
+      const res = await fetch('/api/tca-import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: tcaUrl }),
+      })
+      const data = await res.json()
+      if (!res.ok) { setTcaErr(data.error ?? 'Import failed'); return }
+      if (!data.scenarios?.length) { setTcaErr('No scenarios found in TCA'); return }
+      const sb = createClient()
+      const { error } = await sb.from('open_house_pages')
+        .update({ tca_url: tcaUrl, rate_scenarios: data.scenarios })
+        .eq('slug', slug)
+      if (error) { setTcaErr(`Save error: ${error.message}`); return }
+      setPage(p => p ? { ...p, tca_url: tcaUrl, rate_scenarios: data.scenarios } : p)
+      setTcaSaved(`${data.scenarios.length} scenario${data.scenarios.length > 1 ? 's' : ''} imported`)
+      // Auto-populate rate graphic from best buydown scenario
+      const best = (data.scenarios as any[]).filter(s => s.buydown_rate < s.market_rate).sort((a: any, b: any) => a.buydown_rate - b.buydown_rate)[0]
+      if (best) {
+        const savings = best.market_payment - best.buydown_payment
+        setRateVals({
+          rate: best.buydown_rate.toFixed(3),
+          apr: best.apr > 0 ? best.apr.toFixed(3) : '',
+          promo_payment: best.buydown_payment > 0 ? String(Math.round(best.buydown_payment)) : '',
+          promo_date: '',
+          promo_savings: savings > 0 ? String(Math.round(savings)) : '',
+        })
+      }
+    } catch (e: any) {
+      setTcaErr(e.message ?? 'Error')
+    } finally {
+      setTcaImporting(false)
+    }
+  }
 
   useEffect(() => { setMounted(true) }, [])
   useEffect(() => {
@@ -1486,6 +1528,7 @@ export default function AgentPageClient({ slug }: { slug: string }) {
             if (match?.logo_url) finalData = { ...finalData, partner_logo: match.logo_url }
           }
           setPage(finalData)
+          setTcaUrl((row as any).tca_url ?? '')
           if ((row as any).promo_rate || (row as any).promo_apr || (row as any).promo_payment || (row as any).promo_date || (row as any).promo_savings) {
             setRateVals({
               rate: (row as any).promo_rate ?? '',
@@ -1846,6 +1889,51 @@ export default function AgentPageClient({ slug }: { slug: string }) {
               )
             })}
 
+          </div>
+        </Section>
+
+        {/* Financing Scenarios */}
+        <Section title="Financing Scenarios" sub="Paste your Mortgage Coach TCA link to import payment scenarios onto this page." icon="⚡">
+          <div style={{ background: C.white, borderRadius: 14, border: `1px solid ${C.border}`, padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div>
+              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: C.navy, marginBottom: 6, letterSpacing: '0.04em', textTransform: 'uppercase' }}>TCA URL</label>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  value={tcaUrl}
+                  onChange={e => setTcaUrl(e.target.value)}
+                  placeholder="https://report.mortgagecoach.com/v2/classic/#…"
+                  style={{ flex: 1, minWidth: 260, padding: '10px 12px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 13, fontFamily: 'inherit', color: C.dim, outline: 'none' }}
+                />
+                <button
+                  type="button"
+                  onClick={runTcaImport}
+                  disabled={tcaImporting || !tcaUrl}
+                  style={{ padding: '10px 20px', background: tcaImporting || !tcaUrl ? C.muted : '#0E6E9E', border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: tcaImporting || !tcaUrl ? 'default' : 'pointer', whiteSpace: 'nowrap' }}
+                >
+                  {tcaImporting ? 'Scanning TCA…' : '⚡ Build from TCA'}
+                </button>
+              </div>
+              {tcaErr && <div style={{ fontSize: 11, color: '#DC2626', marginTop: 6 }}>{tcaErr}</div>}
+              {tcaSaved && <div style={{ fontSize: 11, color: '#16A34A', fontWeight: 700, marginTop: 6 }}>✓ {tcaSaved} — page updated</div>}
+            </div>
+            {page.rate_scenarios && page.rate_scenarios.length > 0 && (
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: C.muted, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>Current Scenarios</div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {page.rate_scenarios.map((s: any, i: number) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', background: C.bg, borderRadius: 8, border: `1px solid ${C.border}` }}>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: C.navy }}>{s.label || `Scenario ${i + 1}`}</div>
+                        <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>
+                          {s.loan_type} · {s.down_pct}% down · Year 1: {s.buydown_rate.toFixed(3)}% / ${Math.round(s.buydown_payment).toLocaleString()}/mo · Market: {s.market_rate.toFixed(3)}% / ${Math.round(s.market_payment).toLocaleString()}/mo
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </Section>
 
