@@ -446,10 +446,11 @@ export async function POST(req: NextRequest) {
     if (!response.content.length) {
       return NextResponse.json({ error: `Model returned no content. stop_reason=${response.stop_reason}` }, { status: 500 })
     }
-    const firstBlock = response.content[0] as any
-    const reply: string = firstBlock.type === 'text' ? (firstBlock.text ?? '') : ''
+    const textBlock = response.content.find((b: any) => b.type === 'text') as any
+    const reply: string = textBlock?.text ?? ''
     if (!reply) {
-      return NextResponse.json({ error: `Empty reply. stop_reason=${response.stop_reason} type=${firstBlock.type}` }, { status: 500 })
+      const types = response.content.map((b: any) => b.type).join(', ')
+      return NextResponse.json({ error: `No text block in response. stop_reason=${response.stop_reason} types=${types}` }, { status: 500 })
     }
     const userMessage = messages[messages.length - 1]?.content ?? ''
 
