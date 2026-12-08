@@ -1,8 +1,20 @@
 'use client'
-// ─── CONFIGURE ONCE ───────────────────────────────────────────────────────────
-// Upload the Seller Advantage PDF to Supabase Storage and paste the public URL here.
 const SELLER_ADVANTAGE_PDF_URL = 'https://qrkwcdyqqozkvenwuoun.supabase.co/storage/v1/object/public/splice-clips/Seller%20Advantage%20Program.pdf'
-// ─────────────────────────────────────────────────────────────────────────────
+// Per-advisor overrides — keyed by lowercase advisor_name substring
+const SA_PDF_BY_ADVISOR: Record<string, string> = {
+  'miles': 'https://mettlehq.com/wp-content/uploads/2026/12/Seller-Advantage-Program-Miles.pdf',
+  'lauren': 'https://mettlehq.com/wp-content/uploads/2026/12/Seller-Advantage-Program-Miles.pdf',
+}
+function getSaPdfUrl(page: { seller_advantage_pdf_url?: string | null; advisor_name?: string }): string {
+  if (page.seller_advantage_pdf_url) return page.seller_advantage_pdf_url
+  if (page.advisor_name) {
+    const lower = page.advisor_name.toLowerCase()
+    for (const [key, url] of Object.entries(SA_PDF_BY_ADVISOR)) {
+      if (lower.includes(key)) return url
+    }
+  }
+  return SELLER_ADVANTAGE_PDF_URL
+}
 
 import React, { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -767,8 +779,8 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
 
             {/* PDF Presentation */}
-            {(page.seller_advantage_pdf_url || SELLER_ADVANTAGE_PDF_URL) && (() => {
-              const pdfUrl = page.seller_advantage_pdf_url || SELLER_ADVANTAGE_PDF_URL
+            {(() => {
+              const pdfUrl = getSaPdfUrl(page)
               return (
                 <div style={{ background: C.white, borderRadius: 14, border: `1px solid ${C.border}`, overflow: 'hidden' }}>
                   <div style={{ padding: '14px 20px', background: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
