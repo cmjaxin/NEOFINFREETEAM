@@ -705,14 +705,6 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
                   </div>
                 </div>
               </div>
-              {(page.partner_email || page.partner_phone) && (
-                <a href={page.partner_email
-                  ? `mailto:${page.partner_email}?subject=${encodeURIComponent(`Wanting to view ${[page.address, page.city, page.state].filter(Boolean).join(', ')}`)}`
-                  : `tel:${page.partner_phone}`}
-                  style={{ display: 'block', marginTop: 14, textAlign: 'center', background: C.navy, color: '#fff', fontWeight: 700, fontSize: 13, padding: '10px 0', borderRadius: 9, textDecoration: 'none' }}>
-                  📅 Schedule a Viewing →
-                </a>
-              )}
             </div>
           )}
 
