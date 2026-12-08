@@ -73,9 +73,56 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
   const [importLoading, setImportLoading] = useState(false)
   const [importError, setImportError] = useState('')
   const [showImport, setShowImport] = useState(false)
+  const [openHouses, setOpenHouses] = useState<SRPage[]>([])
+  const [showOHPicker, setShowOHPicker] = useState(false)
   const photoRef = useRef<HTMLInputElement>(null)
   const tcaRef = useRef<HTMLInputElement>(null)
   const [marketingPartners, setMarketingPartners] = useState<MarketingPartner[]>([])
+
+  useEffect(() => {
+    if (!profile?.id) return
+    supabase.from('open_house_pages').select('*')
+      .eq('created_by', profile.id).eq('page_type', 'open_house').eq('status', 'active')
+      .order('created_at', { ascending: false })
+      .then(({ data }) => setOpenHouses((data ?? []) as SRPage[]))
+  }, [profile?.id])
+
+  function applyOpenHouse(oh: SRPage) {
+    setForm(f => ({
+      ...f,
+      address:       oh.address       || f.address,
+      city:          oh.city          || f.city,
+      state:         oh.state         || f.state,
+      zip:           oh.zip           || f.zip,
+      beds:          oh.beds          != null ? String(oh.beds)       : f.beds,
+      baths:         oh.baths         != null ? String(oh.baths)      : f.baths,
+      sqft:          oh.sqft          != null ? String(oh.sqft)       : f.sqft,
+      lot_size:      oh.lot_size      || f.lot_size,
+      year_built:    oh.year_built    != null ? String(oh.year_built) : f.year_built,
+      description:   oh.description   || f.description,
+      list_price:    oh.list_price    != null ? String(oh.list_price) : f.list_price,
+      photos:        oh.photos?.length > 0 ? oh.photos : f.photos,
+      tca_url:       oh.tca_url       || f.tca_url,
+      tca_screenshot: oh.tca_screenshot || f.tca_screenshot,
+      loom_url:      oh.loom_url      || f.loom_url,
+      advisor_name:  oh.advisor_name  || f.advisor_name,
+      advisor_title: oh.advisor_title || f.advisor_title,
+      advisor_email: oh.advisor_email || f.advisor_email,
+      advisor_phone: oh.advisor_phone || f.advisor_phone,
+      advisor_nmls:  oh.advisor_nmls  || f.advisor_nmls,
+      advisor_photo: oh.advisor_photo || f.advisor_photo,
+      partner_name:  oh.partner_name  || f.partner_name,
+      partner_title: oh.partner_title || f.partner_title,
+      partner_email: oh.partner_email || f.partner_email,
+      partner_phone: oh.partner_phone || f.partner_phone,
+      partner_nmls:  oh.partner_nmls  || f.partner_nmls,
+      partner_photo: oh.partner_photo || f.partner_photo,
+      partner_logo:  oh.partner_logo  || f.partner_logo,
+      rate_scenarios: oh.rate_scenarios?.length > 0 ? oh.rate_scenarios : f.rate_scenarios,
+    }))
+    if (oh.partner_name) setShowPartner(true)
+    setShowOHPicker(false)
+  }
 
   useEffect(() => {
     if (!profile?.email) return
@@ -420,13 +467,33 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
 
           {/* Property Info */}
           <section>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
               <SectionHead title="Property" />
-              <button type="button" onClick={() => { setShowImport(v => !v); setImportError('') }}
-                style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 8, padding: '6px 12px', fontSize: 12, fontWeight: 700, color: '#1D4ED8', cursor: 'pointer' }}>
-                ✨ Import from listing link
-              </button>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button type="button" onClick={() => setShowOHPicker(v => !v)}
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(91,203,245,0.1)', border: '1px solid rgba(91,203,245,0.4)', borderRadius: 8, padding: '6px 12px', fontSize: 12, fontWeight: 700, color: C.navy, cursor: 'pointer' }}>
+                  🏡 Import from Open House
+                </button>
+                <button type="button" onClick={() => { setShowImport(v => !v); setImportError('') }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 8, padding: '6px 12px', fontSize: 12, fontWeight: 700, color: '#1D4ED8', cursor: 'pointer' }}>
+                  ✨ Import from listing link
+                </button>
+              </div>
             </div>
+            {showOHPicker && (
+              <div style={{ marginBottom: 16, background: C.white, border: `1px solid ${C.border}`, borderRadius: 10, overflow: 'hidden' }}>
+                <div style={{ padding: '10px 14px', background: C.navy, color: '#fff', fontSize: 12, fontWeight: 700 }}>Select an Open House to import from</div>
+                {openHouses.length === 0 ? (
+                  <div style={{ padding: 16, fontSize: 13, color: C.muted }}>No active open houses found.</div>
+                ) : openHouses.map(oh => (
+                  <button key={oh.id} type="button" onClick={() => applyOpenHouse(oh)}
+                    style={{ width: '100%', textAlign: 'left', padding: '10px 14px', background: 'transparent', border: 'none', borderBottom: `1px solid ${C.border}`, cursor: 'pointer', fontSize: 13, color: C.text }}>
+                    <div style={{ fontWeight: 700 }}>{oh.address}</div>
+                    <div style={{ fontSize: 11, color: C.muted }}>{oh.city}{oh.city && oh.state ? ', ' : ''}{oh.state}{oh.list_price ? ' · $' + Math.round(oh.list_price).toLocaleString() : ''}</div>
+                  </button>
+                ))}
+              </div>
+            )}
             {showImport && (
               <div style={{ marginBottom: 16, padding: 16, background: '#F8FAFC', border: '1px solid #E4E8EC', borderRadius: 10 }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: '#374151', marginBottom: 4 }}>Paste a Zillow, Realtor.com, or MLS listing URL</div>
