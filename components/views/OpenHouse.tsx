@@ -1273,8 +1273,10 @@ function CreateOpenHouseModal({ listing, editing, onClose, onCreated }: { listin
     description: src.description ?? '',
     loom_url: editing?.loom_url ?? '',
     callout_text: editing?.callout_text ?? '',
+    tca_url: src.tca_url ?? '',
+    rate_scenarios: src.rate_scenarios ?? null as any[] | null,
   })
-  function set(k: string, v: string) { setForm(f => ({ ...f, [k]: v })) }
+  function set(k: string, v: any) { setForm(f => ({ ...f, [k]: v })) }
 
   async function resizeImage(file: File, maxPx = 1800, quality = 0.82): Promise<Blob> {
     return new Promise(resolve => {
@@ -1323,6 +1325,8 @@ function CreateOpenHouseModal({ listing, editing, onClose, onCreated }: { listin
       photos,
       loom_url: form.loom_url || null,
       callout_text: form.callout_text || null,
+      tca_url: form.tca_url || null,
+      rate_scenarios: form.rate_scenarios || null,
     }
     if (editing) {
       const { error } = await supabase.from('open_house_pages').update(payload).eq('id', editing.id)
@@ -1418,6 +1422,29 @@ function CreateOpenHouseModal({ listing, editing, onClose, onCreated }: { listin
             onChange={e => set('callout_text', e.target.value)}
             style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 13, color: C.navy, outline: 'none', boxSizing: 'border-box' }} />
           <div style={{ fontSize: 11, color: C.muted, marginTop: 4 }}>Appears below the headline in the financing section. Leave blank for a default.</div>
+        </div>
+
+        {/* TCA URL + Build from TCA */}
+        <div style={{ marginBottom: 24, padding: '16px 18px', background: '#F0F9FF', borderRadius: 12, border: '1px solid #BAE6FD' }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: C.navy, marginBottom: 10 }}>⚡ Financing Scenarios</div>
+          <label style={{ display: 'block', fontSize: 10, fontWeight: 700, color: C.muted, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4 }}>TCA URL</label>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+            <input type="text" value={form.tca_url} placeholder="https://report.mortgagecoach.com/v2/classic/#…"
+              onChange={e => set('tca_url', e.target.value)}
+              style={{ flex: 1, minWidth: 200, padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 12, color: C.navy, outline: 'none', boxSizing: 'border-box' as const }} />
+            {form.tca_url && (
+              <TcaImportBtn
+                tcaUrl={form.tca_url}
+                listPrice={Number(String(form.list_price).replace(/,/g, '')) || 0}
+                onImport={(scenarios) => set('rate_scenarios', scenarios)}
+              />
+            )}
+          </div>
+          {(form.rate_scenarios ?? []).length > 0 && (
+            <div style={{ fontSize: 11, color: '#16A34A', fontWeight: 700 }}>
+              ✓ {(form.rate_scenarios as any[]).length} scenario{(form.rate_scenarios as any[]).length > 1 ? 's' : ''} loaded — will save with this page
+            </div>
+          )}
         </div>
 
         {msg && <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 8, padding: '10px 14px', marginBottom: 16, fontSize: 13, color: '#DC2626' }}>{msg}</div>}
