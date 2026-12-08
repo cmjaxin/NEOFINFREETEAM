@@ -445,15 +445,19 @@ export default function AiAssistant() {
                 {docMsg && <span style={{ fontSize: 13, color: docMsg.startsWith('Error') ? '#dc2626' : C.green, fontWeight: 600 }}>{docMsg}</span>}
               </div>
             </div>
-            {(activeTab === 'la-sales-coach' || activeTab === 'deal-desk') && docs.length === 0 && !seeding && (
+            {(activeTab === 'la-sales-coach' || activeTab === 'deal-desk') && isAdmin && !seeding && (
             <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 12, padding: 20, marginBottom: 20 }}>
-              <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 6 }}>Load Training Library</div>
+              <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 6 }}>
+                {docs.length === 0 ? 'Load Knowledge Base' : `Reload Knowledge Base (${docs.length} docs loaded)`}
+              </div>
               <div style={{ fontSize: 13, color: C.dim, marginBottom: 16, lineHeight: 1.6 }}>
-                200 documents ready — Discipline 1–5 transcripts, podcast episodes, success scripts, and <em>Exactly What to Say</em>. Click once to load everything.
+                {activeTab === 'deal-desk'
+                  ? `${docs.length === 0 ? '238' : 'All'} investor guideline chunks — Chase, Citi, PennyMac, Truist, Onslow Bay, MAXEX, TheLoanStore DSCR/NQM, and more. Replaces existing docs.`
+                  : '200 documents — Discipline 1–5 transcripts, podcast episodes, success scripts, and Exactly What to Say. Replaces existing docs.'}
               </div>
               <button onClick={seedKnowledgeBase}
                 style={{ background: C.navy, color: '#fff', border: 'none', borderRadius: 8, padding: '10px 24px', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
-                Load Knowledge Base
+                {docs.length === 0 ? 'Load Knowledge Base' : 'Reload Knowledge Base'}
               </button>
             </div>
           )}
