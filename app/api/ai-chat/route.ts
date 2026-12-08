@@ -432,14 +432,25 @@ export async function POST(req: NextRequest) {
     const systemPrompt = config.systemPrompt + knowledgeContext +
       (transcript ? `\n\n---\nCALL TRANSCRIPT UPLOADED FOR ANALYSIS:\n${transcript}` : '')
 
+    console.log(`[ai-chat] assistantId=${assistantId} docs=${docs.length} promptChars=${systemPrompt.length} msgCount=${messages.length}`)
+
     const response = await client.messages.create({
       model: 'claude-haiku-5-5',
-      max_tokens: 2048,
+      max_tokens: 4096,
       system: systemPrompt,
       messages: messages.map((m: any) => ({ role: m.role, content: m.content })),
     })
 
-    const reply = response.content[0].type === 'text' ? response.content[0].text : ''
+    console.log(`[ai-chat] stop_reason=${response.stop_reason} contentBlocks=${response.content.length} firstType=${response.content[0]?.type} textLen=${response.content[0]?.type === 'text' ? (response.content[0] as any).text?.length : 'n/a'}`)
+
+    if (!response.content.length) {
+      return NextResponse.json({ error: `Model returned no content. stop_reason=${response.stop_reason}` }, { status: 500 })
+    }
+    const firstBlock = response.content[0] as any
+    const reply: string = firstBlock.type === 'text' ? (firstBlock.text ?? '') : ''
+    if (!reply) {
+      return NextResponse.json({ error: `Empty reply. stop_reason=${response.stop_reason} type=${firstBlock.type}` }, { status: 500 })
+    }
     const userMessage = messages[messages.length - 1]?.content ?? ''
 
     // Create or update conversation
