@@ -835,7 +835,7 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
                   {page.rate_scenarios.map((s: any, i: number) => {
                     const cards = getYearCards(s)
                     const hasBuydown = s.buydown_rate !== s.market_rate
-                    const marketPmt = page.rate_scenarios[0]?.market_payment ?? 0
+                    const marketPmt = (page.rate_scenarios as any[])[0]?.market_payment ?? 0
                     const savings = marketPmt - s.buydown_payment
                     const termYears = s.term_years || 30
                     const totalMonths = termYears * 12
