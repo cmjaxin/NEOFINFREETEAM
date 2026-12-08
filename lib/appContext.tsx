@@ -72,7 +72,7 @@ export function AppProvider({ profile, children }: { profile: Profile; children:
   })
 
   const reload = useCallback(async () => {
-    const [empRes, childRes, coachRes, winsRes, compRes, tplRes, pendingRes] = await Promise.all([
+    const [empRes, childRes, coachRes, winsRes, compRes, tplRes, pendingRes, profileRes] = await Promise.all([
       supabase.from('employees').select('*').order('name'),
       supabase.from('employee_children').select('*'),
       supabase.from('coaching_notes').select('*').order('created_at', { ascending: false }),
@@ -82,6 +82,7 @@ export function AppProvider({ profile, children }: { profile: Profile; children:
       profile.role === 'admin'
         ? supabase.from('profiles').select('*').eq('status', 'pending')
         : Promise.resolve({ data: [] }),
+      supabase.from('profiles').select('*').eq('id', profile.id).single(),
     ])
     const empList: Employee[] = empRes.data ?? []
     const childMap: Record<string, EmployeeChild[]> = {}
@@ -106,6 +107,7 @@ export function AppProvider({ profile, children }: { profile: Profile; children:
     }
     setState(s => ({
       ...s,
+      profile: (profileRes.data as Profile) ?? s.profile,
       employees: empList,
       children: childMap,
       coaching: coachMap,
