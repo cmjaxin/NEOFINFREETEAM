@@ -4,6 +4,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useApp } from '@/lib/appContext'
 import { slugify } from '@/lib/openHouseMath'
+import ScenarioBuilder from '@/components/ScenarioBuilder'
 
 interface MarketingPartner {
   id: string; name: string; title: string; company: string
@@ -62,6 +63,35 @@ function Field({ label, name, type = 'text', placeholder = '', half = false, not
   )
 }
 
+// ─── TCA Import Button ────────────────────────────────────────────────────────
+function TcaImportBtn({ tcaUrl, listPrice, onImport }: { tcaUrl: string; listPrice: number; onImport: (s: any[]) => void }) {
+  const [loading, setLoading] = useState(false)
+  const [err, setErr] = useState('')
+  const [done, setDone] = useState(0)
+  async function run() {
+    if (!tcaUrl) return
+    setLoading(true); setErr(''); setDone(0)
+    try {
+      const res = await fetch('/api/tca-import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: tcaUrl }) })
+      const data = await res.json()
+      if (!res.ok) { setErr(data.error ?? 'Import failed'); return }
+      if (!data.scenarios?.length) { setErr('No scenarios found — make sure the URL is a Mortgage Coach TCA report'); return }
+      onImport(data.scenarios.map((s: any) => ({ ...s, list_price: s.list_price || listPrice || null })))
+      setDone(data.scenarios.length)
+    } catch (e: any) { setErr(e.message ?? 'Network error') } finally { setLoading(false) }
+  }
+  return (
+    <div style={{ width: '100%' }}>
+      <button type="button" onClick={run} disabled={loading || !tcaUrl}
+        style={{ padding: '10px 20px', background: (loading || !tcaUrl) ? '#94A3B8' : '#0E6E9E', border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: (loading || !tcaUrl) ? 'default' : 'pointer', width: '100%' }}>
+        {loading ? '⏳ Scanning TCA — this takes ~15 seconds…' : '⚡ Build from TCA'}
+      </button>
+      {err && <div style={{ marginTop: 8, padding: '10px 12px', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 8, fontSize: 12, color: '#DC2626', fontWeight: 600 }}>⚠️ {err}</div>}
+      {done > 0 && <div style={{ marginTop: 8, padding: '8px 12px', background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 8, fontSize: 12, color: '#16A34A', fontWeight: 700 }}>✓ {done} scenario{done > 1 ? 's' : ''} imported — hit Save to keep them</div>}
+    </div>
+  )
+}
+
 // ─── Create / Edit Modal ──────────────────────────────────────────────────────
 export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: SRPage | null; prefill?: Partial<SRPage> | null; onClose: () => void; onSaved: () => void }) {
   const { supabase, profile } = useApp()
@@ -73,6 +103,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
   const [importLoading, setImportLoading] = useState(false)
   const [importError, setImportError] = useState('')
   const [showImport, setShowImport] = useState(false)
+  const [showScenarioBuilder, setShowScenarioBuilder] = useState(false)
   const photoRef = useRef<HTMLInputElement>(null)
   const tcaRef = useRef<HTMLInputElement>(null)
   const [marketingPartners, setMarketingPartners] = useState<MarketingPartner[]>([])
@@ -407,6 +438,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
   }
 
   return (
+    <>
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
       <div style={{ background: C.bg, borderRadius: 16, width: '100%', maxWidth: 680, maxHeight: '92vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         {/* Header */}
@@ -610,6 +642,42 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
             </div>
           </section>
 
+          {/* Financing Scenarios */}
+          <section>
+            <SectionHead title="Financing Scenarios" sub="Rate scenarios shown to buyers on the sign rider page — edit independently after pushing from a listing." />
+            {(form.rate_scenarios ?? []).length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 10 }}>
+                {((form as any).rate_scenarios as any[]).map((s: any, i: number) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: C.bg, borderRadius: 8, border: `1px solid ${C.border}` }}>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: C.navy }}>{s.label || `Scenario ${i + 1}`}</div>
+                      <div style={{ fontSize: 11, color: C.muted }}>
+                        {s.market_rate?.toFixed(3)}% note · {s.loan_type} {s.down_pct}% down
+                      </div>
+                    </div>
+                    <button type="button" onClick={() => setShowScenarioBuilder(true)}
+                      style={{ padding: '5px 12px', border: `1px solid ${C.border}`, borderRadius: 6, background: C.white, color: C.dim, fontSize: 12, cursor: 'pointer', fontWeight: 600 }}>
+                      Edit
+                    </button>
+                    <button type="button" onClick={() => { const updated = [...((form as any).rate_scenarios as any[])]; updated.splice(i, 1); set('rate_scenarios', updated) }}
+                      style={{ padding: '5px 10px', border: 'none', borderRadius: 6, background: '#FEF2F2', color: '#DC2626', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}>
+                      ✕
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {form.tca_url && (
+                <TcaImportBtn tcaUrl={form.tca_url} listPrice={Number(form.list_price) || 0} onImport={(s) => set('rate_scenarios', s)} />
+              )}
+              <button type="button" onClick={() => setShowScenarioBuilder(true)}
+                style={{ alignSelf: 'flex-start', padding: '8px 16px', background: C.navy, border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+                {(form as any).rate_scenarios?.length ? '+ Add / Edit Scenarios' : '+ Build Scenarios Manually'}
+              </button>
+            </div>
+          </section>
+
           {/* Advisor */}
           <section>
             <SectionHead title="Your Contact Info" sub="Auto-filled from your profile — edit here to override for this sign rider" />
@@ -727,6 +795,15 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
         </div>
       </div>
     </div>
+    {showScenarioBuilder && (
+      <ScenarioBuilder
+        existingScenarios={(form as any).rate_scenarios ?? []}
+        listPrice={Number(form.list_price) || 0}
+        onSave={(scenarios) => { set('rate_scenarios', scenarios); setShowScenarioBuilder(false) }}
+        onClose={() => setShowScenarioBuilder(false)}
+      />
+    )}
+    </>
   )
 }
 
