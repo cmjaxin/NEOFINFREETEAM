@@ -645,10 +645,6 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
               style={{ background: C.accent, color: C.navy, border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 13, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>
               ↓ Download Flyer
             </button>
-            <button onClick={() => openSellerAdvantage(page)}
-              style={{ background: '#fff', color: C.navy, border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 13, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>
-              🏷 Seller Advantage Handout
-            </button>
           </div>
         </div>
       </header>
@@ -768,14 +764,6 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
         {/* Seller Advantage Tab */}
         {activeTab === 'tca' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-
-            {/* Handout Button */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-              <button onClick={() => openSellerAdvantage(page)}
-                style={{ background: C.navy, color: '#fff', border: 'none', borderRadius: 10, padding: '10px 20px', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
-                🏷 Print Seller Advantage Handout
-              </button>
-            </div>
 
             {/* PDF Presentation */}
             {SELLER_ADVANTAGE_PDF_URL && (
