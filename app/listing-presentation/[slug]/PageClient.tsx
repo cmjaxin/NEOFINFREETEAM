@@ -553,6 +553,7 @@ interface PageData {
     label: string; down_pct: number; market_rate: number; buydown_rate: number
     market_payment: number; buydown_payment: number; loan_type: string; term_years: number; apr: number
   }> | null
+  seller_advantage_pdf_url: string | null
 }
 
 export default function ListingPresentationPage({ slug }: { slug: string }) {
@@ -766,23 +767,26 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
 
             {/* PDF Presentation */}
-            {SELLER_ADVANTAGE_PDF_URL && (
-              <div style={{ background: C.white, borderRadius: 14, border: `1px solid ${C.border}`, overflow: 'hidden' }}>
-                <div style={{ padding: '14px 20px', background: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ color: '#fff', fontWeight: 700, fontSize: 15 }}>Seller Advantage Program</div>
-                  <a href={SELLER_ADVANTAGE_PDF_URL} target="_blank" rel="noopener noreferrer"
-                    style={{ color: C.accent, fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
-                    Open Full Screen ↗
-                  </a>
+            {(page.seller_advantage_pdf_url || SELLER_ADVANTAGE_PDF_URL) && (() => {
+              const pdfUrl = page.seller_advantage_pdf_url || SELLER_ADVANTAGE_PDF_URL
+              return (
+                <div style={{ background: C.white, borderRadius: 14, border: `1px solid ${C.border}`, overflow: 'hidden' }}>
+                  <div style={{ padding: '14px 20px', background: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{ color: '#fff', fontWeight: 700, fontSize: 15 }}>Seller Advantage Program</div>
+                    <a href={pdfUrl} target="_blank" rel="noopener noreferrer"
+                      style={{ color: C.accent, fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
+                      Open Full Screen ↗
+                    </a>
+                  </div>
+                  <iframe
+                    src={pdfUrl + '#toolbar=0&navpanes=0&scrollbar=1'}
+                    className="lp-iframe-pdf"
+                    style={{ width: '100%', border: 'none', display: 'block' }}
+                    title="Seller Advantage Presentation"
+                  />
                 </div>
-                <iframe
-                  src={SELLER_ADVANTAGE_PDF_URL + '#toolbar=0&navpanes=0&scrollbar=1'}
-                  className="lp-iframe-pdf"
-                  style={{ width: '100%', border: 'none', display: 'block' }}
-                  title="Seller Advantage Presentation"
-                />
-              </div>
-            )}
+              )
+            })()}
 
             {/* Loom Video */}
             {loomId && (

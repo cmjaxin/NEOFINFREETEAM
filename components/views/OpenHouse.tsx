@@ -31,6 +31,7 @@ interface OHPage {
   tca_screenshot: string
   loom_url: string
   callout_text: string | null
+  seller_advantage_pdf_url: string | null
   seller_contribution: number | null
   seller_contribution_pct: number | null
   rate_scenarios: RateScenario[] | null
@@ -530,6 +531,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
     seller_contribution: (init as OHPage).seller_contribution ?? 0,
     seller_contribution_pct: (init as OHPage).seller_contribution_pct ?? 0,
     rate_scenarios: (init as OHPage).rate_scenarios ?? null,
+    seller_advantage_pdf_url: (init as OHPage).seller_advantage_pdf_url ?? '',
   })
   const [showPartner, setShowPartner] = useState(!!(init as OHPage).partner_name)
   const [partnerSearch, setPartnerSearch] = useState('')
@@ -748,6 +750,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
       seller_contribution: form.seller_contribution || null,
       seller_contribution_pct: form.seller_contribution_pct || null,
       rate_scenarios: form.rate_scenarios || null,
+      seller_advantage_pdf_url: form.seller_advantage_pdf_url || null,
       page_type: 'listing',
       bntouch_user_id: (profile as any)?.bntouch_user_id ?? null,
       updated_at: new Date().toISOString(),
@@ -1039,6 +1042,11 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
           </section>
 
           <section>
+            <SectionHead title="Seller Advantage PDF" sub="Custom PDF shown on the Seller Advantage tab. Leave blank to use the default." />
+            <Field label="Seller Advantage PDF URL" name="seller_advantage_pdf_url" placeholder="https://…supabase.co/storage/…/SellerAdvantage.pdf" value={form.seller_advantage_pdf_url ?? ''} onChange={set} />
+          </section>
+
+          <section>
             <SectionHead title="MortgageCoach TCA" sub="Screenshot appears on the printed flyer." />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {/* TCA Screenshot for Flyer */}
@@ -1217,9 +1225,11 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
 function TcaImportBtn({ tcaUrl, listPrice, onImport }: { tcaUrl: string; listPrice: number; onImport: (s: any[]) => void }) {
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState('')
+  const [done, setDone] = useState(0)
 
   async function run() {
-    setLoading(true); setErr('')
+    if (!tcaUrl) return
+    setLoading(true); setErr(''); setDone(0)
     try {
       const res = await fetch('/api/tca-import', {
         method: 'POST',
@@ -1228,27 +1238,36 @@ function TcaImportBtn({ tcaUrl, listPrice, onImport }: { tcaUrl: string; listPri
       })
       const data = await res.json()
       if (!res.ok) { setErr(data.error ?? 'Import failed'); return }
-      if (!data.scenarios?.length) { setErr('No scenarios found in TCA'); return }
-      // Merge list_price from form if TCA didn't get it
+      if (!data.scenarios?.length) { setErr('No scenarios found — make sure the URL is a Mortgage Coach TCA report'); return }
       const scenarios = data.scenarios.map((s: any) => ({
         ...s,
         list_price: s.list_price || listPrice || null,
       }))
       onImport(scenarios)
+      setDone(scenarios.length)
     } catch (e: any) {
-      setErr(e.message ?? 'Error')
+      setErr(e.message ?? 'Network error — check your connection and try again')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div>
+    <div style={{ width: '100%' }}>
       <button type="button" onClick={run} disabled={loading || !tcaUrl}
-        style={{ padding: '8px 16px', background: (loading || !tcaUrl) ? C.muted : '#0E6E9E', border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: (loading || !tcaUrl) ? 'default' : 'pointer', opacity: !tcaUrl ? 0.5 : 1 }}>
-        {loading ? 'Scanning TCA…' : '⚡ Build from TCA'}
+        style={{ padding: '10px 20px', background: (loading || !tcaUrl) ? '#94A3B8' : '#0E6E9E', border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: (loading || !tcaUrl) ? 'default' : 'pointer', width: '100%' }}>
+        {loading ? '⏳ Scanning TCA — this takes ~15 seconds…' : '⚡ Build from TCA'}
       </button>
-      {err && <div style={{ fontSize: 11, color: '#DC2626', marginTop: 4 }}>{err}</div>}
+      {err && (
+        <div style={{ marginTop: 8, padding: '10px 12px', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 8, fontSize: 12, color: '#DC2626', fontWeight: 600 }}>
+          ⚠️ {err}
+        </div>
+      )}
+      {done > 0 && (
+        <div style={{ marginTop: 8, padding: '8px 12px', background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 8, fontSize: 12, color: '#16A34A', fontWeight: 700 }}>
+          ✓ {done} scenario{done > 1 ? 's' : ''} imported — hit Save to keep them
+        </div>
+      )}
     </div>
   )
 }
@@ -1602,7 +1621,12 @@ function PageCard({ page, onEdit, onDelete }: { page: OHPage; onEdit: () => void
   const [linkedOH, setLinkedOH] = useState<OHPage[]>([])
 
   async function deleteOH(oh: OHPage) {
-    await supabase.from('open_house_pages').update({ status: 'deleted' }).eq('id', oh.id)
+    const { error } = await supabase.from('open_house_pages').delete().eq('id', oh.id)
+    if (error) {
+      // Fall back to soft-delete if hard delete is blocked by RLS
+      const { error: softErr } = await supabase.from('open_house_pages').update({ status: 'deleted' }).eq('id', oh.id)
+      if (softErr) { alert('Delete failed: ' + softErr.message); return }
+    }
     setLinkedOH(prev => prev.filter(o => o.id !== oh.id))
     setConfirmDeleteOH(null)
   }

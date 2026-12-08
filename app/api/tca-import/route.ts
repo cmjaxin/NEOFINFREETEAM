@@ -30,20 +30,42 @@ export async function POST(req: NextRequest) {
         headers: {
           'Accept': 'text/plain',
           'X-Return-Format': 'markdown',
+          'X-Timeout': '25',
         },
-        signal: AbortSignal.timeout(30000),
+        signal: AbortSignal.timeout(28000),
       })
-      if (!jinaRes.ok) {
-        return NextResponse.json(
-          { error: `Jina fetch failed: ${jinaRes.status} ${jinaRes.statusText}` },
-          { status: 422 }
-        )
+      if (jinaRes.ok) {
+        const text = await jinaRes.text()
+        pageText = text.length > 60_000 ? text.slice(0, 60_000) : text
       }
-      const text = await jinaRes.text()
-      pageText = text.length > 60_000 ? text.slice(0, 60_000) : text
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
-      return NextResponse.json({ error: `Failed to fetch TCA page: ${msg}` }, { status: 422 })
+    } catch {
+      // Jina failed — fall through to direct fetch
+    }
+
+    // Fall back to direct fetch if Jina returned nothing
+    if (!pageText.trim()) {
+      try {
+        const directRes = await fetch(url, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NEOBot/1.0)' },
+          signal: AbortSignal.timeout(15000),
+        })
+        if (!directRes.ok) {
+          return NextResponse.json(
+            { error: `Could not fetch TCA page (status ${directRes.status}). Check the URL and try again.` },
+            { status: 422 }
+          )
+        }
+        const html = await directRes.text()
+        // Strip tags for a rough plain-text extraction
+        pageText = html.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+          .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\s{2,}/g, ' ')
+          .slice(0, 60_000)
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err)
+        return NextResponse.json({ error: `Failed to fetch TCA page: ${msg}` }, { status: 422 })
+      }
     }
 
     if (!pageText.trim()) {
