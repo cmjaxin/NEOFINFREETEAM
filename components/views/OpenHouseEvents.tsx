@@ -847,30 +847,44 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
 
           {/* Loan Scenario + TCA */}
           <section>
-            <SectionHead title="Financing Scenarios" sub="Build scenarios in-app with live PITI math, or paste a TCA link to override." />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <SectionHead title="Financing Scenarios" sub="Build rate scenarios with live PITI math — they appear on the buyer-facing open house page." />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
 
-              {/* Build Scenarios button */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', background: '#F0F9FF', borderRadius: 10, border: '1px solid #BAE6FD' }}>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: C.navy }}>
-                    {form.rate_scenarios?.length ? `${form.rate_scenarios.length} scenario${form.rate_scenarios.length !== 1 ? 's' : ''} built` : 'No scenarios yet'}
-                  </div>
-                  <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2 }}>P&I + taxes + insurance + HOA · Year-by-year breakdown</div>
+              {/* Per-scenario rows with Edit / Delete */}
+              {(form.rate_scenarios ?? []).length > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  {(form.rate_scenarios as any[]).map((s: any, i: number) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: '#F8FAFC', borderRadius: 8, border: `1px solid ${C.border}` }}>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: C.navy }}>{s.label || `Scenario ${i + 1}`}</div>
+                        <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>
+                          {s.market_rate?.toFixed(3)}% note{s.buydown_rate !== s.market_rate ? ` · ${s.buydown_rate?.toFixed(3)}% yr1` : ''} · {s.loan_type} {s.down_pct}% down
+                        </div>
+                      </div>
+                      <button type="button" onClick={() => setShowScenarioBuilder(true)}
+                        style={{ padding: '5px 12px', border: `1px solid ${C.border}`, borderRadius: 6, background: C.white, color: C.dim, fontSize: 12, cursor: 'pointer', fontWeight: 600 }}>
+                        Edit
+                      </button>
+                      <button type="button"
+                        onClick={() => { const u = [...(form.rate_scenarios as any[])]; u.splice(i, 1); set('rate_scenarios', u) }}
+                        style={{ padding: '5px 10px', border: 'none', borderRadius: 6, background: '#FEF2F2', color: '#DC2626', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}>
+                        ✕
+                      </button>
+                    </div>
+                  ))}
                 </div>
-                <button
-                  onClick={() => setShowScenarioBuilder(true)}
-                  style={{ padding: '8px 16px', background: C.navy, border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer', flexShrink: 0 }}
-                >
-                  Build Scenarios
-                </button>
-              </div>
+              )}
 
-              {/* TCA URL — override */}
+              {/* TCA URL + Build from TCA */}
               <div>
-                <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: C.dim, marginBottom: 5, letterSpacing: '0.04em', textTransform: 'uppercase' }}>TCA Link (Override)</label>
-                <div style={{ fontSize: 11, color: C.muted, marginBottom: 6 }}>Paste a MortgageCoach or MCEdge URL to embed instead of built scenarios.</div>
-                <Field label="" name="tca_url" placeholder="https://mcedge.tv/… or https://report.mortgagecoach.com/…" value={form.tca_url} onChange={set} />
+                <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: C.dim, marginBottom: 5, letterSpacing: '0.04em', textTransform: 'uppercase' }}>TCA URL</label>
+                <input
+                  type="text"
+                  value={form.tca_url}
+                  onChange={e => set('tca_url', e.target.value)}
+                  placeholder="https://mcedge.tv/… or https://report.mortgagecoach.com/…"
+                  style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 6, fontSize: 13, fontFamily: 'inherit', color: C.dim, outline: 'none', boxSizing: 'border-box' }}
+                />
                 <button
                   type="button"
                   disabled={!form.tca_url || importLoading}
@@ -906,15 +920,18 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
                     ⚠️ {importError}
                   </div>
                 )}
-                {!importError && (form.rate_scenarios?.length ?? 0) > 0 && (
-                  <div style={{ marginTop: 8, padding: '8px 12px', background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 8, fontSize: 12, color: '#16A34A', fontWeight: 700 }}>
-                    ✓ {form.rate_scenarios!.length} scenario{form.rate_scenarios!.length > 1 ? 's' : ''} loaded — hit Save Changes to keep them
-                  </div>
-                )}
               </div>
+
+              {/* Manual scenario builder */}
+              <button type="button" onClick={() => setShowScenarioBuilder(true)}
+                style={{ alignSelf: 'flex-start', padding: '8px 16px', background: C.navy, border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+                {(form.rate_scenarios ?? []).length ? '+ Add / Edit Scenarios' : '+ Build Scenarios Manually'}
+              </button>
+
+
               {/* TCA Screenshot */}
               <div>
-                <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: C.dim, marginBottom: 5, letterSpacing: '0.04em', textTransform: 'uppercase' }}>TCA Screenshot</label>
+                <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: C.dim, marginBottom: 5, letterSpacing: '0.04em', textTransform: 'uppercase' }}>TCA Screenshot (for flyer)</label>
                 <div style={{ fontSize: 11, color: C.muted, marginBottom: 10 }}>Upload a screenshot of your MortgageCoach report — it prints on the left side of the flyer.</div>
                 {form.tca_screenshot ? (
                   <div style={{ position: 'relative', display: 'inline-block', width: '100%' }}>
