@@ -35,6 +35,23 @@ export default async function PartnerHubPage({ params }: { params: Promise<{ slu
     .eq('page_type', 'listing')
     .order('created_at', { ascending: false })
 
+  const addresses = (listings ?? []).map((l: any) => l.address).filter(Boolean)
+  const { data: openHouses } = addresses.length
+    ? await supabase
+        .from('open_house_pages')
+        .select('slug, address')
+        .eq('status', 'active')
+        .eq('page_type', 'open_house')
+        .in('address', addresses)
+    : { data: [] }
+
+  // Group open houses by listing address
+  const ohByAddress: Record<string, Array<{ slug: string }>> = {}
+  for (const oh of (openHouses ?? []) as Array<{ slug: string; address: string }>) {
+    if (!ohByAddress[oh.address]) ohByAddress[oh.address] = []
+    ohByAddress[oh.address].push({ slug: oh.slug })
+  }
+
   const headersList = await headers()
   const host = headersList.get('host') ?? 'www.neofinfree.com'
   const proto = host.includes('localhost') ? 'http' : 'https'
@@ -83,7 +100,7 @@ export default async function PartnerHubPage({ params }: { params: Promise<{ slu
       </header>
 
       <main style={{ maxWidth: 960, margin: '0 auto', padding: '28px 24px 80px' }}>
-        <PartnerHubListings listings={(listings ?? []) as any} origin={origin} />
+        <PartnerHubListings listings={(listings ?? []) as any} origin={origin} ohByAddress={ohByAddress} />
       </main>
     </div>
   )

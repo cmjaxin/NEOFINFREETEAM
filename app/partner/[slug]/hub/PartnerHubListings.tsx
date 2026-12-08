@@ -22,7 +22,7 @@ function fmtPrice(n: number) {
   return n > 0 ? '$' + Math.round(n).toLocaleString() : ''
 }
 
-export default function PartnerHubListings({ listings, origin }: { listings: Listing[]; origin: string }) {
+export default function PartnerHubListings({ listings, origin, ohByAddress = {} }: { listings: Listing[]; origin: string; ohByAddress?: Record<string, Array<{ slug: string }>> }) {
   const NEO = '#0A2540'
   const CYAN = '#5BCBF5'
   const [copied, setCopied] = useState<string | null>(null)
@@ -48,6 +48,7 @@ export default function PartnerHubListings({ listings, origin }: { listings: Lis
       {listings.map(l => {
         const photo = l.photos?.[0]
         const clientUrl = `${origin}/listing-presentation/${l.slug}`
+        const linkedOH = ohByAddress[l.address] ?? []
         const primary = l.rate_scenarios?.find((s: any) => s.buydown_rate !== s.market_rate) ?? l.rate_scenarios?.[0] ?? null
 
         return (
@@ -98,6 +99,12 @@ export default function PartnerHubListings({ listings, origin }: { listings: Lis
               >
                 Client Page ↗
               </a>
+              {linkedOH.map((oh, i) => (
+                <a key={oh.slug} href={`${origin}/open-house/${oh.slug}/agent`} target="_blank" rel="noopener noreferrer"
+                  style={{ background: CYAN, color: NEO, borderRadius: 7, padding: '7px 14px', fontSize: 12, fontWeight: 700, textDecoration: 'none', cursor: 'pointer' }}>
+                  Open House Hub{linkedOH.length > 1 ? ` ${i + 1}` : ''} ↗
+                </a>
+              ))}
               {l.loom_url && (
                 <a href={l.loom_url} target="_blank" rel="noopener noreferrer"
                   style={{ background: '#fff', color: NEO, border: '1.5px solid #E4E8EC', borderRadius: 7, padding: '6px 12px', fontSize: 12, fontWeight: 700, textDecoration: 'none', cursor: 'pointer' }}>
