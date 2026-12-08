@@ -47,7 +47,7 @@ export default function PartnerHubListings({ listings, origin }: { listings: Lis
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {listings.map(l => {
         const photo = l.photos?.[0]
-        const clientUrl = `${origin}/open-house/${l.slug}`
+        const clientUrl = `${origin}/listing-presentation/${l.slug}`
         const primary = l.rate_scenarios?.find((s: any) => s.buydown_rate !== s.market_rate) ?? l.rate_scenarios?.[0] ?? null
 
         return (
@@ -92,13 +92,8 @@ export default function PartnerHubListings({ listings, origin }: { listings: Lis
             {/* Materials bar */}
             <div style={{ borderTop: '1px solid #E4E8EC', background: '#F8FAFC', padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <a
-                href={`${origin}/open-house/${l.slug}/agent`}
-                style={{ background: CYAN, color: NEO, borderRadius: 7, padding: '7px 14px', fontSize: 12, fontWeight: 700, textDecoration: 'none', cursor: 'pointer' }}
-              >
-                Open Agent Hub ↗
-              </a>
-              <a
                 href={clientUrl}
+                target="_blank" rel="noopener noreferrer"
                 style={{ background: NEO, color: '#fff', borderRadius: 7, padding: '7px 14px', fontSize: 12, fontWeight: 700, textDecoration: 'none', cursor: 'pointer' }}
               >
                 Client Page ↗
