@@ -1423,7 +1423,6 @@ export default function AgentPageClient({ slug }: { slug: string }) {
   const [tcaImporting, setTcaImporting] = useState(false)
   const [tcaErr, setTcaErr] = useState('')
   const [tcaSaved, setTcaSaved] = useState('')
-  const [allListings, setAllListings] = useState<Array<{ id: string; slug: string; address: string; city: string; state: string; list_price: number; photos: string[] }>>([])
 
 
   const renderRateCanvas = useCallback(async () => {
@@ -1504,16 +1503,13 @@ export default function AgentPageClient({ slug }: { slug: string }) {
         } as PageData
 
         const fetchExtras = async () => {
-          const [profileRes, partnerRes, listingsRes] = await Promise.all([
+          const [profileRes, partnerRes] = await Promise.all([
             row.created_by
               ? sb.from('profiles').select('schedule_url, full_name, title, phone, email, headshot_url, nmls').eq('id', row.created_by).single()
               : Promise.resolve({ data: null }),
             pageData.partner_name
               ? sb.from('marketing_partners').select('logo_url, name')
               : Promise.resolve({ data: null }),
-            row.created_by
-              ? sb.from('open_house_pages').select('id, slug, address, city, state, list_price, photos').eq('created_by', row.created_by).eq('page_type', 'listing').eq('status', 'active').order('created_at', { ascending: false })
-              : Promise.resolve({ data: [] }),
           ])
           const prof = profileRes.data as { schedule_url?: string; full_name?: string; title?: string; phone?: string; email?: string; headshot_url?: string; nmls?: string } | null
           let finalData: PageData = {
@@ -1533,7 +1529,6 @@ export default function AgentPageClient({ slug }: { slug: string }) {
             if (match?.logo_url) finalData = { ...finalData, partner_logo: match.logo_url }
           }
           setPage(finalData)
-          setAllListings((listingsRes.data ?? []) as any)
           setTcaUrl((row as any).tca_url ?? '')
           if ((row as any).promo_rate || (row as any).promo_apr || (row as any).promo_payment || (row as any).promo_date || (row as any).promo_savings) {
             setRateVals({
@@ -1632,34 +1627,6 @@ export default function AgentPageClient({ slug }: { slug: string }) {
       </header>
 
       <div style={{ maxWidth: 1000, margin: '0 auto', padding: '36px 24px 64px' }}>
-
-        {/* All Properties section */}
-        {allListings.length > 0 && (
-          <div style={{ marginBottom: 36 }}>
-            <div style={{ fontSize: 16, fontWeight: 800, color: C.navy, marginBottom: 4 }}>My Properties</div>
-            <div style={{ fontSize: 12, color: C.muted, marginBottom: 16 }}>All your active listing pages</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 14 }}>
-              {allListings.map(l => {
-                const isCurrent = l.slug === slug
-                return (
-                  <a key={l.id} href={`/listing-presentation/${l.slug}`} target="_blank" rel="noopener noreferrer"
-                    style={{ background: C.white, border: `2px solid ${isCurrent ? C.accent : C.border}`, borderRadius: 12, overflow: 'hidden', textDecoration: 'none', display: 'block' }}>
-                    {l.photos?.[0]
-                      ? <img src={l.photos[0]} alt={l.address} style={{ width: '100%', height: 110, objectFit: 'cover', display: 'block' }} />
-                      : <div style={{ width: '100%', height: 110, background: '#E4E8EC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32 }}>🏡</div>
-                    }
-                    <div style={{ padding: '10px 12px' }}>
-                      {isCurrent && <div style={{ fontSize: 9, fontWeight: 800, color: C.accent, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 3 }}>Current</div>}
-                      <div style={{ fontSize: 12, fontWeight: 700, color: C.navy, lineHeight: 1.3 }}>{l.address}</div>
-                      <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>{[l.city, l.state].filter(Boolean).join(', ')}</div>
-                      {l.list_price > 0 && <div style={{ fontSize: 12, fontWeight: 800, color: C.navy, marginTop: 4 }}>${Math.round(l.list_price).toLocaleString()}</div>}
-                    </div>
-                  </a>
-                )
-              })}
-            </div>
-          </div>
-        )}
 
         {/* Flyers section */}
         <Section title="Property Flyers" sub="Print-ready 8.5 × 11 in. Each opens in a new tab and triggers the print dialog." icon="🖨">
