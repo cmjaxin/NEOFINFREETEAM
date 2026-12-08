@@ -387,16 +387,34 @@ export async function POST(req: NextRequest) {
         .limit(5)
       if (!ftsError) docs = ftsResults ?? []
     }
-    // Fallback: keyword ILIKE search if FTS unavailable or no results
+    // Fallback: keyword ILIKE search — OR across all keywords in one call
     if (docs.length === 0 && searchTerms) {
-      const keywords = searchTerms.split(' | ').slice(0, 3)
-      let q = supabase.from('ai_documents').select('title, content')
-        .eq('assistant_id', assistantId).eq('active', true)
-      for (const kw of keywords) {
-        q = q.or(`title.ilike.%${kw}%,content.ilike.%${kw}%`)
+      const keywords = searchTerms.split(' | ').filter((k: string) => k.length > 3).slice(0, 6)
+      if (keywords.length > 0) {
+        const orClause = keywords.map((kw: string) => `title.ilike.%${kw}%,content.ilike.%${kw}%`).join(',')
+        const { data: ilikeResults } = await supabase
+          .from('ai_documents')
+          .select('title, content')
+          .eq('assistant_id', assistantId)
+          .eq('active', true)
+          .or(orClause)
+          .limit(8)
+        docs = ilikeResults ?? []
       }
-      const { data: ilikeResults } = await q.limit(5)
-      docs = ilikeResults ?? []
+    }
+    // Final fallback: title-based search on most distinctive keyword
+    if (docs.length === 0 && searchTerms) {
+      const topKw = searchTerms.split(' | ').filter((k: string) => k.length > 3)[0] ?? ''
+      if (topKw) {
+        const { data: titleResults } = await supabase
+          .from('ai_documents')
+          .select('title, content')
+          .eq('assistant_id', assistantId)
+          .eq('active', true)
+          .ilike('title', `%${topKw}%`)
+          .limit(8)
+        docs = titleResults ?? []
+      }
     }
     // Final fallback: most recent docs
     if (docs.length === 0) {
@@ -406,9 +424,11 @@ export async function POST(req: NextRequest) {
         .eq('assistant_id', assistantId)
         .eq('active', true)
         .order('created_at', { ascending: false })
-        .limit(3)
+        .limit(5)
       docs = fallback ?? []
     }
+
+    console.log(`[ai-chat] RAG retrieved ${docs.length} docs:`, docs.map((d: any) => d.title).join(' | '))
 
     let knowledgeContext = ''
     if (docs.length > 0) {
