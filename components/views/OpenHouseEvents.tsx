@@ -871,6 +871,46 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
                 <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: C.dim, marginBottom: 5, letterSpacing: '0.04em', textTransform: 'uppercase' }}>TCA Link (Override)</label>
                 <div style={{ fontSize: 11, color: C.muted, marginBottom: 6 }}>Paste a MortgageCoach or MCEdge URL to embed instead of built scenarios.</div>
                 <Field label="" name="tca_url" placeholder="https://mcedge.tv/… or https://report.mortgagecoach.com/…" value={form.tca_url} onChange={set} />
+                <button
+                  type="button"
+                  disabled={!form.tca_url || importLoading}
+                  onClick={async () => {
+                    setImportLoading(true); setImportError('')
+                    try {
+                      const res = await fetch('/api/tca-import', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ url: form.tca_url }),
+                      })
+                      const data = await res.json()
+                      if (!res.ok) { setImportError(data.error ?? 'Import failed'); return }
+                      if (!data.scenarios?.length) { setImportError('No scenarios found — make sure the URL is a Mortgage Coach TCA report'); return }
+                      const scenarios = data.scenarios.map((s: any) => ({
+                        ...s,
+                        list_price: s.list_price || Number(String(form.list_price ?? '').replace(/,/g, '')) || null,
+                      }))
+                      set('rate_scenarios', scenarios)
+                      setImportError('')
+                    } catch (e: any) {
+                      setImportError(e.message ?? 'Network error')
+                    } finally {
+                      setImportLoading(false)
+                    }
+                  }}
+                  style={{ marginTop: 8, width: '100%', padding: '10px 0', background: (!form.tca_url || importLoading) ? '#94A3B8' : '#0E6E9E', border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: (!form.tca_url || importLoading) ? 'default' : 'pointer' }}
+                >
+                  {importLoading ? '⏳ Scanning TCA — this takes ~15 seconds…' : '⚡ Build from TCA'}
+                </button>
+                {importError && (
+                  <div style={{ marginTop: 8, padding: '10px 12px', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 8, fontSize: 12, color: '#DC2626', fontWeight: 600 }}>
+                    ⚠️ {importError}
+                  </div>
+                )}
+                {!importError && (form.rate_scenarios?.length ?? 0) > 0 && (
+                  <div style={{ marginTop: 8, padding: '8px 12px', background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 8, fontSize: 12, color: '#16A34A', fontWeight: 700 }}>
+                    ✓ {form.rate_scenarios!.length} scenario{form.rate_scenarios!.length > 1 ? 's' : ''} loaded — hit Save Changes to keep them
+                  </div>
+                )}
               </div>
               {/* TCA Screenshot */}
               <div>
