@@ -1244,8 +1244,8 @@ function TcaImportBtn({ tcaUrl, listPrice, onImport }: { tcaUrl: string; listPri
 
   return (
     <div>
-      <button type="button" onClick={run} disabled={loading}
-        style={{ padding: '8px 16px', background: loading ? C.muted : '#0E6E9E', border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: loading ? 'default' : 'pointer' }}>
+      <button type="button" onClick={run} disabled={loading || !tcaUrl}
+        style={{ padding: '8px 16px', background: (loading || !tcaUrl) ? C.muted : '#0E6E9E', border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: (loading || !tcaUrl) ? 'default' : 'pointer', opacity: !tcaUrl ? 0.5 : 1 }}>
         {loading ? 'Scanning TCA…' : '⚡ Build from TCA'}
       </button>
       {err && <div style={{ fontSize: 11, color: '#DC2626', marginTop: 4 }}>{err}</div>}
@@ -1432,13 +1432,11 @@ function CreateOpenHouseModal({ listing, editing, onClose, onCreated }: { listin
             <input type="text" value={form.tca_url} placeholder="https://report.mortgagecoach.com/v2/classic/#…"
               onChange={e => set('tca_url', e.target.value)}
               style={{ flex: 1, minWidth: 200, padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 12, color: C.navy, outline: 'none', boxSizing: 'border-box' as const }} />
-            {form.tca_url && (
-              <TcaImportBtn
-                tcaUrl={form.tca_url}
-                listPrice={Number(String(form.list_price).replace(/,/g, '')) || 0}
-                onImport={(scenarios) => set('rate_scenarios', scenarios)}
-              />
-            )}
+            <TcaImportBtn
+              tcaUrl={form.tca_url}
+              listPrice={Number(String(form.list_price).replace(/,/g, '')) || 0}
+              onImport={(scenarios) => set('rate_scenarios', scenarios)}
+            />
           </div>
           {(form.rate_scenarios ?? []).length > 0 && (
             <div style={{ fontSize: 11, color: '#16A34A', fontWeight: 700 }}>
@@ -1598,9 +1596,16 @@ function PageCard({ page, onEdit, onDelete }: { page: OHPage; onEdit: () => void
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [showCreateOH, setShowCreateOH] = useState(false)
   const [editingOH, setEditingOH] = useState<OHPage | null>(null)
+  const [confirmDeleteOH, setConfirmDeleteOH] = useState<OHPage | null>(null)
   const [showRateGraphic, setShowRateGraphic] = useState(false)
   const [createdSlug, setCreatedSlug] = useState<string | null>(null)
   const [linkedOH, setLinkedOH] = useState<OHPage[]>([])
+
+  async function deleteOH(oh: OHPage) {
+    await supabase.from('open_house_pages').update({ status: 'deleted' }).eq('id', oh.id)
+    setLinkedOH(prev => prev.filter(o => o.id !== oh.id))
+    setConfirmDeleteOH(null)
+  }
 
   useEffect(() => {
     supabase.from('open_house_pages').select('*')
@@ -1661,10 +1666,16 @@ function PageCard({ page, onEdit, onDelete }: { page: OHPage; onEdit: () => void
               + Open House
             </button>
             {linkedOH.map(oh => (
-              <button key={oh.id} onClick={() => setEditingOH(oh)}
-                style={{ padding: '8px 12px', background: 'rgba(91,203,245,0.08)', border: `1px solid rgba(91,203,245,0.35)`, borderRadius: 8, fontSize: 12, color: C.navy, cursor: 'pointer', fontWeight: 700 }}>
-                ✏️ Edit OH
-              </button>
+              <span key={oh.id} style={{ display: 'contents' }}>
+                <button onClick={() => setEditingOH(oh)}
+                  style={{ padding: '8px 12px', background: 'rgba(91,203,245,0.08)', border: `1px solid rgba(91,203,245,0.35)`, borderRadius: 8, fontSize: 12, color: C.navy, cursor: 'pointer', fontWeight: 700 }}>
+                  ✏️ Edit OH
+                </button>
+                <button onClick={() => setConfirmDeleteOH(oh)}
+                  style={{ padding: '8px 12px', background: '#FEF2F2', border: `1px solid #FECACA`, borderRadius: 8, fontSize: 12, color: C.red, cursor: 'pointer', fontWeight: 600 }}>
+                  🗑 OH
+                </button>
+              </span>
             ))}
             <button onClick={() => setShowRateGraphic(true)}
               style={{ padding: '8px 12px', background: 'rgba(91,203,245,0.08)', border: `1px solid rgba(91,203,245,0.35)`, borderRadius: 8, fontSize: 12, color: C.navy, cursor: 'pointer', fontWeight: 700 }}>
@@ -1699,6 +1710,27 @@ function PageCard({ page, onEdit, onDelete }: { page: OHPage; onEdit: () => void
           onClose={() => setEditingOH(null)}
           onCreated={() => setEditingOH(null)}
         />
+      )}
+      {confirmDeleteOH && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
+          onClick={() => setConfirmDeleteOH(null)}>
+          <div style={{ position: 'absolute', inset: 0, background: 'rgba(10,37,64,0.65)', backdropFilter: 'blur(4px)' }} />
+          <div style={{ position: 'relative', background: '#fff', borderRadius: 20, width: '100%', maxWidth: 360, padding: 28, boxShadow: '0 24px 60px rgba(0,0,0,0.3)' }}
+            onClick={e => e.stopPropagation()}>
+            <div style={{ fontSize: 16, fontWeight: 800, color: C.navy, marginBottom: 8 }}>Delete Open House?</div>
+            <div style={{ fontSize: 13, color: C.muted, marginBottom: 20 }}>This will remove the open house page for <strong>{confirmDeleteOH.address}</strong>. The listing page will not be affected.</div>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <button onClick={() => setConfirmDeleteOH(null)}
+                style={{ flex: 1, padding: '10px 0', background: C.bg, border: `1px solid ${C.border}`, borderRadius: 10, fontSize: 13, color: C.dim, cursor: 'pointer', fontWeight: 600 }}>
+                Cancel
+              </button>
+              <button onClick={() => deleteOH(confirmDeleteOH)}
+                style={{ flex: 1, padding: '10px 0', background: '#EF4444', border: 'none', borderRadius: 10, fontSize: 13, color: '#fff', cursor: 'pointer', fontWeight: 700 }}>
+                Yes, Delete
+              </button>
+            </div>
+          </div>
+        </div>
       )}
       {showRateGraphic && <RateGraphicModal page={page} onClose={() => setShowRateGraphic(false)} />}
       {createdSlug && (
