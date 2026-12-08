@@ -92,9 +92,6 @@ function ScenarioTable({ scenarios, listPrice }: { scenarios: Scenario[]; listPr
       return <span style={{ color: '#16A34A', fontWeight: 700 }}>${savings.toLocaleString()}/mo</span>
     })})
   }
-  if (scenarios.some(s => (s as any).total_subsidy > 0)) {
-    rows.push({ label: 'Total Subsidy', values: scenarios.map(s => fmtDollar((s as any).total_subsidy ?? 0)) })
-  }
   return (
     <div style={{ background: '#fff', borderRadius: 14, border: `1px solid ${BORDER}`, overflow: 'hidden' }}>
       <div style={{ background: NEO, padding: '14px 20px' }}>
@@ -245,9 +242,6 @@ function buildScenarioTableHtml(scenarios: Scenario[], listPrice?: number): stri
       const sv = marketPmt - s.buydown_payment
       return sv > 0 ? `<span style="color:#16A34A;font-weight:700;">$${sv.toLocaleString()}/mo</span>` : '—'
     }))
-  }
-  if (scenarios.some(s => (s as any).total_subsidy > 0)) {
-    rows += dataRow('Total Subsidy', scenarios.map(s => fd((s as any).total_subsidy ?? 0)))
   }
 
   return `

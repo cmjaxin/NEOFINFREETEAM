@@ -220,7 +220,7 @@ function ScenarioList({ scenarios, setScenarios }: {
                     <input style={inp} type="number" step="0.001" value={draft.buydown_rate} onChange={e => setDraft((d: any) => ({ ...d, buydown_rate: e.target.value }))} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Market Rate %</div>
+                    <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Permanent Note Rate %</div>
                     <input style={inp} type="number" step="0.001" value={draft.market_rate} onChange={e => setDraft((d: any) => ({ ...d, market_rate: e.target.value }))} />
                   </div>
                   <div>
@@ -509,7 +509,7 @@ export default function ScenarioBuilder({ listPrice, existingScenarios, onSave, 
                   <InputRow label="Initial (Buydown) Rate %" note="Overrides calculated rate">
                     <NumInput value={draft.buydownRate} onChange={v => set('buydownRate', v)} suffix="%" step="0.001" />
                   </InputRow>
-                  <InputRow label="Market Rate %" note="Overrides note rate">
+                  <InputRow label="Permanent Note Rate %" note="Overrides note rate">
                     <NumInput value={draft.marketRate} onChange={v => set('marketRate', v)} suffix="%" step="0.001" />
                   </InputRow>
                   <InputRow label="Initial Payment /mo">
