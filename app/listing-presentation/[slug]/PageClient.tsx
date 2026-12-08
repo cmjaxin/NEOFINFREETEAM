@@ -2,8 +2,8 @@
 const SELLER_ADVANTAGE_PDF_URL = 'https://qrkwcdyqqozkvenwuoun.supabase.co/storage/v1/object/public/splice-clips/Seller%20Advantage%20Program.pdf'
 // Per-advisor overrides — keyed by lowercase advisor_name substring
 const SA_PDF_BY_ADVISOR: Record<string, string> = {
-  'miles': 'https://mettlehq.com/wp-content/uploads/2026/12/Seller-Advantage-Program-Miles.pdf',
-  'lauren': 'https://mettlehq.com/wp-content/uploads/2026/12/Seller-Advantage-Program-Miles.pdf',
+  'miles': 'https://mettlehq.com/wp-content/uploads/2026/12/Seller-Advantage-Program-2.pdf',
+  'lauren': 'https://mettlehq.com/wp-content/uploads/2026/12/Seller-Advantage-Program-2.pdf',
 }
 function getSaPdfUrl(page: { seller_advantage_pdf_url?: string | null; advisor_name?: string }): string {
   if (page.seller_advantage_pdf_url) return page.seller_advantage_pdf_url
