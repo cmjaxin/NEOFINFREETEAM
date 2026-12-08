@@ -29,6 +29,7 @@ interface SRPage {
   tca_screenshot: string
   loom_url: string
   callout_text: string
+  rate_scenarios: any[]
 }
 
 function fmtPrice(n: number) { return '$' + Math.round(n).toLocaleString() }
@@ -161,6 +162,54 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
       advisor_photo: f.advisor_photo || profile.headshot_url || '',
     }))
   }, [profile?.id])
+
+  // Auto-pull from linked open house by address when modal opens
+  useEffect(() => {
+    const address = (init as SRPage).address
+    if (!address || address.startsWith('Sign Rider ')) return
+    supabase
+      .from('open_house_pages')
+      .select('*')
+      .eq('address', address)
+      .eq('page_type', 'open_house')
+      .eq('status', 'active')
+      .limit(1)
+      .then(({ data }) => {
+        if (!data || data.length === 0) return
+        const oh = data[0] as any
+        setForm(f => ({
+          ...f,
+          city:         oh.city         || f.city,
+          state:        oh.state        || f.state,
+          zip:          oh.zip          || f.zip,
+          beds:         oh.beds         != null ? String(oh.beds)      : f.beds,
+          baths:        oh.baths        != null ? String(oh.baths)     : f.baths,
+          sqft:         oh.sqft         != null ? String(oh.sqft)      : f.sqft,
+          lot_size:     oh.lot_size     || f.lot_size,
+          year_built:   oh.year_built   != null ? String(oh.year_built): f.year_built,
+          description:  oh.description  || f.description,
+          list_price:   oh.list_price   != null ? String(oh.list_price): f.list_price,
+          photos:       oh.photos?.length > 0 ? oh.photos : f.photos,
+          tca_url:      oh.tca_url      || f.tca_url,
+          tca_screenshot: oh.tca_screenshot || f.tca_screenshot,
+          loom_url:     oh.loom_url     || f.loom_url,
+          partner_name:  oh.partner_name  || f.partner_name,
+          partner_title: oh.partner_title || f.partner_title,
+          partner_email: oh.partner_email || f.partner_email,
+          partner_phone: oh.partner_phone || f.partner_phone,
+          partner_nmls:  oh.partner_nmls  || f.partner_nmls,
+          partner_photo: oh.partner_photo || f.partner_photo,
+          partner_logo:  oh.partner_logo  || f.partner_logo,
+        }))
+        // Also save rate_scenarios directly to the sign rider row
+        if (editing && oh.rate_scenarios?.length > 0) {
+          supabase.from('open_house_pages')
+            .update({ rate_scenarios: oh.rate_scenarios })
+            .eq('id', editing.id)
+            .then(() => {})
+        }
+      })
+  }, [])
 
   function set(k: string, v: unknown) { setForm(f => ({ ...f, [k]: v })) }
 
