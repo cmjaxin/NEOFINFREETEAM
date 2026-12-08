@@ -52,16 +52,16 @@ export async function POST(req: NextRequest) {
 
     const prompt = `You are extracting loan scenario data from a Mortgage Coach TCA (Total Cost Analysis) report. Return ONLY valid JSON with no markdown, no commentary.
 
-The TCA page has a table where each column is one loan scenario (e.g. "Market Rate", "1 Year Lender Subsidy", "2 Year Lender Subsidy"). Rows contain:
+The TCA page has a table where each column is one loan scenario (e.g. "Market Rate", "1 Year Lender Subsidy", "2 Year Lender Subsidy", "2-1 Buydown"). Rows contain:
 - Purchase Price
 - Down Payment
 - Loan Amount
-- Interest Rate
+- Interest Rate (may show multiple years for buydown: Year 1, Year 2, Year 3+)
 - APR
 - Term (mos)
-- Payment (monthly P&I or PITI)
+- Payment (monthly PITI or P&I — may show multiple years)
 - Monthly Savings (vs market rate column)
-- Savings(60 mos) or similar cumulative savings field
+- Savings(24 mos) or Savings(60 mos) or similar cumulative savings field
 
 Return this exact JSON shape:
 
@@ -76,7 +76,25 @@ Return this exact JSON shape:
       "market_payment": 2728.55,
       "buydown_payment": 2728.55,
       "apr": 7.892,
-      "total_subsidy": 0
+      "total_subsidy": 0,
+      "piti_schedule": null
+    },
+    {
+      "label": "Seller Advantage Program",
+      "list_price": 325000,
+      "down_pct": 5,
+      "market_rate": 7.625,
+      "buydown_rate": 4.625,
+      "market_payment": 2728.55,
+      "buydown_payment": 2312.44,
+      "apr": 6.847,
+      "total_subsidy": 9856,
+      "piti_schedule": [
+        { "rate": 4.625, "pi": 2050.12, "piti": 2312.44 },
+        { "rate": 5.625, "pi": 2180.33, "piti": 2442.65 },
+        { "rate": 6.625, "pi": 2310.54, "piti": 2572.86 },
+        { "rate": 7.625, "pi": 2466.21, "piti": 2728.53 }
+      ]
     }
   ],
   "advisor_name": "Skyler Ford",
@@ -85,11 +103,14 @@ Return this exact JSON shape:
 
 Rules:
 - Each column in the TCA table = one scenario object in the array
-- The first column (usually "Market Rate") has market_rate = buydown_rate (no buydown active), and total_subsidy = 0
-- For all other columns: buydown_rate = that column's interest rate; market_rate = the first column's interest rate
-- For all scenarios, market_payment = the first column's payment amount; buydown_payment = that column's payment amount
+- The first column (usually "Market Rate") has market_rate = buydown_rate, total_subsidy = 0, piti_schedule = null
+- For buydown columns: buydown_rate = Year 1 interest rate; market_rate = the first column's interest rate
+- market_payment = the first column's payment amount (same for all scenarios)
+- buydown_payment = that column's Year 1 payment amount
+- piti_schedule: for buydown scenarios, include one entry per rate step showing { rate, pi, piti }. If the TCA shows multiple year payments for a buydown (e.g. Year 1, Year 2, Year 3+), include all steps. If only one payment is shown, set piti_schedule = null and the system will auto-generate the schedule.
+- For piti_schedule entries: "pi" = P&I portion only, "piti" = full payment including taxes/insurance/MIP. If only total payment is shown, use it for both pi and piti.
 - down_pct = (Down Payment / Purchase Price) * 100, rounded to nearest whole number
-- total_subsidy = the "Savings(60 mos)" or cumulative savings value for that column if present, else 0
+- total_subsidy = the "Savings(24 mos)" or "Savings(60 mos)" or cumulative savings value for that column if present, else 0
 - All dollar amounts are plain numbers (no $ or commas)
 - All rate values are plain numbers as percentages (e.g. 7.625, not 0.07625)
 - advisor_name: look for the loan officer or advisor name on the page; use null if not found
@@ -100,12 +121,13 @@ TCA Page Content:
 ${pageText}`
 
     const response = await client.messages.create({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 2048,
+      model: 'claude-haiku-5-5',
+      max_tokens: 4096,
       messages: [{ role: 'user', content: prompt }],
     })
 
-    const raw = (response.content[0] as { type: string; text: string }).text.trim()
+    const textBlock = response.content.find((b: any) => b.type === 'text') as any
+    const raw = (textBlock?.text ?? '').trim()
     const jsonStr = raw.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '').trim()
 
     let parsed: { scenarios?: unknown[]; advisor_name?: unknown; quote_date?: unknown }
