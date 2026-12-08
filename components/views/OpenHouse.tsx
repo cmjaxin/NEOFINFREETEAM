@@ -1344,7 +1344,7 @@ function CreateOpenHouseModal({ listing, editing, onClose, onCreated }: { listin
         partner_name: listing.partner_name, partner_title: listing.partner_title,
         partner_email: listing.partner_email, partner_phone: listing.partner_phone,
         partner_photo: listing.partner_photo, partner_nmls: listing.partner_nmls,
-        partner_logo: listing.partner_logo, tca_url: listing.tca_url,
+        partner_logo: listing.partner_logo,
         tca_screenshot: listing.tca_screenshot, ...payload,
       })
       setSaving(false)
@@ -1376,7 +1376,7 @@ function CreateOpenHouseModal({ listing, editing, onClose, onCreated }: { listin
           ].map(f => (
             <div key={f.key} style={{ flex: '1 1 calc(33% - 8px)', minWidth: 110 }}>
               <label style={{ display: 'block', fontSize: 10, fontWeight: 700, color: C.muted, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4 }}>{f.label}</label>
-              <input type="text" inputMode="decimal" value={form[f.key as keyof typeof form]} placeholder={f.placeholder}
+              <input type="text" inputMode="decimal" value={form[f.key as keyof typeof form] as string} placeholder={f.placeholder}
                 onChange={e => set(f.key, e.target.value)}
                 style={{ width: '100%', padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 13, color: C.navy, outline: 'none', boxSizing: 'border-box' }} />
             </div>
