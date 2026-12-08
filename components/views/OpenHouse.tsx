@@ -1002,21 +1002,33 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div>
+                <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: C.dim, marginBottom: 5, letterSpacing: '0.04em', textTransform: 'uppercase' }}>TCA URL</label>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <input
+                    type="text"
+                    value={form.tca_url}
+                    onChange={e => set('tca_url', e.target.value)}
+                    placeholder="https://report.mortgagecoach.com/v2/classic/#…"
+                    style={{ flex: 1, minWidth: 220, padding: '8px 10px', border: `1px solid ${C.border}`, borderRadius: 6, fontSize: 13, fontFamily: 'inherit', color: C.dim, outline: 'none' }}
+                  />
+                  {form.tca_url && (
+                    <TcaImportBtn
+                      tcaUrl={form.tca_url}
+                      listPrice={Number(form.list_price) || 0}
+                      onImport={(scenarios) => set('rate_scenarios', scenarios)}
+                    />
+                  )}
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowScenarioBuilder(true)}
-                style={{ padding: '8px 16px', background: C.navy, border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
+                style={{ alignSelf: 'flex-start', padding: '8px 16px', background: C.navy, border: 'none', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
               >
-                {(form.rate_scenarios ?? []).length ? '+ Add Scenario' : '+ Build Scenarios'}
+                {(form.rate_scenarios ?? []).length ? '+ Add / Edit Scenarios' : '+ Build Scenarios Manually'}
               </button>
-              {form.tca_url && (
-                <TcaImportBtn
-                  tcaUrl={form.tca_url}
-                  listPrice={Number(form.list_price) || 0}
-                  onImport={(scenarios) => set('rate_scenarios', scenarios)}
-                />
-              )}
             </div>
           </section>
 
@@ -1027,9 +1039,8 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
           </section>
 
           <section>
-            <SectionHead title="MortgageCoach TCA" sub="The URL embeds live on the Seller Advantage tab. The screenshot appears on the printed flyer." />
+            <SectionHead title="MortgageCoach TCA" sub="Screenshot appears on the printed flyer." />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <Field label="TCA URL (for online page)" name="tca_url" placeholder="https://report.mortgagecoach.com/v2/classic/#…" value={form.tca_url} onChange={set} />
               {/* TCA Screenshot for Flyer */}
               <div>
                 <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: C.dim, marginBottom: 5, letterSpacing: '0.04em', textTransform: 'uppercase' }}>TCA Screenshot (for flyer)</label>
