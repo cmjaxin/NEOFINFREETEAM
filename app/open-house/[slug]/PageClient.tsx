@@ -778,7 +778,8 @@ export default function OpenHousePage({ slug }: { slug: string }) {
                   {page.rate_scenarios.map((s: any, i: number) => {
                     const cards = getYearCards(s)
                     const hasBuydown = s.buydown_rate !== s.market_rate
-                    const savings = s.market_payment - s.buydown_payment
+                    const marketPmt = (page.rate_scenarios as any[])[0]?.market_payment ?? 0
+                    const savings = marketPmt - s.buydown_payment
                     const termYears = s.term_years || 30
                     const totalMonths = termYears * 12
                     const buydownYears = cards.length - 1
@@ -869,7 +870,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
                           {hasBuydown && (
                             <div style={{ fontSize: 9, color: C.muted, marginTop: 12, lineHeight: 1.6 }}>
                               * Not the mortgage interest rate — first 12 monthly payments. Includes estimated taxes, homeowners insurance, mortgage insurance and HOA when applicable.
-                              {savings > 0 && ` $${savings.toLocaleString()} lower per month in Year 1 than the estimated full note-rate payment.`}
+                              {savings > 0 && ` $${savings.toLocaleString()} lower per month in Year 1 than the estimated market-rate payment.`}
                             </div>
                           )}
                         </div>
