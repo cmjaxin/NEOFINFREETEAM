@@ -48,5 +48,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { slug } = await params
-  return <PageClient slug={slug} />
+  return <PageClient slug={slug} pageType="sign_rider" />
 }

@@ -488,7 +488,7 @@ interface PageData {
   created_by: string | null
 }
 
-export default function OpenHousePage({ slug }: { slug: string }) {
+export default function OpenHousePage({ slug, pageType = 'open_house' }: { slug: string; pageType?: string }) {
   const [page, setPage] = useState<PageData | null>(null)
   const [loading, setLoading] = useState(true)
   const [mounted, setMounted] = useState(false)
@@ -506,7 +506,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
     fetch('/api/page-view', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page_id: page.id, slug, page_type: 'open_house' }),
+      body: JSON.stringify({ page_id: page.id, slug, page_type: pageType }),
     }).catch(() => {})
   }, [page?.id])
 
@@ -522,7 +522,7 @@ export default function OpenHousePage({ slug }: { slug: string }) {
     sb.from('open_house_pages')
       .select('*')
       .eq('slug', slug)
-      .eq('page_type', 'open_house')
+      .eq('page_type', pageType)
       .limit(1)
       .then(({ data, error }) => {
         if (error) { setDbError(`DB error: ${error.message}`); setLoading(false); return }
