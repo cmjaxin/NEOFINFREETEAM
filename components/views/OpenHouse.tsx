@@ -1991,8 +1991,12 @@ export default function OpenHouseView() {
     setPages(prev => prev.filter(p => p.id !== page.id))
     const { error } = await supabase.from('open_house_pages').delete().eq('id', page.id)
     if (error) {
-      alert(`Delete failed: ${error.message} (${error.code})`)
-      load()
+      // Hard delete failed (likely RLS) — soft-delete instead
+      const { error: softErr } = await supabase.from('open_house_pages').update({ status: 'deleted' }).eq('id', page.id)
+      if (softErr) {
+        alert(`Delete failed: ${softErr.message}`)
+        load()
+      }
     }
   }
 
