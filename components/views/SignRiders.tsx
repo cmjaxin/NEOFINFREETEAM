@@ -145,6 +145,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
     partner_nmls: (init as SRPage).partner_nmls ?? '',
     partner_photo: (init as SRPage).partner_photo ?? '',
     partner_logo: (init as SRPage).partner_logo ?? '',
+    rate_scenarios: (init as SRPage).rate_scenarios ?? null as any[] | null,
   })
   const [showPartner, setShowPartner] = useState(!!(init as SRPage).partner_name)
   const [partnerSearch, setPartnerSearch] = useState('')
@@ -199,15 +200,9 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
           partner_phone: oh.partner_phone || f.partner_phone,
           partner_nmls:  oh.partner_nmls  || f.partner_nmls,
           partner_photo: oh.partner_photo || f.partner_photo,
-          partner_logo:  oh.partner_logo  || f.partner_logo,
+          partner_logo:   oh.partner_logo   || f.partner_logo,
+          rate_scenarios: oh.rate_scenarios?.length > 0 ? oh.rate_scenarios : f.rate_scenarios,
         }))
-        // Also save rate_scenarios directly to the sign rider row
-        if (editing && oh.rate_scenarios?.length > 0) {
-          supabase.from('open_house_pages')
-            .update({ rate_scenarios: oh.rate_scenarios })
-            .eq('id', editing.id)
-            .then(() => {})
-        }
       })
   }, [])
 
@@ -382,6 +377,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: S
       schedule_url: (profile as any)?.schedule_url ?? null,
       apply_url: (profile as any)?.apply_url ?? null,
       bntouch_user_id: (profile as any)?.bntouch_user_id ?? null,
+      rate_scenarios: (form as any).rate_scenarios || null,
       updated_at: new Date().toISOString(),
     }
 
