@@ -255,7 +255,7 @@ export default function AiAssistant() {
         setTranscript(null)
         setTranscriptName(null)
       } else {
-        setMessages([...nextMsgs, { role: 'assistant', content: `Error: ${data.error ?? 'Something went wrong'}` }])
+        setMessages([...nextMsgs, { role: 'assistant', content: `Error: ${data.error || `HTTP ${res.status} — no reply returned`}` }])
       }
     } catch (err: any) {
       setMessages([...nextMsgs, { role: 'assistant', content: `Error: ${err?.message ?? 'Connection failed — check API key in Vercel env vars'}` }])

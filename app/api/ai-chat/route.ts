@@ -479,6 +479,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ reply, conversationId: convId })
   } catch (err: any) {
     console.error('AI chat error:', err)
-    return NextResponse.json({ error: err.message ?? 'Unknown error' }, { status: 500 })
+    const msg = err?.message || err?.error?.message || JSON.stringify(err) || 'Unknown error'
+    return NextResponse.json({ error: msg }, { status: 500 })
   }
 }
