@@ -591,16 +591,26 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
         const fetchExtras = async () => {
           const [profileRes, partnerRes] = await Promise.all([
             row.created_by
-              ? sb.from('profiles').select('schedule_url, bntouch_user_id').eq('id', row.created_by).single()
+              ? sb.from('profiles').select('schedule_url, bntouch_user_id, headshot_url, full_name, title, email, phone, nmls').eq('id', row.created_by).single()
               : Promise.resolve({ data: null }),
             pageData.partner_name
               ? sb.from('marketing_partners').select('logo_url, name')
               : Promise.resolve({ data: null }),
           ])
-          const profileData = profileRes.data as { schedule_url?: string; bntouch_user_id?: string } | null
+          const profileData = profileRes.data as { schedule_url?: string; bntouch_user_id?: string; headshot_url?: string; full_name?: string; title?: string; email?: string; phone?: string; nmls?: string } | null
           const scheduleUrl = profileData?.schedule_url ?? null
           const bntouchUserId = profileData?.bntouch_user_id ?? null
-          let finalData = { ...pageData, schedule_url: scheduleUrl, bntouch_user_id: bntouchUserId }
+          let finalData = {
+            ...pageData,
+            schedule_url: scheduleUrl,
+            bntouch_user_id: bntouchUserId,
+            advisor_photo: pageData.advisor_photo || profileData?.headshot_url || '',
+            advisor_name: pageData.advisor_name || profileData?.full_name || '',
+            advisor_title: pageData.advisor_title || profileData?.title || '',
+            advisor_email: pageData.advisor_email || profileData?.email || '',
+            advisor_phone: pageData.advisor_phone || profileData?.phone || '',
+            advisor_nmls: pageData.advisor_nmls || profileData?.nmls || '',
+          }
           if (partnerRes.data) {
             const match = (partnerRes.data as { name: string; logo_url: string }[]).find(p =>
               p.name.toLowerCase().trim() === pageData.partner_name.toLowerCase().trim()
