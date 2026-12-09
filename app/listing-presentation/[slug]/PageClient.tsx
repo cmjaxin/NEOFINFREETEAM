@@ -196,7 +196,7 @@ function buildScenarioTableHtml(scenarios: Scenario[], listPrice?: number): stri
     }
     return deduped.map((e, i) => {
       const isLast = i === deduped.length - 1
-      const pmt = e.piti > e.pi ? e.piti : e.pi
+      const pmt = e.pi > 0 ? e.pi : e.piti
       return { label: isLast ? (deduped.length === 1 ? 'Your Rate' : `Year ${i + 1}+`) : `Year ${i + 1}`, rate: e.rate, pmt, isLast }
     })
   }
@@ -895,8 +895,7 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 10 }}>
                             {cards.map((card, ci) => {
                               const isBuydownYear = !card.isLast && hasBuydown
-                              const hasPiti = card.piti > card.pi
-                              const pmt = hasPiti ? card.piti : card.pi
+                              const pmt = card.pi > 0 ? card.pi : card.piti
                               const pmtStr = pmt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                               const payCount = ci < buydownYears || !hasBuydown ? '12 payments' : `${totalMonths - buydownYears * 12} payments`
                               return (
