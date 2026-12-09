@@ -76,7 +76,7 @@ function ScenarioTable({ scenarios, listPrice }: { scenarios: Scenario[]; listPr
       values: allCards.map((cards) => {
         const card = cards[yi]
         if (!card) return '—'
-        const pmt = card.piti > card.pi ? card.piti : card.pi
+        const pmt = card.pi > 0 ? card.pi : card.piti
         return (<span><span style={{ fontWeight: isFirst && !card.isLast ? 800 : 600 }}>{fmtPmt(pmt)}</span><span style={{ fontSize: 10, color: '#6B7280', marginLeft: 4 }}>@ {fmtPct(card.rate)}</span></span>)
       }),
     })

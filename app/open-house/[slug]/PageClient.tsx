@@ -220,7 +220,7 @@ function ScenarioTable({ scenarios, listPrice }: { scenarios: Scenario[]; listPr
       values: allCards.map((cards) => {
         const card = cards[yi]
         if (!card) return '—'
-        const pmt = card.piti > card.pi ? card.piti : card.pi
+        const pmt = card.pi > 0 ? card.pi : card.piti
         const rateStr = fmtPct(card.rate)
         return (
           <span>
@@ -311,7 +311,7 @@ function buildScenarioTableHtml(scenarios: Scenario[], listPrice?: number): stri
     }
     const deduped: typeof sched = []
     for (const e of sched) { if (deduped.length === 0 || Math.abs(e.rate - deduped[deduped.length - 1].rate) > 0.0001) deduped.push(e) }
-    return deduped.map((e, i) => { const isLast = i === deduped.length - 1; const pmt = e.piti > e.pi ? e.piti : e.pi; return { label: isLast ? (deduped.length === 1 ? 'Your Rate' : `Year ${i + 1}+`) : `Year ${i + 1}`, rate: e.rate, pmt, isLast } })
+    return deduped.map((e, i) => { const isLast = i === deduped.length - 1; const pmt = e.pi > 0 ? e.pi : e.piti; return { label: isLast ? (deduped.length === 1 ? 'Your Rate' : `Year ${i + 1}+`) : `Year ${i + 1}`, rate: e.rate, pmt, isLast } })
   }
   const allCards = scenarios.map(yearCards)
   const maxYears = Math.max(...allCards.map(c => c.length))
@@ -834,8 +834,7 @@ export default function OpenHousePage({ slug, pageType = 'open_house' }: { slug:
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 10 }}>
                             {cards.map((card, ci) => {
                               const isBuydownYear = !card.isLast && hasBuydown
-                              const hasPiti = card.piti > card.pi
-                              const pmt = hasPiti ? card.piti : card.pi
+                              const pmt = card.pi > 0 ? card.pi : card.piti
                               const pmtStr = pmt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                               const payCount = ci < buydownYears || !hasBuydown ? '12 payments' : `${totalMonths - buydownYears * 12} payments`
                               return (

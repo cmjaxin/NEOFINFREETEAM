@@ -224,11 +224,11 @@ function ScenarioList({ scenarios, setScenarios }: {
                     <input style={inp} type="number" step="0.001" value={draft.market_rate} onChange={e => setDraft((d: any) => ({ ...d, market_rate: e.target.value }))} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Initial Payment (PITI) /mo</div>
+                    <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Initial Payment (P&amp;I) /mo</div>
                     <input style={inp} type="number" step="1" value={draft.buydown_payment} onChange={e => setDraft((d: any) => ({ ...d, buydown_payment: e.target.value }))} />
                   </div>
                   <div>
-                    <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Market Payment (PITI) /mo</div>
+                    <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Market Payment (P&amp;I) /mo</div>
                     <input style={inp} type="number" step="1" value={draft.market_payment} onChange={e => setDraft((d: any) => ({ ...d, market_payment: e.target.value }))} />
                   </div>
                   <div>
@@ -338,7 +338,7 @@ export default function ScenarioBuilder({ listPrice, existingScenarios, onSave, 
       const ins = parseFloat(shared.monthlyInsurance) || 0
       const hoa = parseFloat(shared.monthlyHoa) || 0
       const taxIns = tax + ins + hoa
-      // Payments entered are treated as full PITI; pi = piti - taxIns
+      // Override payments are P&I; piti = pi + taxIns
       const isBuydown = br < mr
       const schedule: Array<{rate: number; pi: number; piti: number}> = isBuydown
         ? (() => {
@@ -347,13 +347,13 @@ export default function ScenarioBuilder({ listPrice, existingScenarios, onSave, 
             for (let y = 0; y < years; y++) {
               const spread = mr - br
               const yr = draft.buydownType === '3-2-1' ? br + (spread * y / (years - 1 || 1)) : draft.buydownType === '2-1' ? (y === 0 ? br : br + (mr - br) / 2) : br
-              const piti = y === 0 ? bp : Math.round(bp + (mp - bp) * y / years)
-              entries.push({ rate: y === 0 ? br : yr, pi: Math.max(0, piti - taxIns), piti })
+              const pi = y === 0 ? bp : Math.round(bp + (mp - bp) * y / years)
+              entries.push({ rate: y === 0 ? br : yr, pi, piti: pi + taxIns })
             }
-            entries.push({ rate: mr, pi: Math.max(0, mp - taxIns), piti: mp })
+            entries.push({ rate: mr, pi: mp, piti: mp + taxIns })
             return entries
           })()
-        : [{ rate: mr, pi: Math.max(0, mp - taxIns), piti: mp }]
+        : [{ rate: mr, pi: mp, piti: mp + taxIns }]
       const manualRow = {
         label: draft.label || `${draft.loanType} · ${down}% Down`,
         loan_type: draft.loanType,
