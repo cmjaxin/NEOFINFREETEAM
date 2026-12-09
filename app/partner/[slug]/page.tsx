@@ -18,7 +18,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const supabase = await createClient()
   const { data } = await supabase.from('marketing_partners').select('name')
-  const match = (data ?? []).find((p: any) => slugify(p.name) === slug)
+  let match = (data ?? []).find((p: any) => slugify(p.name) === slug)
+  if (!match) {
+    const { data: names } = await supabase.from('open_house_pages').select('partner_name').eq('status', 'active').eq('page_type', 'listing').not('partner_name', 'is', null)
+    const nm = (names ?? []).find((r: any) => r.partner_name && slugify(r.partner_name) === slug)
+    if (nm) match = { name: nm.partner_name }
+  }
   if (!match) return { title: 'Homes with Special Financing' }
   return { title: `${match.name} — Homes with Special Financing | NEO Home Loans` }
 }
@@ -28,8 +33,20 @@ export default async function PartnerPortalPage({ params }: { params: Promise<{ 
   const supabase = await createClient()
 
   const { data: allPartners } = await supabase.from('marketing_partners').select('*')
-  const partner = (allPartners ?? []).find((p: any) => slugify(p.name) === slug)
-  if (!partner) notFound()
+  let partner = (allPartners ?? []).find((p: any) => slugify(p.name) === slug)
+
+  // Fallback: resolve partner name from listing partner_name field
+  if (!partner) {
+    const { data: allNames } = await supabase
+      .from('open_house_pages')
+      .select('partner_name')
+      .eq('status', 'active')
+      .eq('page_type', 'listing')
+      .not('partner_name', 'is', null)
+    const nameMatch = (allNames ?? []).find((r: any) => r.partner_name && slugify(r.partner_name) === slug)
+    if (!nameMatch) notFound()
+    partner = { name: nameMatch.partner_name, headshot_url: null, title: null, company: null }
+  }
 
   const { data: listings } = await supabase
     .from('open_house_pages')
