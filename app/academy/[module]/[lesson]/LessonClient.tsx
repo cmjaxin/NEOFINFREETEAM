@@ -241,37 +241,58 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {lesson.steps.map((step, i) => {
                   const done = !!completedSteps[i]
+                  const imgs: string[] = lesson.step_images?.[i] ?? []
                   return (
                     <div key={i} style={{
-                      display: 'flex', gap: 16, alignItems: 'flex-start',
                       background: done ? 'rgba(22,163,74,0.06)' : 'transparent',
                       border: `1px solid ${done ? 'rgba(22,163,74,0.2)' : 'transparent'}`,
-                      borderRadius: 10, padding: done ? '12px 14px' : '4px 0',
+                      borderRadius: 10, padding: done || imgs.length ? '12px 14px' : '4px 0',
                       transition: 'all 0.2s',
                     }}>
-                      <button
-                        onClick={() => setCompletedSteps(prev => ({ ...prev, [i]: !prev[i] }))}
-                        title={done ? 'Mark undone' : 'Mark done'}
-                        style={{
-                          flexShrink: 0, width: 30, height: 30, borderRadius: '50%', marginTop: 1,
-                          background: done ? C.green : accent,
-                          color: C.navy,
-                          fontSize: done ? 14 : 13, fontWeight: 900,
-                          display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          border: 'none', cursor: 'pointer',
-                          transition: 'background 0.2s',
-                        }}
-                      >
-                        {done ? '✓' : i + 1}
-                      </button>
-                      <div style={{ flex: 1 }}>
-                        <p style={{
-                          margin: 0, fontSize: 14.5, lineHeight: 1.7,
-                          color: done ? 'rgba(255,255,255,0.3)' : C.text,
-                          textDecoration: done ? 'line-through' : 'none',
-                          transition: 'color 0.2s',
-                        }}>{step}</p>
+                      <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+                        <button
+                          onClick={() => setCompletedSteps(prev => ({ ...prev, [i]: !prev[i] }))}
+                          title={done ? 'Mark undone' : 'Mark done'}
+                          style={{
+                            flexShrink: 0, width: 30, height: 30, borderRadius: '50%', marginTop: 1,
+                            background: done ? C.green : accent,
+                            color: C.navy,
+                            fontSize: done ? 14 : 13, fontWeight: 900,
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            border: 'none', cursor: 'pointer',
+                            transition: 'background 0.2s',
+                          }}
+                        >
+                          {done ? '✓' : i + 1}
+                        </button>
+                        <div style={{ flex: 1 }}>
+                          <p style={{
+                            margin: 0, fontSize: 14.5, lineHeight: 1.7,
+                            color: done ? 'rgba(255,255,255,0.3)' : C.text,
+                            textDecoration: done ? 'line-through' : 'none',
+                            transition: 'color 0.2s',
+                          }}>{step}</p>
+                        </div>
                       </div>
+                      {imgs.length > 0 && (
+                        <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                          {imgs.map((src, j) => (
+                            <a key={j} href={src} target="_blank" rel="noopener noreferrer" style={{ display: 'block' }}>
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={src}
+                                alt={`Step ${i + 1} screenshot ${j + 1}`}
+                                loading="lazy"
+                                style={{
+                                  width: '100%', borderRadius: 8,
+                                  border: '1px solid rgba(255,255,255,0.08)',
+                                  cursor: 'zoom-in', display: 'block',
+                                }}
+                              />
+                            </a>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )
                 })}

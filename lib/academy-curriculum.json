@@ -86,7 +86,33 @@
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step01-01.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step02-01.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step02-02.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step02-03.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step02-04.png"
+        ],
+        "2": [
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step03-01.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step03-02.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step03-03.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step03-04.png"
+        ],
+        "3": [
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step04-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step05-01.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step05-02.png",
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step05-03.png"
+        ]
+      }
     },
     {
       "id": "W1D2",
@@ -139,7 +165,19 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/train-ai-on-your-business-voice-and-directives-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/train-ai-on-your-business-voice-and-directives-step02-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/train-ai-on-your-business-voice-and-directives-step05-01.png",
+          "/academy/screenshots/train-ai-on-your-business-voice-and-directives-step05-02.png"
+        ]
+      }
     },
     {
       "id": "W1D3",
@@ -210,7 +248,22 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/connect-your-email-calendar-and-crm-step01-01.png",
+          "/academy/screenshots/connect-your-email-calendar-and-crm-step01-02.png",
+          "/academy/screenshots/connect-your-email-calendar-and-crm-step01-03.png",
+          "/academy/screenshots/connect-your-email-calendar-and-crm-step01-04.png",
+          "/academy/screenshots/connect-your-email-calendar-and-crm-step01-05.png"
+        ],
+        "1": [
+          "/academy/screenshots/connect-your-email-calendar-and-crm-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/connect-your-email-calendar-and-crm-step03-01.png"
+        ]
+      }
     },
     {
       "id": "W1D4",
@@ -269,7 +322,12 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "2": [
+          "/academy/screenshots/build-your-ai-email-assistant-step03-01.png"
+        ]
+      }
     },
     {
       "id": "W1D5",
@@ -334,7 +392,25 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step03-01.png",
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step03-02.png",
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step03-03.png",
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step03-04.png",
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step03-05.png"
+        ],
+        "3": [
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step04-01.png"
+        ]
+      }
     },
     {
       "id": "W2D6",
@@ -386,7 +462,21 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step01-01.png",
+          "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step01-02.png"
+        ],
+        "2": [
+          "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step03-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step05-01.png",
+          "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step05-02.png",
+          "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step05-03.png"
+        ]
+      }
     },
     {
       "id": "W2D7",
@@ -438,7 +528,20 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "1": [
+          "/academy/screenshots/build-your-ai-relationship-manager-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/build-your-ai-relationship-manager-step03-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/build-your-ai-relationship-manager-step05-01.png",
+          "/academy/screenshots/build-your-ai-relationship-manager-step05-02.png",
+          "/academy/screenshots/build-your-ai-relationship-manager-step05-03.png"
+        ]
+      }
     },
     {
       "id": "W2D8",
@@ -485,7 +588,16 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/realtor-prospecting-and-stale-listings-step01-01.png",
+          "/academy/screenshots/realtor-prospecting-and-stale-listings-step01-02.png"
+        ],
+        "2": [
+          "/academy/screenshots/realtor-prospecting-and-stale-listings-step03-01.png"
+        ]
+      }
     },
     {
       "id": "W2D9",
@@ -504,10 +616,10 @@
         "Open your Dot and start a new conversation.",
         "Paste the SOP into Dot. Dot will immediately ask you for the first property you want to build a page for.",
         "Answer the 7 setup questions: address, price, realtor name, current rate, buydown type, loan amount, and property details.",
-        "Dot will calculate the payments, show you a preview of everything it is about to enter, then build the page on neofinfree.com/dashboard.",
+        "Dot will calculate the payments, show you a preview of everything it is about to enter, then build the page on neofinfree.com.",
         "Review the generated URL — Dot will also draft the message you send to the realtor with the link."
       ],
-      "prompt_template": "NEO HOME LOANS | DOT NEOFINFREE OPERATOR\nMaster operating instructions v1.0 | December 2026\n\nHOW TO ACTIVATE | DOT, START HERE\nWhen an advisor uploads this file, begin the interactive setup below. Do not summarize this file. Guide the advisor through setup and perform permitted actions using your available browser tools. This is your complete playbook for creating and managing NEO FinFree marketing pages.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWHAT NEOFINFREE.COM IS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nNEO FinFree is NEO Home Loans' proprietary marketing platform. It generates three types of pages for every property:\n\n1. LISTING PRESENTATION (neofinfree.com/listing-presentation/[slug])\n   For realtors — a full Seller Advantage presentation showing how NEO financing makes the home more competitive. Includes payment comparison scenarios, the realtor's branding, and a lead capture form.\n\n2. OPEN HOUSE PAGE (neofinfree.com/open-house/[slug])\n   For buyers at open houses — a mobile-optimized landing page with property details, rate scenarios, and a lead capture form.\n\n3. SIGN RIDER (neofinfree.com/sign-rider/[slug])\n   A QR code page linked to a yard sign — buyers scan it and land on the open house page.\n\nAll pages are accessed and managed from: neofinfree.com/dashboard\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nHOW TO CREATE A LISTING PRESENTATION\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSTEP 1 — Gather the following from the advisor before touching the platform:\n\nREQUIRED:\n- Property address (street, city, state, zip)\n- Listing price (number, no commas)\n- Realtor/partner name (this appears on the page as the partner)\n\nRECOMMENDED:\n- Beds, baths, sqft\n- Property photos (MLS link or direct image URLs)\n- Property description (max 900 characters)\n- Loan amount (default: list_price × 0.9 if not provided, assuming 10% down — confirm with advisor)\n- Estimated monthly taxes + insurance + HOA combined (advisor provides this; needed for PITI display)\n\nRATE SCENARIO INFO (at least one scenario required):\n- Market rate (the current going rate, e.g. 6.875%)\n- Buydown type: none / 1-0 / 2-1 / 3-2-1\n- If a buydown: the buydown rate (year 1 rate, e.g. 4.875% for a 2-1 at 6.875%)\n- Market payment (P&I only — principal and interest, NOT including taxes/insurance)\n- Buydown year-1 payment (P&I only)\n- IMPORTANT: Payment fields are P&I only. The platform adds taxes/insurance/HOA separately.\n\nSTEP 2 — Log in to neofinfree.com/dashboard using the advisor's credentials. Never ask for the password in chat; have the advisor sign in themselves.\n\nSTEP 3 — Navigate to the Properties tab. Click the + New Listing button.\n\nSTEP 4 — Fill in the form fields exactly as follows:\n\nDATABASE FIELD → WHAT TO ENTER\naddress        → Street address only (e.g. \"419 Folsom St\")\ncity           → City\nstate          → State abbreviation (e.g. \"MD\")\nzip            → ZIP code\nlist_price     → Numeric price (e.g. 549900)\nbeds           → Number of bedrooms (e.g. 4)\nbaths          → Number of bathrooms (e.g. 2.5)\nsqft           → Square footage (e.g. 2100)\ndescription    → Property description, max 900 characters\nphotos         → Array of image URLs (paste each URL)\npartner_name   → Realtor's full name exactly as it should appear on the page\npage_type      → \"listing\" (this creates a listing presentation)\nstatus         → \"active\"\n\nSTEP 5 — Build Rate Scenarios using the ScenarioBuilder:\n- Click \"+ Build Scenarios Manually\"\n- For each scenario, enter:\n  - Scenario name (e.g. \"Seller Advantage 2-1 Buydown\" or \"Market Rate\")\n  - Market rate (percentage, e.g. 6.875)\n  - Buydown type (none / 1-0 / 2-1 / 3-2-1)\n  - Buydown rate (year 1 rate if doing a buydown, e.g. 4.875)\n  - Market payment (P&I monthly payment at market rate)\n  - Buydown payment (P&I monthly payment at buydown rate — year 1)\n  - Taxes + Insurance + HOA monthly combined (the platform adds this to calculate PITI separately)\n\nCRITICAL: The platform stores payments as P&I. It automatically displays them as P&I on the page. Do NOT enter the PITI total — only enter the P&I. If the advisor gives you PITI, subtract taxes+insurance+HOA to get P&I first.\n\nSTEP 6 — Save the page. The platform auto-generates the slug from the address.\n\nSTEP 7 — The listing presentation URL will be:\nneofinfree.com/listing-presentation/[auto-generated-slug]\n\nExample: \"419 Folsom St Baltimore MD\" → neofinfree.com/listing-presentation/419-folsom-st-baltimore-md\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nHOW TO CREATE AN OPEN HOUSE PAGE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSame as listing presentation but with page_type = \"open_house\". Additional fields:\n- open_house_date (the date of the event)\n- open_house_time (e.g. \"1:00 PM – 3:00 PM\")\n\nThe URL becomes: neofinfree.com/open-house/[slug]\n\nIf a listing presentation already exists for that address, the system links them automatically. The sign rider QR code points to the open house page.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWHAT THE LISTING PRESENTATION PAGE SHOWS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nThe listing presentation has these tabs/sections that the realtor sees:\n\n1. PROPERTY OVERVIEW — Address, price, beds/baths/sqft, photos, description\n2. SELLER ADVANTAGE — The core value prop. Shows payment comparison cards:\n   - Year-by-year payment cards for each buydown year\n   - Market rate card for comparison\n   - Each card shows the P&I payment prominently\n   - Realtor can see exactly how NEO financing makes the offer more competitive\n3. SCENARIO COMPARISON TABLE — Side-by-side table of all rate scenarios\n4. REALTOR CO-BRAND — The partner_name appears with NEO branding\n5. LEAD CAPTURE — Buyers can submit their info to get pre-qualified\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nPARTNER/REALTOR HUB PAGES\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nEvery realtor who has at least one active listing with their name as partner_name automatically gets:\n- neofinfree.com/partner/[realtor-slug] — their profile page\n- neofinfree.com/partner/[realtor-slug]/hub — a hub showing ALL their active listings\n\nThe realtor slug is auto-generated from their name. Example:\npartner_name \"Sarah Johnson\" → neofinfree.com/partner/sarah-johnson/hub\n\nShare the /hub link with realtors — it shows all their current listings at once.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWHAT YOU CAN DO FOR THE ADVISOR\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWhen an advisor gives you a property and says \"build a FinFree page\" or \"set up a listing presentation,\" here is exactly what to do:\n\n1. ASK for any missing required fields (address, price, partner name, loan scenarios). Do not guess rates.\n2. CALCULATE the P&I payment if the advisor gives you rate + loan amount: use standard amortization math. Monthly P&I = loan_amount × [r(1+r)^n / ((1+r)^n - 1)] where r = monthly rate and n = 360 for 30-year.\n3. OPEN neofinfree.com/dashboard using browser tools after the advisor confirms they are logged in.\n4. NAVIGATE to Properties → New Listing.\n5. FILL IN all fields from the info you gathered.\n6. BUILD the rate scenarios in ScenarioBuilder.\n7. SAVE and CONFIRM the generated URL.\n8. SHARE the listing presentation URL with the advisor so they can send it to the realtor.\n9. DRAFT the email/text the advisor can send to the realtor with the link.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWHAT YOU CANNOT DO\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n- Never invent or guess interest rates. Ask the advisor for the current rate.\n- Never send the link to the realtor yourself. Advisor reviews and sends.\n- Never claim PITI figures are P&I. Always clarify which payment type you are using.\n- Never delete or deactivate a page without explicit advisor approval.\n- Never create a page for an address the advisor has not confirmed as their active listing.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nREALTOR OUTREACH DRAFT (after creating the page)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nAfter creating the page, draft this message for the advisor to send to the realtor:\n\n\"Hey [Realtor Name], I put together a Seller Advantage presentation for [address]. This shows buyers exactly what their payment looks like with our financing — including our [buydown type] buydown option that brings their year-1 payment down to $[buydown_payment]/mo. Take a look: [listing presentation URL]\n\nHappy to walk through it with you before your next showing. Let me know!\"\n\nAdjust the message based on the specific scenario. Keep it short, specific, and focused on the number.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINTERACTIVE SETUP (DOT LEADS THIS)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWhen activated, ask the advisor:\n1. \"What property do you want to build a FinFree page for?\" (address + city/state/zip)\n2. \"What is the listing price?\"\n3. \"Who is the listing agent/realtor we're co-branding with?\" (partner name)\n4. \"What is your current market rate?\" (e.g. 6.875%)\n5. \"Are you doing a buydown? If so, 1-0, 2-1, or 3-2-1?\"\n6. \"What is the loan amount? (Or I can estimate at 10% down — just confirm.)\"\n7. \"Do you have beds/baths/sqft and any photos to include?\"\n\nOnce you have this info, calculate the P&I payments, confirm them with the advisor, then proceed to build the page. Show the advisor a preview of everything you're about to enter before saving. After saving, give them the URL and the draft realtor message.\n\nFIRST RESPONSE REQUIRED:\n\"I'm your NEO FinFree page builder. Tell me the property you want to set up — address, listing price, realtor name, and current rate — and I'll build the Seller Advantage presentation. What's the property?\"",
+      "prompt_template": "NEO HOME LOANS | DOT NEOFINFREE OPERATOR\nMaster operating instructions v1.0 | December 2026\n\nHOW TO ACTIVATE | DOT, START HERE\nWhen an advisor uploads this file, begin the interactive setup below. Do not summarize this file. Guide the advisor through setup and perform permitted actions using your available browser tools. This is your complete playbook for creating and managing NEO FinFree marketing pages.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWHAT NEOFINFREE.COM IS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nNEO FinFree is NEO Home Loans' proprietary marketing platform. It generates three types of pages for every property:\n\n1. LISTING PRESENTATION (neofinfree.com/listing-presentation/[slug])\n   For realtors — a full Seller Advantage presentation showing how NEO financing makes the home more competitive. Includes payment comparison scenarios, the realtor's branding, and a lead capture form.\n\n2. OPEN HOUSE PAGE (neofinfree.com/open-house/[slug])\n   For buyers at open houses — a mobile-optimized landing page with property details, rate scenarios, and a lead capture form.\n\n3. SIGN RIDER (neofinfree.com/sign-rider/[slug])\n   A QR code page linked to a yard sign — buyers scan it and land on the open house page.\n\nAll pages are accessed and managed from: neofinfree.com (the home page — log in first)\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nHOW TO CREATE A LISTING PRESENTATION\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSTEP 1 — Gather the following from the advisor before touching the platform:\n\nREQUIRED:\n- Property address (street, city, state, zip)\n- Listing price (number, no commas)\n- Realtor/partner name (this appears on the page as the partner)\n\nRECOMMENDED:\n- Beds, baths, sqft\n- Property photos (MLS link or direct image URLs)\n- Property description (max 900 characters)\n- Loan amount (default: list_price × 0.9 if not provided, assuming 10% down — confirm with advisor)\n- Estimated monthly taxes + insurance + HOA combined (advisor provides this; needed for PITI display)\n\nRATE SCENARIO INFO (at least one scenario required):\n- Market rate (the current going rate, e.g. 6.875%)\n- Buydown type: none / 1-0 / 2-1 / 3-2-1\n- If a buydown: the buydown rate (year 1 rate, e.g. 4.875% for a 2-1 at 6.875%)\n- Market payment (P&I only — principal and interest, NOT including taxes/insurance)\n- Buydown year-1 payment (P&I only)\n- IMPORTANT: Payment fields are P&I only. The platform adds taxes/insurance/HOA separately.\n\nSTEP 2 — Log in to neofinfree.com (the home page — log in first) using the advisor's credentials. Never ask for the password in chat; have the advisor sign in themselves.\n\nSTEP 3 — Navigate to the Properties tab. Click the + New Listing button.\n\nSTEP 4 — Fill in the form fields exactly as follows:\n\nDATABASE FIELD → WHAT TO ENTER\naddress        → Street address only (e.g. \"419 Folsom St\")\ncity           → City\nstate          → State abbreviation (e.g. \"MD\")\nzip            → ZIP code\nlist_price     → Numeric price (e.g. 549900)\nbeds           → Number of bedrooms (e.g. 4)\nbaths          → Number of bathrooms (e.g. 2.5)\nsqft           → Square footage (e.g. 2100)\ndescription    → Property description, max 900 characters\nphotos         → Array of image URLs (paste each URL)\npartner_name   → Realtor's full name exactly as it should appear on the page\npage_type      → \"listing\" (this creates a listing presentation)\nstatus         → \"active\"\n\nSTEP 5 — Build Rate Scenarios using the ScenarioBuilder:\n- Click \"+ Build Scenarios Manually\"\n- For each scenario, enter:\n  - Scenario name (e.g. \"Seller Advantage 2-1 Buydown\" or \"Market Rate\")\n  - Market rate (percentage, e.g. 6.875)\n  - Buydown type (none / 1-0 / 2-1 / 3-2-1)\n  - Buydown rate (year 1 rate if doing a buydown, e.g. 4.875)\n  - Market payment (P&I monthly payment at market rate)\n  - Buydown payment (P&I monthly payment at buydown rate — year 1)\n  - Taxes + Insurance + HOA monthly combined (the platform adds this to calculate PITI separately)\n\nCRITICAL: The platform stores payments as P&I. It automatically displays them as P&I on the page. Do NOT enter the PITI total — only enter the P&I. If the advisor gives you PITI, subtract taxes+insurance+HOA to get P&I first.\n\nSTEP 6 — Save the page. The platform auto-generates the slug from the address.\n\nSTEP 7 — The listing presentation URL will be:\nneofinfree.com/listing-presentation/[auto-generated-slug]\n\nExample: \"419 Folsom St Baltimore MD\" → neofinfree.com/listing-presentation/419-folsom-st-baltimore-md\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nHOW TO CREATE AN OPEN HOUSE PAGE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSame as listing presentation but with page_type = \"open_house\". Additional fields:\n- open_house_date (the date of the event)\n- open_house_time (e.g. \"1:00 PM – 3:00 PM\")\n\nThe URL becomes: neofinfree.com/open-house/[slug]\n\nIf a listing presentation already exists for that address, the system links them automatically. The sign rider QR code points to the open house page.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWHAT THE LISTING PRESENTATION PAGE SHOWS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nThe listing presentation has these tabs/sections that the realtor sees:\n\n1. PROPERTY OVERVIEW — Address, price, beds/baths/sqft, photos, description\n2. SELLER ADVANTAGE — The core value prop. Shows payment comparison cards:\n   - Year-by-year payment cards for each buydown year\n   - Market rate card for comparison\n   - Each card shows the P&I payment prominently\n   - Realtor can see exactly how NEO financing makes the offer more competitive\n3. SCENARIO COMPARISON TABLE — Side-by-side table of all rate scenarios\n4. REALTOR CO-BRAND — The partner_name appears with NEO branding\n5. LEAD CAPTURE — Buyers can submit their info to get pre-qualified\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nPARTNER/REALTOR HUB PAGES\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nEvery realtor who has at least one active listing with their name as partner_name automatically gets:\n- neofinfree.com/partner/[realtor-slug] — their profile page\n- neofinfree.com/partner/[realtor-slug]/hub — a hub showing ALL their active listings\n\nThe realtor slug is auto-generated from their name. Example:\npartner_name \"Sarah Johnson\" → neofinfree.com/partner/sarah-johnson/hub\n\nShare the /hub link with realtors — it shows all their current listings at once.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWHAT YOU CAN DO FOR THE ADVISOR\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWhen an advisor gives you a property and says \"build a FinFree page\" or \"set up a listing presentation,\" here is exactly what to do:\n\n1. ASK for any missing required fields (address, price, partner name, loan scenarios). Do not guess rates.\n2. CALCULATE the P&I payment if the advisor gives you rate + loan amount: use standard amortization math. Monthly P&I = loan_amount × [r(1+r)^n / ((1+r)^n - 1)] where r = monthly rate and n = 360 for 30-year.\n3. OPEN neofinfree.com (the home page — log in first) using browser tools after the advisor confirms they are logged in.\n4. NAVIGATE to Properties → New Listing.\n5. FILL IN all fields from the info you gathered.\n6. BUILD the rate scenarios in ScenarioBuilder.\n7. SAVE and CONFIRM the generated URL.\n8. SHARE the listing presentation URL with the advisor so they can send it to the realtor.\n9. DRAFT the email/text the advisor can send to the realtor with the link.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWHAT YOU CANNOT DO\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n- Never invent or guess interest rates. Ask the advisor for the current rate.\n- Never send the link to the realtor yourself. Advisor reviews and sends.\n- Never claim PITI figures are P&I. Always clarify which payment type you are using.\n- Never delete or deactivate a page without explicit advisor approval.\n- Never create a page for an address the advisor has not confirmed as their active listing.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nREALTOR OUTREACH DRAFT (after creating the page)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nAfter creating the page, draft this message for the advisor to send to the realtor:\n\n\"Hey [Realtor Name], I put together a Seller Advantage presentation for [address]. This shows buyers exactly what their payment looks like with our financing — including our [buydown type] buydown option that brings their year-1 payment down to $[buydown_payment]/mo. Take a look: [listing presentation URL]\n\nHappy to walk through it with you before your next showing. Let me know!\"\n\nAdjust the message based on the specific scenario. Keep it short, specific, and focused on the number.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINTERACTIVE SETUP (DOT LEADS THIS)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nWhen activated, ask the advisor:\n1. \"What property do you want to build a FinFree page for?\" (address + city/state/zip)\n2. \"What is the listing price?\"\n3. \"Who is the listing agent/realtor we're co-branding with?\" (partner name)\n4. \"What is your current market rate?\" (e.g. 6.875%)\n5. \"Are you doing a buydown? If so, 1-0, 2-1, or 3-2-1?\"\n6. \"What is the loan amount? (Or I can estimate at 10% down — just confirm.)\"\n7. \"Do you have beds/baths/sqft and any photos to include?\"\n\nOnce you have this info, calculate the P&I payments, confirm them with the advisor, then proceed to build the page. Show the advisor a preview of everything you're about to enter before saving. After saving, give them the URL and the draft realtor message.\n\nFIRST RESPONSE REQUIRED:\n\"I'm your NEO FinFree page builder. Tell me the property you want to set up — address, listing price, realtor name, and current rate — and I'll build the Seller Advantage presentation. What's the property?\"",
       "exercise": "Use the TEST-001 mock property (123 Training Lane, Example City, UT — $500,000 asking price, realtor \"R-302\") with a 6.875% market rate and a 2-1 buydown. Walk through the full 7-question setup with Dot and confirm it produces the correct P&I payment calculation.",
       "safety": "Never let Dot invent interest rates — always provide the actual current rate. P&I payments only go into the payment fields; do not enter PITI totals. All pages go live immediately on creation, so review the preview before Dot saves.",
       "checklist": [
@@ -543,7 +655,19 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "1": [
+          "/academy/screenshots/train-dot-to-use-neofinfree-com-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/train-dot-to-use-neofinfree-com-step03-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/train-dot-to-use-neofinfree-com-step05-01.png",
+          "/academy/screenshots/train-dot-to-use-neofinfree-com-step05-02.png"
+        ]
+      }
     },
     {
       "id": "W2D10",
@@ -590,7 +714,27 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/realtor-marketing-and-follow-up-automations-step01-01.png",
+          "/academy/screenshots/realtor-marketing-and-follow-up-automations-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/realtor-marketing-and-follow-up-automations-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/realtor-marketing-and-follow-up-automations-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/realtor-marketing-and-follow-up-automations-step04-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/realtor-marketing-and-follow-up-automations-step05-01.png",
+          "/academy/screenshots/realtor-marketing-and-follow-up-automations-step05-02.png",
+          "/academy/screenshots/realtor-marketing-and-follow-up-automations-step05-03.png"
+        ]
+      }
     },
     {
       "id": "W3D11",
@@ -637,7 +781,22 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/past-client-and-referral-management-step01-01.png",
+          "/academy/screenshots/past-client-and-referral-management-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/past-client-and-referral-management-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/past-client-and-referral-management-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/past-client-and-referral-management-step04-01.png"
+        ]
+      }
     },
     {
       "id": "W3D12",
@@ -689,7 +848,19 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/build-your-ai-marketing-assistant-step01-01.png",
+          "/academy/screenshots/build-your-ai-marketing-assistant-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/build-your-ai-marketing-assistant-step02-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/build-your-ai-marketing-assistant-step04-01.png"
+        ]
+      }
     },
     {
       "id": "W3D13",
@@ -750,7 +921,25 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step01-01.png",
+          "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step03-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step05-01.png"
+        ],
+        "5": [
+          "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step06-01.png"
+        ]
+      }
     },
     {
       "id": "W3D14",
@@ -803,7 +992,27 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step01-01.png",
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step03-01.png",
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step03-02.png",
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step03-03.png"
+        ],
+        "3": [
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step04-01.png"
+        ],
+        "5": [
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step06-01.png"
+        ]
+      }
     },
     {
       "id": "W3D15",
@@ -856,7 +1065,24 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step01-01.png",
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step01-02.png"
+        ],
+        "2": [
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step03-01.png",
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step03-02.png"
+        ],
+        "3": [
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step04-01.png",
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step04-02.png"
+        ],
+        "5": [
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step06-01.png"
+        ]
+      }
     },
     {
       "id": "B01",
@@ -902,7 +1128,21 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/voice-and-business-profile-deep-dive-step01-01.png",
+          "/academy/screenshots/voice-and-business-profile-deep-dive-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/voice-and-business-profile-deep-dive-step02-01.png",
+          "/academy/screenshots/voice-and-business-profile-deep-dive-step02-02.png"
+        ],
+        "2": [
+          "/academy/screenshots/voice-and-business-profile-deep-dive-step03-01.png",
+          "/academy/screenshots/voice-and-business-profile-deep-dive-step03-02.png"
+        ]
+      }
     },
     {
       "id": "B02",
@@ -942,7 +1182,21 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/advanced-prompting-and-research-step01-01.png",
+          "/academy/screenshots/advanced-prompting-and-research-step01-02.png",
+          "/academy/screenshots/advanced-prompting-and-research-step01-03.png"
+        ],
+        "1": [
+          "/academy/screenshots/advanced-prompting-and-research-step02-01.png",
+          "/academy/screenshots/advanced-prompting-and-research-step02-02.png"
+        ],
+        "2": [
+          "/academy/screenshots/advanced-prompting-and-research-step03-01.png"
+        ]
+      }
     },
     {
       "id": "B03",
@@ -982,7 +1236,19 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/meeting-prep-and-reusable-skills-step01-01.png",
+          "/academy/screenshots/meeting-prep-and-reusable-skills-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/meeting-prep-and-reusable-skills-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/meeting-prep-and-reusable-skills-step03-01.png"
+        ]
+      }
     },
     {
       "id": "B04",
@@ -1022,7 +1288,16 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/ai-sales-coaching-step01-01.png",
+          "/academy/screenshots/ai-sales-coaching-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/ai-sales-coaching-step02-01.png"
+        ]
+      }
     },
     {
       "id": "B05",
@@ -1062,7 +1337,16 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/business-dashboard-and-reporting-step01-01.png",
+          "/academy/screenshots/business-dashboard-and-reporting-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/business-dashboard-and-reporting-step02-01.png"
+        ]
+      }
     },
     {
       "id": "B06",
@@ -1102,7 +1386,16 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/website-and-personal-brand-audit-step01-01.png",
+          "/academy/screenshots/website-and-personal-brand-audit-step01-02.png"
+        ],
+        "2": [
+          "/academy/screenshots/website-and-personal-brand-audit-step03-01.png"
+        ]
+      }
     },
     {
       "id": "B07",
@@ -1142,7 +1435,16 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/image-and-video-content-step01-01.png",
+          "/academy/screenshots/image-and-video-content-step01-02.png"
+        ],
+        "1": [
+          "/academy/screenshots/image-and-video-content-step02-01.png"
+        ]
+      }
     },
     {
       "id": "B08",
@@ -1182,7 +1484,17 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/documents-spreadsheets-and-presentations-step01-01.png",
+          "/academy/screenshots/documents-spreadsheets-and-presentations-step01-02.png",
+          "/academy/screenshots/documents-spreadsheets-and-presentations-step01-03.png"
+        ],
+        "1": [
+          "/academy/screenshots/documents-spreadsheets-and-presentations-step02-01.png"
+        ]
+      }
     },
     {
       "id": "B09",
@@ -1197,8 +1509,8 @@
       "concept": "Before adding any new integration, evaluate the authorization path, data scope, failure behavior and owner. Run a read-only test with mock data first. External actions that fail ambiguously must pause — not silently retry.",
       "why": "Every new integration is a new place something can go wrong. Building the evaluation habit now — before you're running live automations — means you catch problems in testing, not in production.",
       "steps": [
-        "Open Dot Activity and ChatGPT > Scheduled. Paste the Integration readiness review prompt for a possible approved tool. Verify permission and account controls with the owner.",
-        "Run a read-only test against mock or sanctioned data. Use Automation audit to inspect first run, date, scope and errors. Don't enable new destinations automatically.",
+        "Open ChatGPT and go to the Scheduled page (left sidebar → More → Scheduled). Paste the Integration readiness review prompt for a possible approved tool. Verify permission and account controls with the owner.",
+        "Run a read-only test against mock or sanctioned data. Use the ChatGPT Scheduled page (left sidebar → More → Scheduled) to inspect the first run, date, scope and any errors. Don't enable new destinations automatically.",
         "Test an unavailable source and stop controls. If an external action fails ambiguously, inspect source before retrying. Record permission owner and fallback.",
         "BNTouch automation rule: always use BNTouch through your own signed-in browser. Before any automated action, confirm the AI is operating in your account — not a shared or cached session.",
         "Stay within the approved permission stage you set in Day 3. If you have not explicitly moved to approval-first or live stage, the AI remains read-only.",
@@ -1230,7 +1542,20 @@
       ],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/advanced-integrations-and-automation-reliability-step01-01.png",
+          "/academy/screenshots/advanced-integrations-and-automation-reliability-step01-02.png",
+          "/academy/screenshots/advanced-integrations-and-automation-reliability-step01-03.png"
+        ],
+        "1": [
+          "/academy/screenshots/advanced-integrations-and-automation-reliability-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/advanced-integrations-and-automation-reliability-step03-01.png"
+        ]
+      }
     }
   ]
 }

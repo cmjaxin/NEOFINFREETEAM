@@ -25,6 +25,7 @@ export interface AcademyLesson {
   concept: string
   why: string
   steps: string[]
+  step_images?: Record<number, string[]>
   prompt_template: string
   expected_files: string[]
   exercise: string
