@@ -10,7 +10,7 @@ interface Member { user_id: string; role: string; status: string; enrolled_at: s
 export default function AdminClient({ members, completedByUser, currentUserId }: {
   members: Member[]; completedByUser: Record<string, number>; currentUserId: string
 }) {
-  const [newUserId, setNewUserId] = useState('')
+  const [email, setEmail] = useState('')
   const [newRole, setNewRole] = useState<'learner' | 'admin'>('learner')
   const [adding, setAdding] = useState(false)
   const [msg, setMsg] = useState('')
@@ -18,14 +18,16 @@ export default function AdminClient({ members, completedByUser, currentUserId }:
   const total = totalRequired()
 
   async function addMember() {
-    if (!newUserId.trim()) return
+    if (!email.trim()) return
     setAdding(true); setMsg('')
-    const sb = createClient()
-    const { error } = await sb.from('academy_memberships').upsert({
-      user_id: newUserId.trim(), role: newRole, status: 'active', enrolled_at: new Date().toISOString(),
-    }, { onConflict: 'user_id' })
-    if (error) setMsg(`Error: ${error.message}`)
-    else { setMsg('Member added. Reload to see updated list.'); setNewUserId('') }
+    const res = await fetch('/api/admin/enroll-academy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim(), role: newRole }),
+    })
+    const data = await res.json()
+    if (!res.ok) setMsg(`Error: ${data.error}`)
+    else { setMsg(`${data.email} enrolled. Reload to see updated list.`); setEmail('') }
     setAdding(false)
   }
 
@@ -47,11 +49,13 @@ export default function AdminClient({ members, completedByUser, currentUserId }:
         <div style={{ fontSize: 14, fontWeight: 700, color: C.navy, marginBottom: 14 }}>Add Member</div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div style={{ flex: 1, minWidth: 220 }}>
-            <label style={{ fontSize: 11, fontWeight: 700, color: C.muted, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 5 }}>Supabase User ID (UUID)</label>
+            <label style={{ fontSize: 11, fontWeight: 700, color: C.muted, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 5 }}>Email Address</label>
             <input
-              value={newUserId}
-              onChange={e => setNewUserId(e.target.value)}
-              placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && addMember()}
+              placeholder="user@example.com"
               style={{ width: '100%', padding: '9px 12px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 13, outline: 'none', boxSizing: 'border-box' }}
             />
           </div>
@@ -63,14 +67,14 @@ export default function AdminClient({ members, completedByUser, currentUserId }:
               <option value="admin">Admin</option>
             </select>
           </div>
-          <button onClick={addMember} disabled={adding || !newUserId.trim()}
+          <button onClick={addMember} disabled={adding || !email.trim()}
             style={{ padding: '9px 20px', background: C.navy, color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: 'pointer', opacity: adding ? 0.6 : 1 }}>
             {adding ? 'Adding…' : 'Add'}
           </button>
         </div>
         {msg && <div style={{ marginTop: 10, fontSize: 12.5, color: msg.startsWith('Error') ? C.red : C.green }}>{msg}</div>}
         <div style={{ marginTop: 10, fontSize: 11.5, color: C.muted }}>
-          Find a user&apos;s UUID in Supabase → Authentication → Users. The user must already have an account.
+          The person must already have a neofinfree.com account. Enter their email and hit Add.
         </div>
       </div>
 
