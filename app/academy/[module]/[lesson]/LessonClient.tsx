@@ -241,7 +241,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {lesson.steps.map((step, i) => {
                   const done = !!completedSteps[i]
-                  const imgs: string[] = lesson.step_images?.[i] ?? []
+                  const imgs: string[] = lesson.step_images?.[String(i)] ?? []
                   return (
                     <div key={i} style={{
                       background: done ? 'rgba(22,163,74,0.06)' : 'transparent',
