@@ -27,7 +27,7 @@ export default async function AcademyDashboard() {
       <div style={{ textAlign: 'center', maxWidth: 480, padding: 40 }}>
         <div style={{ fontSize: 64, marginBottom: 20 }}>🎉</div>
         <h1 style={{ fontSize: 28, fontWeight: 800, color: '#0A2540', marginBottom: 12 }}>You finished NEO AI Academy</h1>
-        <p style={{ fontSize: 16, color: '#858889', lineHeight: 1.6 }}>Your AI operating system is set up. All 43 lessons complete.</p>
+        <p style={{ fontSize: 16, color: '#858889', lineHeight: 1.6 }}>Your AI operating system is set up. All 15 lessons complete.</p>
       </div>
     </div>
   )
