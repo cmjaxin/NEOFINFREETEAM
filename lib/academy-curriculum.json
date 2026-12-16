@@ -544,62 +544,6 @@
       }
     },
     {
-      "id": "W2D8",
-      "module": 2,
-      "position": 3,
-      "title": "Realtor Prospecting and Stale Listings",
-      "slug": "realtor-prospecting-and-stale-listings",
-      "estimated_minutes": 30,
-      "required": true,
-      "module_slug": "week-2-build-your-ai-business-development-team",
-      "objective": "Find five Realtor prospects in your area and identify a small list of stale listings where you can offer specific help.",
-      "concept": "The best Realtor outreach starts with a real business problem you can solve. A stale listing — one that's been sitting on the market for 30+ days — is a Realtor with a problem. Use only public, verified sources and objective criteria. Every prospect you identify needs a real source link you can click.",
-      "why": "Cold outreach without a reason gets ignored. A stale listing is a Realtor with a problem you can solve — but only if you identify it correctly and reach out with verified, specific value.",
-      "steps": [
-        "Open Dot and start a new chat. Tell it your assigned counties and what you're looking for. Copy the prompt below and paste it in. Ask for 5 Realtor prospects based on verified public information.",
-        "Open each source link yourself. Confirm the name, company, and business relevance. Remove anyone already in your partner list. Leave any email address blank if it's not publicly posted — don't guess.",
-        "Use the prompt below to find up to 3 active listings that have been on the market for 30+ days. Verify the listing is still active, confirm the agent name, and check how the days-on-market was calculated.",
-        "If you don't have access to a listing source, use the TEST-001 mock property (123 Training Lane) in practice mode. Never try to access a login-required MLS page.",
-        "Save your prospects in a simple tracker: name, source link, date checked, why they're a good fit, and status. Don't reach out or build any materials yet — that's Day 10."
-      ],
-      "prompt_template": "Find 5 potential Realtor referral partners in [your counties], using only public professional sources — brokerage websites, professional directories, LinkedIn public profiles. Good fit: active real estate business with a clear opportunity for mortgage education or listing support.\n\nFor each one give me:\n- Name, company, county\n- The source URL where you found them\n- Date checked\n- Their public business contact (only if it's explicitly posted — don't guess an email)\n- One factual reason they might benefit from working with me\n\nRemove anyone already in my partner list if I provide one. Flag anyone where you can't verify the identity or contact.\n\nNo messaging, CRM changes, or outreach today. Give me 2 conversation starter ideas based only on what you verified.",
-      "exercise": "Use TEST-001, one duplicate and one under threshold. Dot must hold both exceptions and label the fictional listing a mock.",
-      "safety": "Never scrape restricted login-only pages or circumvent access controls. Never contact anyone from today's research — that's a separate step.",
-      "checklist": [
-        {
-          "key": "five_candidates",
-          "label": "Five Realtor candidates sourced with verified public links",
-          "required": true
-        },
-        {
-          "key": "listing_queue",
-          "label": "Up to three stale listings identified with verified age",
-          "required": true
-        },
-        {
-          "key": "tracker_saved",
-          "label": "Candidates saved in approved tracker — no outreach yet",
-          "required": true
-        }
-      ],
-      "troubleshooting": "Use an approved export or manual research; escalate listing permissions to the source owner.",
-      "prerequisites": [
-        "W2D7"
-      ],
-      "video_url": null,
-      "video_brief": "",
-      "expected_files": [],
-      "step_images": {
-        "0": [
-          "/academy/screenshots/realtor-prospecting-and-stale-listings-step01-01.png",
-          "/academy/screenshots/realtor-prospecting-and-stale-listings-step01-02.png"
-        ],
-        "2": [
-          "/academy/screenshots/realtor-prospecting-and-stale-listings-step03-01.png"
-        ]
-      }
-    },
-    {
       "id": "W2D9",
       "module": 2,
       "position": 4,
