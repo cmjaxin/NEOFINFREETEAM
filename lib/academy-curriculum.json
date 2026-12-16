@@ -159,11 +159,17 @@
         "Open Dot and check whether approved connections are accessible there. Ask it to repeat the read-only check. Never assume connections or scope transfer automatically.",
         "Ask the BNTouch system owner for an authorized read route: app/integration if available, minimal approved export, lead-alert email or specifically permitted browser access. Paste Prompt 3 in Dot; test fictional records if live access isn't approved.",
         "Save the connection inventory: account, route, permitted fields, read and write scope, owner, test date, fallback. Keep all CRM edits, email sends and calendar changes off.",
-        "If you use multiple company mailboxes, use Prompt 4 to write a routing and permission directive. Do not let a task switch accounts or use external mail unintentionally."
+        "If you use multiple company mailboxes, use Prompt 4 to write a routing and permission directive. Do not let a task switch accounts or use external mail unintentionally.",
+        "BNTouch CRM setup: each person uses their own BNTouch login. BNTouch has no API connection — your AI works in BNTouch through an approved browser that you sign in to. Never use connectors, hidden endpoints, or copied sessions.",
+        "Always use the full www address for BNTouch (e.g. www.bntouch.com). The bare address keeps a separate session and may cause issues.",
+        "Sign in yourself — never paste your password into the AI chat. If BNTouch asks for a code or CAPTCHA, your AI stops and asks you to handle it.",
+        "Before every BNTouch action, your AI confirms it is signed in as you by checking the user menu and company name. If it shows anyone else, it stops immediately and tells you.",
+        "Permission stages — you move your AI to the next stage in your own words: (1) Read-only: AI looks up leads, history, pipeline, and tasks; no changes. (2) Approval-first: AI prepares replies, tasks, opt-outs, and campaign pauses, and you approve each one. (3) Live: AI performs approved actions within its written scope and reports what it did.",
+        "Verify after setup: confirm the AI is signed in as you, open a few recent leads and compare what the AI reports with what you see, and confirm no changes were made while it was in read-only mode."
       ],
       "prompt_template": "Check whether you have authorized read access to my specified Outlook mailbox [approved account/folder]. Read only five recent message subjects and received dates from that mailbox; do not open attachments, search other mailboxes, send, save drafts, move, mark read, label or delete. Do not claim the connection works if you cannot retrieve the data. If unavailable, provide the approved manual input alternative. I will verify two subjects and dates myself. Then use my voice playbook and one fictional or approved redacted email that I provide to write a reply in chat only. Include missing facts for me to confirm; no sending. Record connection status, accessible scope, date and approval required for any action.",
       "exercise": "Verify two email subjects and two calendar events where access is approved. Confirm L-103 is excluded from follow-up in the mock lead list.",
-      "safety": "No permission? Use the supplied mock data. Ask admin; do not bypass restrictions or paste credentials/MFA into AI.",
+      "safety": "No permission? Use the supplied mock data. Ask admin; do not bypass restrictions or paste credentials/MFA into AI. Keep your AI browser session signed in so it can work. If the session expires, the AI stops and asks you to sign in again. Never click or toggle Safe Mode in BNTouch.",
       "checklist": [
         {
           "key": "email_verified",
@@ -183,6 +189,21 @@
         {
           "key": "connection_inventory",
           "label": "Connection inventory saved with scope, owner and fallback",
+          "required": true
+        },
+        {
+          "key": "bntouch_signed_in",
+          "label": "Signed in to BNTouch in the AI browser using my own credentials",
+          "required": true
+        },
+        {
+          "key": "bntouch_permission_stage",
+          "label": "Confirmed which BNTouch permission stage I am starting in (read-only recommended)",
+          "required": true
+        },
+        {
+          "key": "bntouch_verified",
+          "label": "Verified AI is showing my account name and company in BNTouch — not someone else's",
           "required": true
         }
       ],
@@ -271,7 +292,10 @@
         "After approving the manual result, use ChatGPT > Scheduled > New task to propose weekday 7:30 AM local time. Keep notification in ChatGPT unless another destination is specifically approved.",
         "Review the first run and mark it verified. If a source is unavailable, the brief should say so. Check both Day 4 and Day 5 tasks are not duplicating work.",
         "Record each recurring task in the Task Register (owner, source, timing, version, run status, stop route). A manual fallback works if access isn't enabled.",
-        "Before scheduling, answer the five-job readiness questions: does it repeat, what fresh data/logins are available, what happens on failure, where does it run, and how does it refresh data each time?"
+        "Before scheduling, answer the five-job readiness questions: does it repeat, what fresh data/logins are available, what happens on failure, where does it run, and how does it refresh data each time?",
+        "BNTouch pipeline check: your AI finds leads that need follow-up in your BNTouch pipeline lists (Leads, Prospects, and Long Term Follow Up), plus your open tasks.",
+        "The AI skips leads that are opted out, on hold, or already answered. It does not use application status, % completed, or pre-approval fields to identify follow-up needs — only last activity, tasks, and conversation history.",
+        "Important: scheduled automations that use BNTouch run only while your browser session is signed in. If the session has expired, the automation stops and tells you before attempting any action."
       ],
       "prompt_template": "Create today's Morning Brief using only approved read-only sources available to this task: [calendar scope], [inbox scope], [CRM route/approved export], [commitments source]. For unavailable sources say \"Unavailable\" and do not fabricate a zero. Use [time zone] and current date. Return: (1) three high-impact actions, each with why, source and next step; (2) today's meetings and prep; (3) overdue, upcoming and stale commitments; (4) new/overdue lead opportunities excluding opt-outs and uncertain permission; (5) exceptions and sources last checked. Include no unnecessary borrower information. Draft-only; no external messages, records or calendars changed. First run manually and wait for my review. After I approve, help me set a weekday 7:30 AM [time zone] recurrence if available, with the output delivered to me in ChatGPT. Confirm saved schedule and how I review/pause it. Do not create it until I approve.",
       "exercise": "Use L-101, P-201, P-202 and a dummy meeting. Review source, urgency and whether another person is blocked by an open item.",
@@ -295,6 +319,16 @@
         {
           "key": "no_duplication",
           "label": "Day 4 and Day 5 tasks not duplicating the same job",
+          "required": true
+        },
+        {
+          "key": "bntouch_pipeline_checked",
+          "label": "AI checked BNTouch pipeline lists (Leads, Prospects, Long Term Follow Up) and open tasks",
+          "required": true
+        },
+        {
+          "key": "session_active",
+          "label": "Confirmed BNTouch browser session is active before the morning briefing runs",
           "required": true
         }
       ],
@@ -680,7 +714,10 @@
         "Run Prompt 2 to extract promises; verify evidence and completion, owner and deadline. Ask for missing dates rather than creating them.",
         "Review BNTouch task PREVIEW only. If company approves a tested write route, select one authorized test record; inspect exact ID/title/owner/date/deduplication/side effects, approve only that action and verify created task ID.",
         "Paste Prompt 3 with an approved calendar or mock appointments; verify time zone and three available slots. Draft an appointment confirmation or offer of three times — never reserve a slot or send automatically.",
-        "Paste Prompt 4 using authorized de-identified meeting notes or a fictional recap. Review decisions, owners, actually agreed due dates and draft a follow-up."
+        "Paste Prompt 4 using authorized de-identified meeting notes or a fictional recap. Review decisions, owners, actually agreed due dates and draft a follow-up.",
+        "Review every BNTouch pipeline list (Leads, Prospects, Long Term Follow Up), sorted by latest activity.",
+        "To spot stalled files, use last activity date, open tasks, and the conversation history — not application status, % completed, or pre-approval fields. Those fields are not reliable indicators of follow-up need.",
+        "Only test BNTouch task creation in approval-first or live permission stage. Follow the Day 7 task creation rules: one task per distinct actionable event, verify the record owner, check for duplicates before creating."
       ],
       "prompt_template": "Review the minimal permitted pipeline snapshot [paste/provide] and the approved stage/owner definitions [paste]. As of [date], list records with verified upcoming dates, overdue tasks or no movement beyond our stated threshold. Include record ID, current source stage, last update, next documented step, owner, deadline if actually provided, source and status confidence. Distinguish missing information from a real blocker. For each issue draft a short internal check-in or a neutral client update for my review only. Do not make eligibility, underwriting, pricing or approval decisions, set a deadline, open restricted documents or write to the CRM/LOS. Mark ambiguous items \"verify with owner.\" Show counts reconciled to input.",
       "exercise": "Create a mock P-201 commitment and detect duplicate task. For P-202, prepare a neutral confirmation and three verified fictional slots. Summarize a fictitious meeting, marking a missing due date.",
@@ -699,6 +736,16 @@
         {
           "key": "task_previewed",
           "label": "CRM task previewed and checked for duplicates before any write",
+          "required": true
+        },
+        {
+          "key": "all_lists_reviewed",
+          "label": "Reviewed all three BNTouch pipeline lists: Leads, Prospects, Long Term Follow Up",
+          "required": true
+        },
+        {
+          "key": "stall_method_correct",
+          "label": "Used last activity and tasks (not application status or % completed) to identify stalled files",
           "required": true
         }
       ],
@@ -1157,11 +1204,14 @@
       "steps": [
         "Open Dot Activity and ChatGPT > Scheduled. Paste the Integration readiness review prompt for a possible approved tool. Verify permission and account controls with the owner.",
         "Run a read-only test against mock or sanctioned data. Use Automation audit to inspect first run, date, scope and errors. Don't enable new destinations automatically.",
-        "Test an unavailable source and stop controls. If an external action fails ambiguously, inspect source before retrying. Record permission owner and fallback."
+        "Test an unavailable source and stop controls. If an external action fails ambiguously, inspect source before retrying. Record permission owner and fallback.",
+        "BNTouch automation rule: always use BNTouch through your own signed-in browser. Before any automated action, confirm the AI is operating in your account — not a shared or cached session.",
+        "Stay within the approved permission stage you set in Day 3. If you have not explicitly moved to approval-first or live stage, the AI remains read-only.",
+        "If the BNTouch browser session expires during an automation, the automation stops immediately and asks the account owner to sign in again before resuming. Never continue an automation with an expired or uncertain session."
       ],
       "prompt_template": "Help me evaluate [tool] for [specific business workflow]. First ask what the workspace and company owner authorize. Identify approved available app/integration, sanctioned export/alert or permitted browser route without requesting secrets, downloading unofficial tools or bypassing blocked sites. Document exact account scope, minimal data, read/write boundaries, approval rules, potential side effects and fallback. Propose one read-only mock or approved test and a failure case; wait for my approval. If recurrent work is desired, propose explicit schedule, verifiable accessible sources, output and stop conditions; don't schedule until approved. State unknowns instead of inventing capabilities; do not make external changes.",
       "exercise": "Evaluate one tool you've been curious about but haven't connected yet. Run the integration readiness review and identify what's approved, what needs approval and what the fallback is.",
-      "safety": "Never download unofficial tools or bypass blocked sites. Ambiguous failures must pause — not automatically retry. Record all permission owners and fallback routes.",
+      "safety": "Never download unofficial tools or bypass blocked sites. Ambiguous failures must pause — not automatically retry. Record all permission owners and fallback routes. Session hygiene is non-negotiable: an expired BNTouch session that continues running automations risks acting on the wrong account or outdated data. Always verify session identity before any write action.",
       "checklist": [
         {
           "key": "readiness_reviewed",
