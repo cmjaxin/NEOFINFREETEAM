@@ -50,7 +50,7 @@ export default async function AcademyDashboard() {
             <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>15-Day Accelerator</div>
           </div>
         </div>
-        <Link href="/academy/overview" style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', textDecoration: 'none', fontWeight: 600 }}>All Lessons</Link>
+
       </div>
 
       {/* Hero */}

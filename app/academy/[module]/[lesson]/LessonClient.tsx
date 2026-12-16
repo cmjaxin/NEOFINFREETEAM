@@ -260,7 +260,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
                 <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Your Prompt</div>
-                  <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>Paste into Claude or Dot</span>
+                  <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>Paste into Dot</span>
                 </div>
                 <div style={{
                   padding: '20px',
