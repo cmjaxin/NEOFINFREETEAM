@@ -38,7 +38,7 @@ export interface AcademyLesson {
   module_slug: string
 }
 
-const curriculum = curriculumData as { course: { slug: string; title: string; modules: AcademyModule[] }; lessons: AcademyLesson[] }
+const curriculum = curriculumData as unknown as { course: { slug: string; title: string; modules: AcademyModule[] }; lessons: AcademyLesson[] }
 
 export const modules: AcademyModule[] = curriculum.course.modules
 export const lessons: AcademyLesson[] = curriculum.lessons
