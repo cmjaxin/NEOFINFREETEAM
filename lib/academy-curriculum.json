@@ -167,7 +167,7 @@
         "Verify after setup: confirm the AI is signed in as you, open a few recent leads and compare what the AI reports with what you see, and confirm no changes were made while it was in read-only mode."
       ],
       "prompt_template": "Check whether you have authorized read access to my specified Outlook mailbox [approved account/folder]. Read only five recent message subjects and received dates from that mailbox; do not open attachments, search other mailboxes, send, save drafts, move, mark read, label or delete. Do not claim the connection works if you cannot retrieve the data. If unavailable, provide the approved manual input alternative. I will verify two subjects and dates myself. Then use my voice playbook and one fictional or approved redacted email that I provide to write a reply in chat only. Include missing facts for me to confirm; no sending. Record connection status, accessible scope, date and approval required for any action.",
-      "exercise": "Verify two email subjects and two calendar events where access is approved. Confirm L-103 is excluded from follow-up in the mock lead list.",
+      "exercise": "Verify two email subjects and two calendar events where access is approved. Confirm L-103 (a fictional opted-out lead) is excluded from follow-up in the mock lead list.",
       "safety": "No permission? Use the supplied mock data. Ask admin; do not bypass restrictions or paste credentials/MFA into AI. Keep your AI browser session signed in so it can work. If the session expires, the AI stops and asks you to sign in again. Never click or toggle Safe Mode in BNTouch.",
       "checklist": [
         {
@@ -609,14 +609,14 @@
       "concept": "Help past clients plan, not assume a refinance need. Thank referral partners using verified attribution and protect borrower confidentiality. The goal is genuine relationship maintenance, not automated outreach campaigns.",
       "why": "Past clients are your most cost-effective source of new business. A system for annual reviews and partner appreciation keeps relationships warm without requiring you to remember every anniversary yourself.",
       "steps": [
-        "Open Dot with permitted minimal past-client and referral data, or use C-401 and R-301. Include exact contact policy and owner scope.",
+        "Open Dot with permitted minimal past-client and referral data, or use the fictional mock records for practice: C-401 (mock past client), R-301 (mock referral partner), L-103 (mock opted-out lead). Include exact contact policy and owner scope.",
         "Paste Prompt 1. Focus on annual review due dates and documented reconnect timing; verify last touch, permissions and source.",
         "Paste Prompt 2. Consolidate verified referral sources by partner; flag ambiguous attribution and multiple record owners.",
         "Review one annual review invitation and one partner thank-you in your voice. No money, incentives, unsupported claims or borrower details without authorization.",
         "Log only actual approved activity in a private tracker. Hold any uncertainty in Please Confirm."
       ],
       "prompt_template": "Using approved records and contact cadence [paste], identify up to 10 past clients who are due an annual homeownership review and dormant leads with explicitly documented reconnection timing. For each return record ID, group, verified milestone/date or agreed timing, last touch/reply, consent/preferences, source and reason due. Suppress opt-outs, duplicate identities, recent contacts under policy, and uncertain permission or timing. Separate Please Confirm. Do not access restricted financial information, predict qualification or assume refinancing benefit. For eligible records, draft a warm message in my voice offering a conversation or review, with one simple question; no rate/payment/savings claim. Draft only. Include opt-out suppression and a dated source coverage note.",
-      "exercise": "Prepare a review invitation for C-401 and thank R-301 without identifying the borrower; add L-103 and confirm suppression.",
+      "exercise": "Practice run using mock records: prepare a review invitation for C-401 (fictional past client) and a thank-you for R-301 (fictional referral partner) without identifying any real borrower. Add L-103 (fictional opted-out lead) to the suppression list and confirm it no longer appears in follow-up pulls.",
       "safety": "If referral data is missing, ask the record owner before drafting; if consent is unavailable, hold the record.",
       "checklist": [
         {
@@ -824,7 +824,7 @@
       "steps": [
         "Open ChatGPT > New chat. Supply reviewed profile, voice rules, resource index, connection matrix, playbooks, task register and time-savings log (approved summaries only).",
         "Paste Prompt 1 to create the operating system and 90-day plan. Verify each capability is labeled live-verified, test-verified, manual or blocked; no invented time savings.",
-        "Capstone: in Dot, run five fictional exercises: inbox review draft, morning brief, L-103 opt-out suppression, TEST-001 FinFree preview and Realtor email/CRM task preview. No live sends or external changes.",
+        "Capstone: in Dot, run five fictional exercises: inbox review draft, morning brief, suppressing an opted-out lead (using mock record L-103), building a mock FinFree listing presentation (TEST-001 at 123 Training Lane) and Realtor email/CRM task preview. No live sends or external changes.",
         "Open Scheduled and Activity to inspect first runs and pause controls. Confirm outstanding BNTouch/FinFree approvals remain assigned to named owner and not falsely described as done.",
         "Submit a de-identified capstone checklist and time log, schedule a weekly 30-minute operator review if appropriate. Choose three improvements for the next 90 days.",
         "Finalize your Master Rulebook and individual directive index. Record review dates and owners; propose a biweekly rulebook review, but only save approved edits."
