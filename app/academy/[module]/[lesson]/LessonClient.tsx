@@ -60,6 +60,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
   const [saving, setSaving] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
+  const [completedSteps, setCompletedSteps] = useState<Record<number, boolean>>({})
   const completedSet = new Set(initialCompleted)
   const accent = WEEK_ACCENT[mod.position] ?? C.cyan
   const allRequired = lesson.checklist.filter(c => c.required)
@@ -237,21 +238,43 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {/* Steps */}
             <div style={{ marginBottom: 40 }}>
               <h2 style={{ fontSize: 11, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 20 }}>Do This</h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                {lesson.steps.map((step, i) => (
-                  <div key={i} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                    <div style={{
-                      flexShrink: 0, width: 30, height: 30, borderRadius: '50%',
-                      background: accent, color: C.navy, fontSize: 13, fontWeight: 900,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1,
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {lesson.steps.map((step, i) => {
+                  const done = !!completedSteps[i]
+                  return (
+                    <div key={i} style={{
+                      display: 'flex', gap: 16, alignItems: 'flex-start',
+                      background: done ? 'rgba(22,163,74,0.06)' : 'transparent',
+                      border: `1px solid ${done ? 'rgba(22,163,74,0.2)' : 'transparent'}`,
+                      borderRadius: 10, padding: done ? '12px 14px' : '4px 0',
+                      transition: 'all 0.2s',
                     }}>
-                      {i + 1}
+                      <button
+                        onClick={() => setCompletedSteps(prev => ({ ...prev, [i]: !prev[i] }))}
+                        title={done ? 'Mark undone' : 'Mark done'}
+                        style={{
+                          flexShrink: 0, width: 30, height: 30, borderRadius: '50%', marginTop: 1,
+                          background: done ? C.green : accent,
+                          color: C.navy,
+                          fontSize: done ? 14 : 13, fontWeight: 900,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          border: 'none', cursor: 'pointer',
+                          transition: 'background 0.2s',
+                        }}
+                      >
+                        {done ? '✓' : i + 1}
+                      </button>
+                      <div style={{ flex: 1 }}>
+                        <p style={{
+                          margin: 0, fontSize: 14.5, lineHeight: 1.7,
+                          color: done ? 'rgba(255,255,255,0.3)' : C.text,
+                          textDecoration: done ? 'line-through' : 'none',
+                          transition: 'color 0.2s',
+                        }}>{step}</p>
+                      </div>
                     </div>
-                    <div style={{ flex: 1 }}>
-                      <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.7 }}>{step}</p>
-                    </div>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             </div>
 
