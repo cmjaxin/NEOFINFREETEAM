@@ -3,10 +3,19 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import type { AcademyLesson, AcademyModule } from '@/lib/academy'
+import Link from 'next/link'
 
 const C = {
-  navy: '#0A2540', cyan: '#5BCBF5', border: '#E4E8EC',
-  muted: '#858889', bg: '#F4F6F8', green: '#16a34a', text: '#26303B', white: '#fff',
+  navy: '#0A2540', cyan: '#5BCBF5', border: 'rgba(255,255,255,0.08)',
+  muted: 'rgba(255,255,255,0.4)', bg: '#0D1B2A', green: '#16a34a',
+  text: '#E2E8F0', white: '#fff', card: '#111827', cardBorder: '#1F2937',
+}
+
+const WEEK_ACCENT: Record<number, string> = {
+  1: '#5BCBF5',
+  2: '#818CF8',
+  3: '#34D399',
+  4: '#FBBF24',
 }
 
 function CopyButton({ text }: { text: string }) {
@@ -22,11 +31,11 @@ function CopyButton({ text }: { text: string }) {
         display: 'inline-flex', alignItems: 'center', gap: 8,
         background: copied ? C.green : C.cyan,
         color: copied ? C.white : C.navy,
-        border: 'none', borderRadius: 10, padding: '12px 28px',
-        fontSize: 15, fontWeight: 800, cursor: 'pointer', transition: 'background 0.2s',
+        border: 'none', borderRadius: 8, padding: '10px 22px',
+        fontSize: 13, fontWeight: 800, cursor: 'pointer', transition: 'background 0.2s',
       }}
     >
-      {copied ? '✓ Copied to clipboard' : '⎘ Copy Prompt'}
+      {copied ? '✓ Copied' : '⎘ Copy Prompt'}
     </button>
   )
 }
@@ -34,6 +43,8 @@ function CopyButton({ text }: { text: string }) {
 interface Props {
   lesson: AcademyLesson
   mod: AcademyModule
+  moduleLessons: AcademyLesson[]
+  completedIds: string[]
   next: AcademyLesson | null
   prev: AcademyLesson | null
   stepNumber: number
@@ -42,12 +53,15 @@ interface Props {
   userId: string
 }
 
-export default function LessonClient({ lesson, mod, next, prev, stepNumber, totalSteps, initialProgress, userId }: Props) {
+export default function LessonClient({ lesson, mod, moduleLessons, completedIds: initialCompleted, next, prev, stepNumber, totalSteps, initialProgress, userId }: Props) {
   const router = useRouter()
   const [checklist, setChecklist] = useState<Record<string, boolean>>(initialProgress?.checklist ?? {})
   const [status, setStatus] = useState(initialProgress?.status ?? 'not_started')
   const [saving, setSaving] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
+  const completedSet = new Set(initialCompleted)
+  const accent = WEEK_ACCENT[mod.position] ?? C.cyan
   const allRequired = lesson.checklist.filter(c => c.required)
   const allChecked = allRequired.every(c => checklist[c.key])
   const isCompleted = status === 'completed'
@@ -82,162 +96,282 @@ export default function LessonClient({ lesson, mod, next, prev, stepNumber, tota
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: C.bg, fontFamily: 'system-ui, -apple-system, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
       {/* Top bar */}
-      <div style={{ background: C.navy, padding: '0 0 0 0' }}>
-        <div style={{ maxWidth: 720, margin: '0 auto', padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: '#060F1A', borderBottom: `1px solid ${C.border}`, flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', height: 56 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <span style={{ fontSize: 11, fontWeight: 800, color: C.cyan, letterSpacing: '0.12em', textTransform: 'uppercase' }}>NEO AI Academy</span>
-            <span style={{ fontSize: 11, color: '#7E9AB5' }}>Step {stepNumber} of {totalSteps}</span>
+            <Link href="/academy" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
+              <div style={{ width: 28, height: 28, borderRadius: 8, background: C.cyan, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 14, color: C.navy }}>N</div>
+              <span style={{ fontSize: 12, fontWeight: 700, color: 'rgba(255,255,255,0.6)' }}>Academy</span>
+            </Link>
+            <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: 14 }}>›</span>
+            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{mod.title}</span>
+            <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: 14 }}>›</span>
+            <span style={{ fontSize: 12, color: C.white, fontWeight: 600 }}>{lesson.title}</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            {prev && (
-              <button onClick={() => router.push(`/academy/${prev.module_slug}/${prev.slug}`)}
-                style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', color: '#7E9AB5', borderRadius: 7, padding: '5px 14px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}>
-                ← Back
-              </button>
-            )}
-            <a href="/academy/overview" style={{ fontSize: 11, color: '#7E9AB5', textDecoration: 'none' }}>All Steps</a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>Day {stepNumber} of {totalSteps}</span>
+            <button
+              onClick={() => setSidebarOpen(o => !o)}
+              style={{ background: 'rgba(255,255,255,0.06)', border: `1px solid ${C.border}`, color: 'rgba(255,255,255,0.6)', borderRadius: 7, padding: '5px 12px', fontSize: 11, cursor: 'pointer', fontWeight: 600 }}
+            >
+              {sidebarOpen ? '✕ Menu' : '☰ Menu'}
+            </button>
           </div>
         </div>
-        {/* Progress bar */}
-        <div style={{ height: 3, background: 'rgba(255,255,255,0.08)' }}>
-          <div style={{ height: '100%', background: C.cyan, width: `${pct}%`, transition: 'width 0.4s ease' }} />
+        {/* Global progress bar */}
+        <div style={{ height: 2, background: 'rgba(255,255,255,0.05)' }}>
+          <div style={{ height: '100%', background: accent, width: `${pct}%`, transition: 'width 0.4s ease' }} />
         </div>
       </div>
 
-      {/* Content */}
-      <div style={{ maxWidth: 680, margin: '0 auto', padding: '48px 24px 80px' }}>
+      {/* Body: sidebar + content */}
+      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
 
-        {/* Step label + module */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-          <div style={{ background: C.navy, color: C.cyan, fontSize: 11, fontWeight: 800, padding: '4px 12px', borderRadius: 20, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-            Step {stepNumber}
+        {/* Sidebar */}
+        <div style={{
+          width: sidebarOpen ? 280 : 0,
+          minWidth: sidebarOpen ? 280 : 0,
+          background: '#060F1A',
+          borderRight: `1px solid ${C.border}`,
+          overflow: 'hidden',
+          transition: 'width 0.25s ease, min-width 0.25s ease',
+          flexShrink: 0,
+          display: 'flex',
+          flexDirection: 'column',
+        }}>
+          <div style={{ width: 280, overflowY: 'auto', flex: 1 }}>
+            {/* Sidebar header */}
+            <div style={{ padding: '20px 20px 12px', borderBottom: `1px solid ${C.border}` }}>
+              <div style={{ fontSize: 10, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 4 }}>{mod.title}</div>
+              <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{moduleLessons.length} lessons</div>
+            </div>
+
+            {/* Lesson list */}
+            <div style={{ padding: '8px 0' }}>
+              {moduleLessons.map((l) => {
+                const isCurrent = l.id === lesson.id
+                const isDone = completedSet.has(l.id)
+                return (
+                  <Link
+                    key={l.id}
+                    href={`/academy/${l.module_slug}/${l.slug}`}
+                    style={{
+                      display: 'flex', alignItems: 'flex-start', gap: 12, padding: '10px 20px',
+                      textDecoration: 'none',
+                      background: isCurrent ? `rgba(${accent === C.cyan ? '91,203,245' : accent === '#818CF8' ? '129,140,248' : accent === '#34D399' ? '52,211,153' : '251,191,36'},0.08)` : 'transparent',
+                      borderLeft: `2px solid ${isCurrent ? accent : 'transparent'}`,
+                    }}
+                  >
+                    <div style={{
+                      width: 20, height: 20, borderRadius: '50%', flexShrink: 0, marginTop: 1,
+                      background: isDone ? C.green : isCurrent ? accent : 'rgba(255,255,255,0.05)',
+                      border: `1.5px solid ${isDone ? C.green : isCurrent ? accent : 'rgba(255,255,255,0.1)'}`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    }}>
+                      {isDone
+                        ? <span style={{ color: C.white, fontSize: 9, fontWeight: 900 }}>✓</span>
+                        : <span style={{ fontSize: 9, fontWeight: 700, color: isCurrent ? C.navy : 'rgba(255,255,255,0.3)' }}>{l.position}</span>
+                      }
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 12.5, fontWeight: isCurrent ? 700 : 400, color: isCurrent ? C.white : isDone ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.65)', lineHeight: 1.4, textDecoration: isDone && !isCurrent ? 'line-through' : 'none' }}>
+                        {l.title}
+                      </div>
+                      <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.25)', marginTop: 2 }}>{l.estimated_minutes} min</div>
+                    </div>
+                  </Link>
+                )
+              })}
+            </div>
+
+            {/* Back to dashboard */}
+            <div style={{ padding: '12px 20px', borderTop: `1px solid ${C.border}` }}>
+              <Link href="/academy" style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6 }}>
+                ← Back to Dashboard
+              </Link>
+            </div>
           </div>
-          <div style={{ fontSize: 12, color: C.muted }}>Module {mod.position}: {mod.title}</div>
-          {isCompleted && (
-            <div style={{ marginLeft: 'auto', fontSize: 11, fontWeight: 700, color: C.green, background: '#dcfce7', padding: '3px 10px', borderRadius: 20 }}>✓ Complete</div>
-          )}
         </div>
 
-        {/* Title */}
-        <h1 style={{ fontSize: 30, fontWeight: 800, color: C.navy, margin: '0 0 8px', lineHeight: 1.2 }}>{lesson.title}</h1>
-        <div style={{ fontSize: 13, color: C.muted, marginBottom: 36 }}>~{lesson.estimated_minutes} min</div>
+        {/* Main content */}
+        <div style={{ flex: 1, overflowY: 'auto' }}>
+          <div style={{ maxWidth: 720, margin: '0 auto', padding: '48px 32px 100px' }}>
 
-        {/* Why it matters */}
-        <div style={{ background: C.white, border: `1px solid ${C.border}`, borderLeft: `4px solid ${C.cyan}`, borderRadius: '0 10px 10px 0', padding: '16px 20px', marginBottom: 32 }}>
-          <div style={{ fontSize: 10, fontWeight: 800, color: C.cyan, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>Why this matters</div>
-          <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>{lesson.why}</p>
-        </div>
-
-        {/* Concept */}
-        <div style={{ marginBottom: 32 }}>
-          <h2 style={{ fontSize: 13, fontWeight: 800, color: C.navy, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12 }}>What it is</h2>
-          <p style={{ fontSize: 15, color: C.text, lineHeight: 1.7, margin: 0 }}>{lesson.concept}</p>
-        </div>
-
-        {/* Steps */}
-        <div style={{ marginBottom: 36 }}>
-          <h2 style={{ fontSize: 13, fontWeight: 800, color: C.navy, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 16 }}>Do this</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {lesson.steps.map((step, i) => (
-              <div key={i} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                <div style={{
-                  flexShrink: 0, width: 28, height: 28, borderRadius: '50%',
-                  background: C.navy, color: C.white, fontSize: 12, fontWeight: 800,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2,
-                }}>
-                  {i + 1}
-                </div>
-                <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>{step}</p>
+            {/* Day badge + title */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
+              <div style={{ background: accent, color: C.navy, fontSize: 10, fontWeight: 900, padding: '4px 12px', borderRadius: 20, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                Day {lesson.position}
               </div>
-            ))}
-          </div>
-        </div>
+              {!lesson.required && (
+                <div style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.4)', fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 20 }}>Bonus</div>
+              )}
+              {isCompleted && (
+                <div style={{ marginLeft: 'auto', fontSize: 11, fontWeight: 700, color: C.green, background: 'rgba(22,163,74,0.15)', padding: '3px 10px', borderRadius: 20 }}>✓ Complete</div>
+              )}
+            </div>
 
-        {/* Prompt block */}
-        <div style={{ background: C.navy, borderRadius: 14, padding: '24px 24px 20px', marginBottom: 36 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-            <div style={{ fontSize: 12, fontWeight: 800, color: C.cyan, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Your Prompt</div>
-            <span style={{ fontSize: 11, color: '#7E9AB5' }}>Paste into Claude Code in VS Code</span>
-          </div>
-          <div style={{
-            background: 'rgba(255,255,255,0.05)', borderRadius: 8, padding: '16px',
-            fontFamily: 'ui-monospace, monospace', fontSize: 13, color: '#E2E8F0',
-            lineHeight: 1.7, whiteSpace: 'pre-wrap', wordBreak: 'break-word', marginBottom: 16,
-          }}>
-            {lesson.prompt_template}
-          </div>
-          <CopyButton text={lesson.prompt_template} />
-        </div>
+            <h1 style={{ fontSize: 32, fontWeight: 900, color: C.white, margin: '0 0 6px', lineHeight: 1.15, letterSpacing: '-0.02em' }}>{lesson.title}</h1>
+            <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.35)', marginBottom: 40 }}>~{lesson.estimated_minutes} min · {mod.title}</div>
 
-        {/* Exercise */}
-        {lesson.exercise && (
-          <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: '18px 20px', marginBottom: 32 }}>
-            <div style={{ fontSize: 10, fontWeight: 800, color: C.navy, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Practice</div>
-            <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>{lesson.exercise}</p>
-          </div>
-        )}
+            {/* Objective */}
+            <div style={{ background: `rgba(${accent === C.cyan ? '91,203,245' : accent === '#818CF8' ? '129,140,248' : accent === '#34D399' ? '52,211,153' : '251,191,36'},0.08)`, borderLeft: `3px solid ${accent}`, borderRadius: '0 10px 10px 0', padding: '16px 20px', marginBottom: 32 }}>
+              <div style={{ fontSize: 10, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>What You'll Accomplish</div>
+              <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>{lesson.objective}</p>
+            </div>
 
-        {/* Safety */}
-        {lesson.safety && (
-          <div style={{ background: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: 10, padding: '14px 18px', marginBottom: 32 }}>
-            <div style={{ fontSize: 10, fontWeight: 800, color: '#C2410C', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>⚠ Safety note</div>
-            <p style={{ margin: 0, fontSize: 13.5, color: '#7C2D12', lineHeight: 1.6 }}>{lesson.safety}</p>
-          </div>
-        )}
+            {/* Why it matters */}
+            <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12, padding: '18px 20px', marginBottom: 32 }}>
+              <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Why This Matters</div>
+              <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>{lesson.why}</p>
+            </div>
 
-        {/* Checklist */}
-        <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 14, padding: '22px 24px', marginBottom: 28 }}>
-          <div style={{ fontSize: 13, fontWeight: 800, color: C.navy, marginBottom: 18 }}>Before you continue, confirm:</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {lesson.checklist.map(item => (
-              <label key={item.key} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, cursor: 'pointer' }}>
-                <div
-                  onClick={() => toggleCheck(item.key)}
+            {/* Concept */}
+            <div style={{ marginBottom: 36 }}>
+              <h2 style={{ fontSize: 11, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 14 }}>The Concept</h2>
+              <p style={{ fontSize: 15, color: C.text, lineHeight: 1.75, margin: 0 }}>{lesson.concept}</p>
+            </div>
+
+            {/* Steps */}
+            <div style={{ marginBottom: 40 }}>
+              <h2 style={{ fontSize: 11, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 20 }}>Do This</h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                {lesson.steps.map((step, i) => (
+                  <div key={i} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+                    <div style={{
+                      flexShrink: 0, width: 30, height: 30, borderRadius: '50%',
+                      background: accent, color: C.navy, fontSize: 13, fontWeight: 900,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1,
+                    }}>
+                      {i + 1}
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.7 }}>{step}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Prompt block */}
+            {lesson.prompt_template && (
+              <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
+                <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Your Prompt</div>
+                  <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>Paste into Claude or Dot</span>
+                </div>
+                <div style={{
+                  padding: '20px',
+                  fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC',
+                  lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word',
+                }}>
+                  {lesson.prompt_template}
+                </div>
+                <div style={{ padding: '0 20px 20px' }}>
+                  <CopyButton text={lesson.prompt_template} />
+                </div>
+              </div>
+            )}
+
+            {/* Exercise */}
+            {lesson.exercise && (
+              <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12, padding: '18px 20px', marginBottom: 28 }}>
+                <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Practice</div>
+                <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>{lesson.exercise}</p>
+              </div>
+            )}
+
+            {/* Safety */}
+            {lesson.safety && (
+              <div style={{ background: 'rgba(251,191,36,0.06)', border: '1px solid rgba(251,191,36,0.2)', borderRadius: 10, padding: '14px 18px', marginBottom: 28 }}>
+                <div style={{ fontSize: 10, fontWeight: 800, color: '#FBBF24', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>⚠ Safety Note</div>
+                <p style={{ margin: 0, fontSize: 13.5, color: 'rgba(255,255,255,0.65)', lineHeight: 1.6 }}>{lesson.safety}</p>
+              </div>
+            )}
+
+            {/* Checklist */}
+            <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 14, padding: '22px 24px', marginBottom: 24 }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: C.white, marginBottom: 18 }}>Before you continue:</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {lesson.checklist.map(item => (
+                  <label key={item.key} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, cursor: 'pointer' }}>
+                    <div
+                      onClick={() => toggleCheck(item.key)}
+                      style={{
+                        flexShrink: 0, width: 22, height: 22, borderRadius: 6, marginTop: 1,
+                        background: checklist[item.key] ? accent : 'transparent',
+                        border: `2px solid ${checklist[item.key] ? accent : 'rgba(255,255,255,0.2)'}`,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        cursor: 'pointer', transition: 'all 0.15s',
+                      }}
+                    >
+                      {checklist[item.key] && <span style={{ color: C.navy, fontSize: 12, fontWeight: 900 }}>✓</span>}
+                    </div>
+                    <span
+                      onClick={() => toggleCheck(item.key)}
+                      style={{ fontSize: 14, color: checklist[item.key] ? 'rgba(255,255,255,0.3)' : C.text, lineHeight: 1.5, textDecoration: checklist[item.key] ? 'line-through' : 'none', cursor: 'pointer' }}
+                    >
+                      {item.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Nav buttons */}
+            <div style={{ display: 'flex', gap: 12 }}>
+              {prev && (
+                <button
+                  onClick={() => router.push(`/academy/${prev.module_slug}/${prev.slug}`)}
                   style={{
-                    flexShrink: 0, width: 22, height: 22, borderRadius: 6, marginTop: 1,
-                    background: checklist[item.key] ? C.navy : C.white,
-                    border: `2px solid ${checklist[item.key] ? C.navy : C.border}`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    cursor: 'pointer', transition: 'all 0.15s',
+                    flex: '0 0 auto', padding: '14px 20px', borderRadius: 12,
+                    background: 'transparent', border: `1px solid ${C.border}`,
+                    color: 'rgba(255,255,255,0.5)', fontSize: 13, fontWeight: 700, cursor: 'pointer',
                   }}
                 >
-                  {checklist[item.key] && <span style={{ color: C.white, fontSize: 13, fontWeight: 800 }}>✓</span>}
-                </div>
-                <span
-                  onClick={() => toggleCheck(item.key)}
-                  style={{ fontSize: 14.5, color: checklist[item.key] ? C.muted : C.text, lineHeight: 1.5, textDecoration: checklist[item.key] ? 'line-through' : 'none' }}
-                >
-                  {item.label}
-                </span>
-              </label>
-            ))}
+                  ← Back
+                </button>
+              )}
+              <button
+                onClick={markCompleteAndNext}
+                disabled={!allChecked || saving}
+                style={{
+                  flex: 1, padding: '14px 0', borderRadius: 12, border: 'none',
+                  background: allChecked ? accent : 'rgba(255,255,255,0.06)',
+                  color: allChecked ? C.navy : 'rgba(255,255,255,0.25)',
+                  fontSize: 15, fontWeight: 900, cursor: allChecked ? 'pointer' : 'not-allowed',
+                  transition: 'background 0.2s',
+                }}
+              >
+                {saving ? 'Saving…' : isCompleted
+                  ? (next ? `Next: ${next.title} →` : 'Finish Course')
+                  : allChecked
+                    ? (next ? 'Complete & Continue →' : 'Complete Course')
+                    : 'Check everything off to continue'}
+              </button>
+            </div>
+
+            {lesson.troubleshooting && (
+              <details style={{ marginTop: 28 }}>
+                <summary style={{ fontSize: 13, color: 'rgba(255,255,255,0.3)', cursor: 'pointer', userSelect: 'none' }}>Having trouble?</summary>
+                <p style={{ marginTop: 10, fontSize: 13.5, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6 }}>{lesson.troubleshooting}</p>
+              </details>
+            )}
+
+            {/* Footer nav */}
+            <div style={{ marginTop: 48, paddingTop: 28, borderTop: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24 }}>
+              <Link href="/academy" style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', textDecoration: 'none', fontWeight: 600 }}>
+                ← Academy Dashboard
+              </Link>
+              <span style={{ color: 'rgba(255,255,255,0.1)' }}>·</span>
+              <a href="https://neofinfree.com" style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', textDecoration: 'none', fontWeight: 600 }}>
+                🏠 NEO FinFree Home
+              </a>
+            </div>
           </div>
         </div>
-
-        {/* Next button */}
-        <button
-          onClick={markCompleteAndNext}
-          disabled={!allChecked || saving}
-          style={{
-            width: '100%', padding: '16px 0', borderRadius: 12, border: 'none',
-            background: allChecked ? C.navy : C.border,
-            color: allChecked ? C.white : C.muted,
-            fontSize: 16, fontWeight: 800, cursor: allChecked ? 'pointer' : 'not-allowed',
-            transition: 'background 0.2s',
-          }}
-        >
-          {saving ? 'Saving…' : isCompleted ? (next ? `Next: ${next.title} →` : 'Finish') : allChecked ? (next ? `Complete & Continue →` : 'Complete') : 'Check everything off to continue'}
-        </button>
-
-        {lesson.troubleshooting && (
-          <details style={{ marginTop: 28 }}>
-            <summary style={{ fontSize: 13, color: C.muted, cursor: 'pointer', userSelect: 'none' }}>Having trouble?</summary>
-            <p style={{ marginTop: 10, fontSize: 13.5, color: C.muted, lineHeight: 1.6 }}>{lesson.troubleshooting}</p>
-          </details>
-        )}
       </div>
     </div>
   )
