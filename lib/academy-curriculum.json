@@ -157,7 +157,6 @@
         "In ChatGPT, open account Settings > Plugins/Apps. Locate the company-approved Outlook Email app, inspect allowed actions, then connect through official Microsoft sign-in only if authorized. Confirm the account/folder. Paste Prompt 1 in a new ChatGPT chat and verify two subjects in Outlook.",
         "Return to Settings > Plugins/Apps. Locate approved Outlook Calendar and test using Prompt 2. Verify two events and local time zone. If either app is not approved, use synthetic or redacted examples.",
         "Open Dot and check whether approved connections are accessible there. Ask it to repeat the read-only check. Never assume connections or scope transfer automatically.",
-        "Ask the BNTouch system owner for an authorized read route: app/integration if available, minimal approved export, lead-alert email or specifically permitted browser access. Paste Prompt 3 in Dot; test fictional records if live access isn't approved.",
         "Save the connection inventory: account, route, permitted fields, read and write scope, owner, test date, fallback. Keep all CRM edits, email sends and calendar changes off.",
         "If you use multiple company mailboxes, use Prompt 4 to write a routing and permission directive. Do not let a task switch accounts or use external mail unintentionally.",
         "BNTouch CRM setup: each person uses their own BNTouch login. BNTouch has no API connection — your AI works in BNTouch through an approved browser that you sign in to. Never use connectors, hidden endpoints, or copied sessions.",
