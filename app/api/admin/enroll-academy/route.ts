@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   const match = users.find(u => u.email?.toLowerCase() === email.toLowerCase())
   if (!match) return NextResponse.json({ error: `No account found for ${email}. They need to sign up first.` }, { status: 404 })
 
-  const { error: upsertErr } = await supabase.from('academy_memberships').upsert({
+  const { error: upsertErr } = await admin.from('academy_memberships').upsert({
     user_id: match.id, role, status: 'active', enrolled_at: new Date().toISOString(),
   }, { onConflict: 'user_id' })
 
