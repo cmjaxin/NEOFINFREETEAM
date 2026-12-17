@@ -569,6 +569,7 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
   const [mounted, setMounted] = useState(false)
   const [dbError, setDbError] = useState<string | null>(null)
   const [activeTab, setActiveTab] = useState<'overview' | 'tca' | 'contact'>('tca')
+  const [pdfOpen, setPdfOpen] = useState(true)
   const [showApply, setShowApply] = useState(false)
   useEffect(() => { setMounted(true) }, [])
   useEffect(() => {
@@ -790,17 +791,31 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
                 <div style={{ background: C.white, borderRadius: 14, border: `1px solid ${C.border}`, overflow: 'hidden' }}>
                   <div style={{ padding: '14px 20px', background: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ color: '#fff', fontWeight: 700, fontSize: 15 }}>Seller Advantage Program</div>
-                    <a href={pdfUrl} target="_blank" rel="noopener noreferrer"
-                      style={{ color: C.accent, fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
-                      Open Full Screen ↗
-                    </a>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                      <a href={pdfUrl} target="_blank" rel="noopener noreferrer"
+                        style={{ color: C.accent, fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
+                        Open Full Screen ↗
+                      </a>
+                      <button
+                        onClick={() => setPdfOpen(o => !o)}
+                        style={{
+                          background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)',
+                          color: '#fff', borderRadius: 7, padding: '4px 12px', fontSize: 12,
+                          fontWeight: 700, cursor: 'pointer',
+                        }}
+                      >
+                        {pdfOpen ? 'Hide ▲' : 'Show ▼'}
+                      </button>
+                    </div>
                   </div>
-                  <iframe
-                    src={pdfUrl + '#toolbar=0&navpanes=0&scrollbar=1'}
-                    className="lp-iframe-pdf"
-                    style={{ width: '100%', border: 'none', display: 'block' }}
-                    title="Seller Advantage Presentation"
-                  />
+                  {pdfOpen && (
+                    <iframe
+                      src={pdfUrl + '#toolbar=0&navpanes=0&scrollbar=1'}
+                      className="lp-iframe-pdf"
+                      style={{ width: '100%', border: 'none', display: 'block' }}
+                      title="Seller Advantage Presentation"
+                    />
+                  )}
                 </div>
               )
             })()}
