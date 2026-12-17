@@ -1387,8 +1387,12 @@ export default function OpenHouseEvents() {
 
   async function deletePage(page: OHEPage) {
     setPages(prev => prev.filter(p => p.id !== page.id))
-    const { error } = await supabase.from('open_house_pages').delete().eq('id', page.id)
-    if (error) {
+    const res = await fetch('/api/pages/delete', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: page.id }),
+    })
+    if (!res.ok) {
       setPages(prev => [...prev, page])
       load()
     }
