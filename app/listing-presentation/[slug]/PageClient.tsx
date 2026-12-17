@@ -560,6 +560,7 @@ interface PageData {
     market_payment: number; buydown_payment: number; loan_type: string; term_years: number; apr: number
   }> | null
   seller_advantage_pdf_url: string | null
+  show_seller_advantage_pdf: boolean | null
 }
 
 export default function ListingPresentationPage({ slug }: { slug: string }) {
@@ -783,7 +784,7 @@ export default function ListingPresentationPage({ slug }: { slug: string }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
 
             {/* PDF Presentation */}
-            {(() => {
+            {(page.show_seller_advantage_pdf !== false) && (() => {
               const pdfUrl = getSaPdfUrl(page)
               return (
                 <div style={{ background: C.white, borderRadius: 14, border: `1px solid ${C.border}`, overflow: 'hidden' }}>

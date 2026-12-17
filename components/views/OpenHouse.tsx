@@ -32,6 +32,7 @@ interface OHPage {
   loom_url: string
   callout_text: string | null
   seller_advantage_pdf_url: string | null
+  show_seller_advantage_pdf: boolean | null
   seller_contribution: number | null
   seller_contribution_pct: number | null
   rate_scenarios: RateScenario[] | null
@@ -532,6 +533,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
     seller_contribution_pct: (init as OHPage).seller_contribution_pct ?? 0,
     rate_scenarios: (init as OHPage).rate_scenarios ?? null,
     seller_advantage_pdf_url: (init as OHPage).seller_advantage_pdf_url ?? '',
+    show_seller_advantage_pdf: (init as OHPage).show_seller_advantage_pdf ?? true,
   })
   const [showPartner, setShowPartner] = useState(!!(init as OHPage).partner_name)
   const [partnerSearch, setPartnerSearch] = useState('')
@@ -751,6 +753,7 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
       seller_contribution_pct: form.seller_contribution_pct || null,
       rate_scenarios: form.rate_scenarios || null,
       seller_advantage_pdf_url: form.seller_advantage_pdf_url || null,
+      show_seller_advantage_pdf: form.show_seller_advantage_pdf ?? true,
       page_type: 'listing',
       bntouch_user_id: (profile as any)?.bntouch_user_id ?? null,
       updated_at: new Date().toISOString(),
@@ -1043,6 +1046,27 @@ export function CreateModal({ editing, prefill, onClose, onSaved }: { editing: O
 
           <section>
             <SectionHead title="Seller Advantage PDF" sub="Custom PDF shown on the Seller Advantage tab. Leave blank to use the default." />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', userSelect: 'none' }}>
+                <div
+                  onClick={() => set('show_seller_advantage_pdf', !form.show_seller_advantage_pdf)}
+                  style={{
+                    width: 40, height: 22, borderRadius: 11, cursor: 'pointer', transition: 'background 0.2s',
+                    background: form.show_seller_advantage_pdf ? '#16a34a' : '#d1d5db',
+                    position: 'relative', flexShrink: 0,
+                  }}
+                >
+                  <div style={{
+                    position: 'absolute', top: 2, left: form.show_seller_advantage_pdf ? 20 : 2,
+                    width: 18, height: 18, borderRadius: '50%', background: '#fff',
+                    transition: 'left 0.2s', boxShadow: '0 1px 3px rgba(0,0,0,0.2)',
+                  }} />
+                </div>
+                <span style={{ fontSize: 13, fontWeight: 600, color: C.text }}>
+                  {form.show_seller_advantage_pdf ? 'PDF shown on page' : 'PDF hidden from page'}
+                </span>
+              </label>
+            </div>
             <Field label="Seller Advantage PDF URL" name="seller_advantage_pdf_url" placeholder="https://…supabase.co/storage/…/SellerAdvantage.pdf" value={form.seller_advantage_pdf_url ?? ''} onChange={set} />
           </section>
 
