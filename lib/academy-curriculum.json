@@ -356,7 +356,8 @@
         "Write down this task in your Task Register: what it does, where it gets its data, when it runs, and how to stop it.",
         "Make sure your Day 4 email assistant and Day 5 morning brief aren't doing the same work twice. The brief summarizes; the email assistant drafts replies.",
         "BNTouch pipeline: your brief should include any leads in Leads, Prospects, or Long Term Follow Up that haven't had activity recently, plus any open tasks you own. Dot skips anyone who is opted out or already has a recent reply.",
-        "Important: the morning brief only runs with BNTouch if your browser session is still signed in. If the session expired, Dot stops and asks you to sign back in before it continues."
+        "Important: the morning brief only runs with BNTouch if your browser session is still signed in. If the session expired, Dot stops and asks you to sign back in before it continues.",
+        "After you build the Pipeline Dashboard (Week 2 Day 7), add it to your brief. Check when it was last refreshed, and include upcoming closings. If it is old, mark it unavailable."
       ],
       "prompt_template": "Create my morning brief for today. Use only the sources I've provided in this conversation: my calendar events, inbox summary, BNTouch follow-ups, and open commitments. For anything you can't see, say 'Unavailable' — do not make up data or use a zero as a placeholder.\n\nGive me:\n1. My top 3 priorities for today — with why each one matters and the specific next action\n2. Today's meetings and what I need to know going in\n3. Anything overdue or stalled that needs my attention\n4. BNTouch: who needs follow-up today from my Leads, Prospects, and Long Term Follow Up lists (skip anyone opted out or already answered recently)\n5. Any commitments I made that are coming due\n\nKeep it short. I should be able to read it in under 2 minutes. Draft only — don't send or change anything.",
       "exercise": "Use L-101, P-201, P-202 and a dummy meeting. Review source, urgency and whether another person is blocked by an open item.",
@@ -779,7 +780,8 @@
         "After a meeting, paste your notes into Dot and ask it to pull out every commitment made: who promised what, by when. If a due date wasn't agreed on in the meeting, Dot flags it rather than inventing one.",
         "Review all three BNTouch pipeline lists — Leads, Prospects, Long Term Follow Up — sorted by most recent activity. Find anything that hasn't moved in a while.",
         "To spot stalled files, look at last activity date, open tasks, and conversation history. Don't use application status, % completed, or pre-approval fields — those don't tell you if someone needs a follow-up.",
-        "Only create BNTouch tasks if you're in approval-first or live permission stage. One task per distinct event, verify the record owner, check for duplicates."
+        "Only create BNTouch tasks if you're in approval-first or live permission stage. One task per distinct event, verify the record owner, check for duplicates.",
+        "Start from the Loans view on your Pipeline Dashboard. Check the update dates against BNTouch or Tinman, and do not treat an expected closing as a funding."
       ],
       "prompt_template": "Review the pipeline snapshot I've provided. As of today, tell me:\n- Which records have upcoming deadlines in the next 7 days\n- Which records haven't had any movement in [X] days or more\n- Which records are missing a clear next step or owner\n\nFor each one, give me: record ID, current stage, last activity date, what's missing, the owner, and a short draft of either an internal check-in or a neutral client update.\n\nDo not make any loan decisions, change any status, or write to BNTouch. Mark anything you're not sure about with 'verify with owner.' Show me the counts at the end so I can confirm they add up to what I gave you.",
       "exercise": "Create a mock P-201 commitment and detect duplicate task. For P-202, prepare a neutral confirmation and three verified fictional slots. Summarize a fictitious meeting, marking a missing due date.",
@@ -936,7 +938,8 @@
         "Open Scheduled and Activity and check that every running automation has a clear owner, is still working, and can be paused. Any BNTouch or FinFree items that still need approval should be assigned to a named person — not marked done if they're not.",
         "Choose 3 improvements for the next 90 days — one per month. For each: what it does, what it needs to work, and how you'll know it's working.",
         "Finalize your Master Rulebook and directive index. Add a review date to each. Set a reminder to review the whole system once a month.",
-        "Optional: before a big business decision, run the pressure test prompt below so you hear the case against it too."
+        "Optional: before a big business decision, run the pressure test prompt below so you hear the case against it too.",
+        "Include your Pipeline Dashboard and Scorecard in the materials for your operating system."
       ],
       "prompt_template": "Use my approved profile, voice guide, operating rules, playbook index, connection matrix, skills, task register, dashboard and time log [provide approved summaries]. Create my Personal AI Operating System: what I do and what AI helps with; top operating rules; reference index/owners; each usable connection and fallback; each skill and trigger; scheduled tasks and review/stop controls; known limitations and unresolved approvals. Separate verified live, verified test, manual and blocked workflows. Build a 90-day roadmap with 3 improvements (one per 30 days), goal, inputs/outputs, owner, prerequisite approvals, pilot/test plan, target weekly minutes saved, measurement and review date. Include a weekly 30-minute operator review: update one playbook, verify runs, check sources, inspect permission changes, resolve exceptions. No new automation or access changes without approval. Do not invent savings or claim a live integration is ready. End with a one-page summary and capstone checklist.",
       "exercise": "Complete all capstone outputs and verify source, contact permission, account scope and no unauthorized action.",
@@ -1224,7 +1227,8 @@
       "steps": [
         "Open Dot and start a new chat. Paste in your weekly data: leads, follow-ups due, follow-ups completed, appointments held. Use the sample data in the exercise if you don't have real numbers yet.",
         "Copy the prompt below and paste it in. Tell it the reporting period and your definitions (what counts as a 'touch', a 'lead', an 'appointment').",
-        "Verify the math yourself — manually check the completion rate calculation. If anything doesn't reconcile to your source numbers, Dot should tell you, not hide the gap."
+        "Verify the math yourself — manually check the completion rate calculation. If anything doesn't reconcile to your source numbers, Dot should tell you, not hide the gap.",
+        "Use your Pipeline Dashboard Scorecard as the starting point, and keep actual results separate from forecasts."
       ],
       "prompt_template": "Analyze this approved aggregate or de-identified weekly data [provide] for [current period] and [comparison period]. State metric definitions, coverage and source/date. Deduplicate by approved IDs if applicable and report exclusions/missing data, not invented zeros. Report new leads, eligible follow-ups due/completed and completion rate (completed/due), appointments held, referral conversations and verified pipeline stage counts/fundings if supplied. Compare same-length periods; calculate change in counts and rate percentage points; show numerator/denominator, math and rounding. No inference of loan qualification or consumer demographics. Reconcile key totals to source, flag discrepancies, and suggest 3 business actions grounded in verified data. Give a simple table and a row suitable for my private trend log. Draft/read-only, do not modify original files or publish. Mark estimates and limitations.",
       "exercise": "Use the sample Week A and Week B data above. Verify the completion rate calculation manually (12/15 = 80% and 15/18 = 83.3%) and confirm the AI shows the numerator and denominator.",
@@ -1620,7 +1624,8 @@
         "Check three rows against the original message. Confirm who owes what, and whether it was already done.",
         "Approve only the rows that are real. Save them to a tracker in your approved storage.",
         "Once the small batch is right, work back 30 days, one week at a time.",
-        "Add the tracker to your morning brief so overdue items show up each day."
+        "Add the tracker to your morning brief so overdue items show up each day.",
+        "Keep your tracker on the Accountability tab of your Pipeline Dashboard, or another approved private tracker."
       ],
       "prompt_template": "Find my open promises.\n\nSCOPE: [mailbox or folder and date range, or my mock list]\n\nPull only clear promises I made and promises made to me. Check later messages and sent mail to see if each one was already done.\n\nFor each one show: the promise, who owes it, who it is owed to, due date or 'not stated', where you found it, status (open, waiting, done or unknown) and next step.\n\nDo not invent a due date. Tell me exactly which dates and folders you could read. Show me the rows first and wait for me to approve each one.\n\nRead only. No sending, archiving, labeling or CRM changes.",
       "exercise": "Use these two: 'I will send resources Friday' and 'R-302 will confirm the open house.' Check the owner, date and status of each.",
@@ -1647,6 +1652,108 @@
       "video_url": null,
       "video_brief": "",
       "expected_files": []
+    },
+    {
+      "id": "N05",
+      "module": 2,
+      "position": 6,
+      "title": "Connect Google Drive and Google Sheets",
+      "slug": "connect-google-drive-and-google-sheets",
+      "estimated_minutes": 30,
+      "required": true,
+      "module_slug": "week-2-build-your-ai-business-development-team",
+      "objective": "Connect an approved Google Drive and prove your AI can read one test sheet, or set up a manual fallback.",
+      "concept": "Google Drive gives your AI one place to find approved playbooks and dashboards. A connection can expose every file your Google account can open, so use only a company-approved account and a restricted folder. It does not replace BNTouch or Tinman.",
+      "why": "Your pipeline dashboard in the next lesson lives in a sheet. Test the connection with fake data before anything depends on it.",
+      "steps": [
+        "Ask your instructor which company Google account and folder are approved. If Google Drive is not approved for NEO data, use the approved company storage with fake data. Never use a personal Google account.",
+        "In ChatGPT, open Settings, then Plugins or Apps. Find Google Drive, choose Connect and sign in on Google's own screen. Never give the AI a password or code.",
+        "In Drive, create a restricted folder named NEO AI Academy - [your name]. Add a sheet named MA Connection Test with A1 Record ID, B1 Status, A2 MOCK-101, B2 Test ready. Do not use anyone-with-link sharing.",
+        "Open a new ChatGPT chat, give it the sheet link and run the prompt below. Then run the same prompt in your Dot. Do not assume Dot has the same access.",
+        "Compare both values with the real sheet. Write down what worked: reading, creating, editing, or not tested.",
+        "Save the sheet link and what it can access in your connection list. If it did not work, copy the small test table into chat instead."
+      ],
+      "prompt_template": "Help me verify my approved Google Drive connection for the NEO AI Academy. My approved account/folder is [company-approved account/folder] and the synthetic test sheet is [exact approved file URL or file attachment]. Open only this specified sheet read-only. Return its exact title, accessible tab name, the values in A1:B2, source reference, and when you accessed it. Do not search unrelated files, change or create anything, share links beyond this conversation, or request credentials. Tell me if the sheet cannot be accessed and give me a manual input alternative; do not claim a successful connection from the URL alone. Ask me to compare the original cells myself. Return a connection inventory row with account scope, available read access, write permission status (not tested unless independently verified), restrictions, date and fallback. I will run this test separately in ChatGPT and Dot.",
+      "exercise": "Confirm MOCK-101 and Test ready in both ChatGPT and Dot. If one is blocked, mark it unavailable and show the manual fallback.",
+      "safety": "Company-approved account only. No real borrower data, no public links, and read access does not mean permission to edit.",
+      "checklist": [
+        {
+          "key": "account_verified",
+          "label": "Correct account and restricted folder confirmed",
+          "required": true
+        },
+        {
+          "key": "values_match",
+          "label": "Both test values match in each tool that has access",
+          "required": true
+        },
+        {
+          "key": "status_recorded",
+          "label": "What works and what does not is written down",
+          "required": true
+        }
+      ],
+      "troubleshooting": "Check admin approval and that you signed in with the right account. If access is not approved, use the manual version.",
+      "prerequisites": [],
+      "video_url": null,
+      "video_brief": "",
+      "expected_files": []
+    },
+    {
+      "id": "N06",
+      "module": 2,
+      "position": 7,
+      "title": "Build Your AI Mortgage Pipeline Dashboard",
+      "slug": "build-your-ai-mortgage-pipeline-dashboard",
+      "estimated_minutes": 60,
+      "required": true,
+      "module_slug": "week-2-build-your-ai-business-development-team",
+      "objective": "Build a private dashboard of fake leads, loans, closings, partners and past clients, and check that it adds up.",
+      "concept": "One sheet per advisor shows what needs attention. BNTouch and Tinman stay the official systems. The dashboard is a working view, not a lending file, so it holds IDs, stages, dates and next steps only.",
+      "why": "When leads, closings and promises sit in different places, things get missed. One checked view lets your AI point you to the next action.",
+      "steps": [
+        "Finish the Google Drive lesson first. Use fake records only, and ask your instructor for the approved BNTouch and Tinman stage names.",
+        "Copy the builder prompt below into ChatGPT. Answer one question at a time and approve the layout before anything is created.",
+        "Add fake records: leads L-101, L-102 and opted-out L-103, active loan P-201 closing in five days, funded loan F-501, referral R-301 and past client C-401.",
+        "Open the sheet yourself. Check row counts, expected versus actual closing dates, that L-103 is excluded, the formulas and who it is shared with.",
+        "Give Dot the sheet link and run the pipeline review prompt below. Confirm the closing and funding counts against the sheet.",
+        "To update it later, use the refresh prompt below. Review every change before it is made, and never paste full loan files into Drive."
+      ],
+      "prompt_template": "Act as my mortgage operations dashboard builder. I want a private AI Mortgage Pipeline Dashboard for [MA name] in our approved Google Workspace, using the least data needed. Interview me one question at a time: approved storage/account and permissions, CRM/LOS source of truth, allowed fields, verified stage definitions, owner scope, goals, reporting period/time zone, and permitted refresh process. Use synthetic IDs and data until I explicitly confirm company approval for a specific live workflow.\n\nDesign a Google Sheet with tabs Leads, Loans, Active Loans (derived), Funded Loans (derived), Referral Partners, Past Clients, Accountability, Scorecard and Setup & Refresh Log. Leads and Loans each use unique IDs and source references/timestamps. Link partner/client IDs; flag duplicates, uncertain ownership, missing dates and opt-outs. Loans must distinguish application, expected closing, actual closing and actual funding dates. Actual funded volume is optional only when approved; never invent absent data. Never include restricted borrower information, personal contact info, documents, credentials, or confidential underwriting details. Provide clear headers, approved dropdown values, example synthetic rows, formula-based filtered views, metric definitions, goal-vs-actual scorecard, and formatting/validation/protection instructions.\n\nReturn the schema and sample rows for my review FIRST. If I approve creation and a permitted Sheets action is available, create only the agreed synthetic workbook in the specified restricted folder; do not alter sharing or existing files. If unavailable, provide the headers, test data and paste-ready formulas with the exact tab/cell locations so I can construct it manually. Confirm what was actually created versus proposed. Do not connect apps, transfer live records, create CRM tasks, send messages, edit Tinman/BNTouch, or set a schedule. Include a written refresh procedure, source reconciliation, and checks for duplicate IDs, dates, consent, formulas and restricted sharing. Give the verified workbook title/link only if actually created; otherwise label it a build plan.",
+      "exercise": "Find one upcoming closing, one confirmed funding and one open promise. Add a duplicate ID and confirm it is not counted twice. Use an old refresh date and confirm Dot flags it.",
+      "safety": "No SSNs, dates of birth, income, assets, account numbers, credit data, documents, addresses or personal contact details. Live data needs written company approval first.",
+      "checklist": [
+        {
+          "key": "tabs_filled",
+          "label": "All tabs exist and hold fake examples",
+          "required": true
+        },
+        {
+          "key": "counts_checked",
+          "label": "Counts and formulas checked by hand, L-103 excluded",
+          "required": true
+        },
+        {
+          "key": "sharing_checked",
+          "label": "Sheet is private and no borrower details are in it",
+          "required": true
+        }
+      ],
+      "troubleshooting": "If Sheets actions are not available, ask for the headers, test data and formulas and build the sheet by hand.",
+      "prerequisites": [],
+      "video_url": null,
+      "video_brief": "",
+      "expected_files": [],
+      "extra_prompts": [
+        {
+          "title": "Train Dot to review my pipeline",
+          "text": "Your role is my mortgage business operations assistant. Use only this approved dashboard [exact sheet link and allowed tabs]. Give me a read-only pipeline brief for [as-of date/time zone], with the workbook's actual last successful source-refresh timestamp. If it is inaccessible, stale under [approved threshold], or inconsistent with authoritative records, flag the exception and do not guess.\n\nReturn (1) three highest-priority verified next actions; (2) new eligible leads and overdue follow-ups, excluding opt-outs, uncertain consent and recent replies; (3) active loan count, expected closings in the next 7 and 30 days, dates/owners and unresolved next steps; (4) confirmed funded count and volume only if available and approved for the requested period; (5) past-client review and verified referral-partner follow-up opportunities; (6) overdue commitments; and (7) source freshness, missing data and discrepancies. Distinguish expected close, actual close and actual funding. Never infer qualification or borrower finances, promise terms, send outreach, edit the sheet or change CRM/LOS records. Draft only when asked. Include source evidence for two rows and show the math for material totals. Do not schedule until I verify this manual run and approve a recurring task."
+        },
+        {
+          "title": "Refresh the dashboard",
+          "text": "Compare the approved minimum-fields export [source, extract timestamp] with my specified dashboard [sheet link]. Read-only first. Map by stable unique ID and approved stage definitions. Return a preview of new rows, changed fields with old/new values and source references, duplicates, status conflicts, uncertain consent and missing/invalid dates. Never overwrite a more recent verified value or fill a blank with a guess. Use documented actual funding status/date only. Reconcile counts by stage and source. Flag missing records; do not delete them. Do not copy unrestricted raw notes, attachments or new fields. No edits until I approve the exact authorized dashboard changes. If write access is unavailable, give me a small reviewed update table for manual entry. After any authorized approved update, recheck the exact rows, formulas, refresh timestamp and counts; flag discrepancies. Never modify BNTouch/Tinman, share files, send communications or schedule work."
+        }
+      ]
     }
   ]
 }
