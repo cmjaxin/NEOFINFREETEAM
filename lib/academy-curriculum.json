@@ -417,6 +417,9 @@
         ],
         "3": [
           "/academy/screenshots/create-your-daily-ai-morning-briefing-step04-01.png"
+        ],
+        "8": [
+          "/academy/screenshots/create-your-daily-ai-morning-briefing-step09-01.png"
         ]
       }
     },
@@ -836,6 +839,9 @@
         ],
         "5": [
           "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step06-01.png"
+        ],
+        "9": [
+          "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step10-01.png"
         ]
       }
     },
@@ -988,6 +994,9 @@
         ],
         "5": [
           "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step06-01.png"
+        ],
+        "7": [
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step08-01.png"
         ]
       },
       "extra_prompts": [
@@ -1514,7 +1523,24 @@
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/build-your-mortgage-business-playbook-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/build-your-mortgage-business-playbook-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/build-your-mortgage-business-playbook-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/build-your-mortgage-business-playbook-step04-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/build-your-mortgage-business-playbook-step05-01.png"
+        ]
+      }
     },
     {
       "id": "N02",
@@ -1559,7 +1585,24 @@
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/organize-your-ai-resource-library-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/organize-your-ai-resource-library-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/organize-your-ai-resource-library-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/organize-your-ai-resource-library-step04-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/organize-your-ai-resource-library-step05-01.png"
+        ]
+      }
     },
     {
       "id": "N03",
@@ -1604,7 +1647,24 @@
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/thank-your-real-referral-partners-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/thank-your-real-referral-partners-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/thank-your-real-referral-partners-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/thank-your-real-referral-partners-step04-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/thank-your-real-referral-partners-step05-01.png"
+        ]
+      }
     },
     {
       "id": "N04",
@@ -1651,7 +1711,30 @@
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/track-every-promise-commitment-tracker-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/track-every-promise-commitment-tracker-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/track-every-promise-commitment-tracker-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/track-every-promise-commitment-tracker-step04-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/track-every-promise-commitment-tracker-step05-01.png"
+        ],
+        "5": [
+          "/academy/screenshots/track-every-promise-commitment-tracker-step06-01.png"
+        ],
+        "6": [
+          "/academy/screenshots/track-every-promise-commitment-tracker-step07-01.png"
+        ]
+      }
     },
     {
       "id": "N05",
@@ -1697,7 +1780,28 @@
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
-      "expected_files": []
+      "expected_files": [],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/connect-google-drive-and-google-sheets-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/connect-google-drive-and-google-sheets-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/connect-google-drive-and-google-sheets-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/connect-google-drive-and-google-sheets-step04-01.png",
+          "/academy/screenshots/connect-google-drive-and-google-sheets-step04-02.png"
+        ],
+        "4": [
+          "/academy/screenshots/connect-google-drive-and-google-sheets-step05-01.png"
+        ],
+        "5": [
+          "/academy/screenshots/connect-google-drive-and-google-sheets-step06-01.png"
+        ]
+      }
     },
     {
       "id": "N06",
@@ -1753,7 +1857,27 @@
           "title": "Refresh the dashboard",
           "text": "Compare the approved minimum-fields export [source, extract timestamp] with my specified dashboard [sheet link]. Read-only first. Map by stable unique ID and approved stage definitions. Return a preview of new rows, changed fields with old/new values and source references, duplicates, status conflicts, uncertain consent and missing/invalid dates. Never overwrite a more recent verified value or fill a blank with a guess. Use documented actual funding status/date only. Reconcile counts by stage and source. Flag missing records; do not delete them. Do not copy unrestricted raw notes, attachments or new fields. No edits until I approve the exact authorized dashboard changes. If write access is unavailable, give me a small reviewed update table for manual entry. After any authorized approved update, recheck the exact rows, formulas, refresh timestamp and counts; flag discrepancies. Never modify BNTouch/Tinman, share files, send communications or schedule work."
         }
-      ]
+      ],
+      "step_images": {
+        "0": [
+          "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step04-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step05-01.png"
+        ],
+        "5": [
+          "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step06-01.png"
+        ]
+      }
     }
   ]
 }
