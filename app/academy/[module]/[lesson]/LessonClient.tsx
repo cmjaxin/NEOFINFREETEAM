@@ -319,6 +319,18 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               </div>
             )}
 
+            {lesson.extra_prompts?.map(p => (
+              <div key={p.title} style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
+                <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{p.title}</div>
+                <div style={{ padding: 20, fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC', lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                  {p.text}
+                </div>
+                <div style={{ padding: '0 20px 20px' }}>
+                  <CopyButton text={p.text} />
+                </div>
+              </div>
+            ))}
+
             {/* Exercise */}
             {lesson.exercise && (
               <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12, padding: '18px 20px', marginBottom: 28 }}>
