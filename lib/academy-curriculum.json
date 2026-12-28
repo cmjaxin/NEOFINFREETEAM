@@ -1666,8 +1666,8 @@
       "concept": "Google Drive gives your AI one place to find approved playbooks and dashboards. A connection can expose every file your Google account can open, so use only a company-approved account and a restricted folder. It does not replace BNTouch or Tinman.",
       "why": "Your pipeline dashboard in the next lesson lives in a sheet. Test the connection with fake data before anything depends on it.",
       "steps": [
-        "Ask your instructor which company Google account and folder are approved. If Google Drive is not approved for NEO data, use the approved company storage with fake data. Never use a personal Google account.",
-        "In ChatGPT, open Settings, then Plugins or Apps. Find Google Drive, choose Connect and sign in on Google's own screen. Never give the AI a password or code.",
+        "Sign in to the Google account that holds your Google Drive pipeline. Use that same account for every step in this lesson and the next one. If you are not sure which account it is, or it is a personal account, ask your instructor before connecting it.",
+        "In ChatGPT, open Settings, then Plugins or Apps. Find Google Drive, choose Connect and sign in on Google's own screen with your pipeline account. Check the email address shown before you approve. Never give the AI a password or code.",
         "In Drive, create a restricted folder named NEO AI Academy - [your name]. Add a sheet named MA Connection Test with A1 Record ID, B1 Status, A2 MOCK-101, B2 Test ready. Do not use anyone-with-link sharing.",
         "Open a new ChatGPT chat, give it the sheet link and run the prompt below. Then run the same prompt in your Dot. Do not assume Dot has the same access.",
         "Compare both values with the real sheet. Write down what worked: reading, creating, editing, or not tested.",
@@ -1675,11 +1675,11 @@
       ],
       "prompt_template": "Help me verify my approved Google Drive connection for the NEO AI Academy. My approved account/folder is [company-approved account/folder] and the synthetic test sheet is [exact approved file URL or file attachment]. Open only this specified sheet read-only. Return its exact title, accessible tab name, the values in A1:B2, source reference, and when you accessed it. Do not search unrelated files, change or create anything, share links beyond this conversation, or request credentials. Tell me if the sheet cannot be accessed and give me a manual input alternative; do not claim a successful connection from the URL alone. Ask me to compare the original cells myself. Return a connection inventory row with account scope, available read access, write permission status (not tested unless independently verified), restrictions, date and fallback. I will run this test separately in ChatGPT and Dot.",
       "exercise": "Confirm MOCK-101 and Test ready in both ChatGPT and Dot. If one is blocked, mark it unavailable and show the manual fallback.",
-      "safety": "Company-approved account only. No real borrower data, no public links, and read access does not mean permission to edit.",
+      "safety": "Connect only the Google account that holds your pipeline. Use fake data for this test, no public links, and read access does not mean permission to edit.",
       "checklist": [
         {
           "key": "account_verified",
-          "label": "Correct account and restricted folder confirmed",
+          "label": "Signed in to the Google account that holds my pipeline",
           "required": true
         },
         {
@@ -1712,7 +1712,7 @@
       "concept": "One sheet per advisor shows what needs attention. BNTouch and Tinman stay the official systems. The dashboard is a working view, not a lending file, so it holds IDs, stages, dates and next steps only.",
       "why": "When leads, closings and promises sit in different places, things get missed. One checked view lets your AI point you to the next action.",
       "steps": [
-        "Finish the Google Drive lesson first. Use fake records only, and ask your instructor for the approved BNTouch and Tinman stage names.",
+        "Finish the Google Drive lesson first and stay signed in to the Google account that holds your pipeline. Build with fake records only, and ask your instructor for the approved BNTouch and Tinman stage names.",
         "Copy the builder prompt below into ChatGPT. Answer one question at a time and approve the layout before anything is created.",
         "Add fake records: leads L-101, L-102 and opted-out L-103, active loan P-201 closing in five days, funded loan F-501, referral R-301 and past client C-401.",
         "Open the sheet yourself. Check row counts, expected versus actual closing dates, that L-103 is excluded, the formulas and who it is shared with.",
