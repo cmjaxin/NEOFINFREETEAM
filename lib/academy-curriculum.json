@@ -967,7 +967,7 @@
       "estimated_minutes": 30,
       "required": true,
       "module_slug": "week-4-daily-rhythm",
-      "objective": "Build a list of what you owe people and what people owe you, with nothing made up.",
+      "objective": "Build a list of what you owe people and what people owe you, then have Dot check it every weekday and email it to you.",
       "concept": "A commitment is a promise with a person attached: I will send it Friday, or they will confirm the date. It is done when there is proof it was delivered.",
       "why": "Missed promises are the quietest way to lose a client or a Realtor.",
       "steps": [
@@ -976,11 +976,14 @@
         "Check three rows against the original message. Confirm who owes what, and whether it was already done.",
         "Approve only the rows that are real. Save them to a tracker in your approved storage.",
         "Once the small batch is right, work back 30 days, one week at a time (narrow date ranges give much more complete Outlook results). If Dot cannot confirm whether you already replied, check your Sent folder yourself before marking a promise open.",
-        "Save your tracker as a sheet in your approved Drive folder. Your morning brief will read it in the next lesson."
+        "Save your tracker as a sheet in your approved Drive folder. Your morning brief will read it in the next lesson.",
+        "Make it a daily task: go to ChatGPT > Scheduled > New task, paste the 'Daily Commitment Email' prompt below, fill in the blanks, and set it for weekdays at 4:30 PM.",
+        "Run it once while you watch. Check the email arrives, that it went only to you, and that the items are right. If Dot cannot send email or stops to ask first, turn on Email under ChatGPT Settings > Notifications and read the list in ChatGPT.",
+        "Each day, read the email and tell Dot which new or finished items to save to your tracker. Nothing in the tracker changes until you say so."
       ],
       "prompt_template": "Find my open promises.\n\nSCOPE: [mailbox or folder and date range, or my mock list]\n\nPull only clear promises I made and promises made to me. Check later messages and sent mail to see if each one was already done.\n\nFor each one show: the promise, who owes it, who it is owed to, due date or 'not stated', where you found it, status (open, waiting, done or unknown) and next step.\n\nDo not invent a due date. Tell me exactly which dates and folders you could read. Show me the rows first and wait for me to approve each one.\n\nRead only. No sending, archiving, labeling or CRM changes.",
       "exercise": "Use these two: 'I will send resources Friday' and 'R-302 will confirm the open house.' Check the owner, date and status of each.",
-      "safety": "Do not put loan details or borrower financial information in the tracker. Use short descriptions.",
+      "safety": "Do not put loan details or borrower financial information in the tracker. Use short descriptions. The daily task may send one email, to you only. Check the address before you save the task.",
       "checklist": [
         {
           "key": "rows_checked",
@@ -995,6 +998,16 @@
         {
           "key": "tracker_saved",
           "label": "Approved rows saved to a tracker",
+          "required": true
+        },
+        {
+          "key": "daily_task_scheduled",
+          "label": "Daily commitment task scheduled for weekdays",
+          "required": true
+        },
+        {
+          "key": "daily_email_checked",
+          "label": "First daily email (or ChatGPT list) received and checked, addressed only to me",
           "required": true
         }
       ],
@@ -1014,7 +1027,13 @@
           "/academy/screenshots/track-every-promise-commitment-tracker-step05-01.png"
         ]
       },
-      "done_when": "Done when three rows are checked and your tracker is saved in Drive."
+      "done_when": "Done when three rows are checked, your tracker is saved, and the daily email has reached you once.",
+      "extra_prompts": [
+        {
+          "title": "Daily Commitment Email (scheduled task)",
+          "text": "Run my daily commitment check ([my time zone]).\n\nRead only: (1) my commitment tracker sheet [sheet link], (2) my Outlook inbox and sent mail since the last run.\n\nFind new promises I made or that were made to me, and open items that now look done. Do not invent a due date.\n\nThen email the result to my own address only: [my NEO email]. Subject: My commitments for [today's date].\n\nIn this order:\n1. Overdue\n2. Due today\n3. Coming up in the next 7 days\n4. New promises found (for my approval)\n5. Looks done (for my approval)\nGive each one a short line: the promise, who owes it, due date or 'not stated', and where you found it. No borrower financial details.\n\nThis email to myself is the only message you may send. Never email, reply to or copy anyone else. Do not change the tracker, and do not mark, move or delete any email. If you cannot send the email, show the list here and tell me why. If a source cannot be read, say 'Unavailable'."
+        }
+      ]
     },
     {
       "id": "W1D5",
