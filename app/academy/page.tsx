@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import { lessons, modules } from '@/lib/academy'
+import { lessons, modules, overview } from '@/lib/academy'
+import Md from './Md'
 import Link from 'next/link'
 
 const C = {
@@ -69,6 +70,11 @@ export default async function AcademyDashboard() {
             <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.5)', margin: 0, maxWidth: 420, lineHeight: 1.6 }}>
               Six weeks. 20 core lessons of about 30 minutes each, plus optional Tinman lessons and bonus labs. Week 1 has five lessons. No coding.
             </p>
+          </div>
+
+          {/* What you're building */}
+          <div style={{ flexBasis: '100%', background: 'rgba(91,203,245,0.08)', border: '1px solid rgba(91,203,245,0.35)', borderRadius: 20, padding: '24px 28px', fontSize: 14, color: 'rgba(255,255,255,0.8)', lineHeight: 1.65 }}>
+            <Md text={overview} />
           </div>
 
           {/* Progress ring area */}

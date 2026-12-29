@@ -2,10 +2,11 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { PLUGINS, PLUGIN_HOWTO, TINMAN_PLUGIN } from '@/lib/academy'
+import { PLUGINS, PLUGIN_HOWTO, TINMAN_PLUGIN, overview } from '@/lib/academy'
 import type { AcademyLesson, AcademyModule, StepBlock } from '@/lib/academy'
 import Link from 'next/link'
 import HelpChat from './HelpChat'
+import Md from '../../Md'
 
 const C = {
   navy: '#0A2540', cyan: '#5BCBF5', border: 'rgba(255,255,255,0.08)',
@@ -63,9 +64,9 @@ const SETUP_LINK = '/academy/week-1-foundation/build-your-ai-email-assistant#set
 function Linked({ text, accent }: { text: string; accent: string }) {
   return (
     <>
-      {text.split(/(https:\/\/[^\s"')]*[^\s"').,]|"How to set up any routine")/g).map((part, i) =>
+      {text.split(/(https:\/\/[^\s"')]*[^\s"').,]|"If Dot says it can't, do this: set up a routine by hand")/g).map((part, i) =>
         part.startsWith('https://') ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: accent }}>{part}</a>
-          : part === '"How to set up any routine"' ? <a key={i} href={SETUP_LINK} style={{ color: accent }}>{part}</a>
+          : part === `"If Dot says it can't, do this: set up a routine by hand"` ? <a key={i} href={SETUP_LINK} style={{ color: accent }}>{part}</a>
           : part
       )}
     </>
@@ -335,6 +336,22 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
 
             <h1 style={{ fontSize: 32, fontWeight: 900, color: C.white, margin: '0 0 6px', lineHeight: 1.15, letterSpacing: '-0.02em' }}>{lesson.title}</h1>
             <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.35)', marginBottom: 40 }}>~{lesson.estimated_minutes} min · {mod.title}</div>
+
+            {lesson.intro && (
+              <div style={{ background: C.card, border: `1px solid ${accent}`, borderRadius: 12, padding: '14px 20px', marginBottom: 24, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>
+                <Md text={lesson.intro} />
+              </div>
+            )}
+            {lesson.caution && (
+              <div style={{ background: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.45)', borderRadius: 12, padding: '10px 20px', marginBottom: 24, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>
+                <Md text={`⚠ ${lesson.caution}`} />
+              </div>
+            )}
+            {lesson.id === 'SETUP' && (
+              <div style={{ background: C.card, border: `1px solid ${accent}`, borderRadius: 12, padding: '18px 22px', marginBottom: 32, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>
+                <Md text={overview} />
+              </div>
+            )}
 
             {/* Objective */}
             <div style={{ background: `rgba(${accent === C.cyan ? '91,203,245' : accent === '#818CF8' ? '129,140,248' : accent === '#34D399' ? '52,211,153' : '251,191,36'},0.08)`, borderLeft: `3px solid ${accent}`, borderRadius: '0 10px 10px 0', padding: '16px 20px', marginBottom: 32 }}>

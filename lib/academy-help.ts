@@ -33,6 +33,8 @@ export function cleanHistory(input: unknown): HelpMessage[] | null {
 function lessonText(l: AcademyLesson): string {
   const parts = [
     `TITLE: ${l.title}`,
+    l.intro,
+    l.caution,
     `GOAL: ${l.objective}`,
     l.done_when,
     `IDEA: ${l.concept}`,

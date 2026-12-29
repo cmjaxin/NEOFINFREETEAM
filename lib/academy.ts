@@ -35,7 +35,7 @@ export const TINMAN_PLUGIN = { name: 'Tinman AI (connect in Week 2, Lesson 1)', 
 export const PLUGIN_HOWTO = [
   'Open the plugin link and sign in to ChatGPT if it asks.',
   "Click 'Install plugin' or '+ Connect' in the top right, whichever the page shows. Follow any prompts to finish. When it is connected, the button changes to 'Try in chat'.",
-  "To use it, click 'New chat' in the left sidebar.",
+  "To use it, click 'New chat' in the left sidebar. To use a plugin with Dot, open your Dot instead.",
   "Type @ and the start of the plugin name (for example '@Second'), then click it or press Enter. You can also click '+' in the message box and pick it.",
   'Type your question after the plugin tag and press Enter. A guideline answer cites the guideline and page it came from.',
 ]
@@ -63,6 +63,8 @@ export interface AcademyLesson {
   troubleshooting: string
   done_when?: string
   summary?: string
+  intro?: string
+  caution?: string
   step_image_alts?: Record<string, string>
   step_blocks?: Record<string, StepBlock[]>
   example_output?: { title: string; text: string }
@@ -74,8 +76,9 @@ export interface AcademyLesson {
   module_slug: string
 }
 
-const curriculum = curriculumData as unknown as { course: { slug: string; title: string; modules: AcademyModule[] }; lessons: AcademyLesson[] }
+const curriculum = curriculumData as unknown as { course: { slug: string; title: string; overview: string; modules: AcademyModule[] }; lessons: AcademyLesson[] }
 
+export const overview: string = curriculum.course.overview
 export const modules: AcademyModule[] = curriculum.course.modules
 export const lessons: AcademyLesson[] = curriculum.lessons
 
