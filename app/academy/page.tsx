@@ -67,7 +67,7 @@ export default async function AcademyDashboard() {
               Build Your AI<br />Mortgage Business
             </h1>
             <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.5)', margin: 0, maxWidth: 420, lineHeight: 1.6 }}>
-              Six weeks. Three 30-minute lessons a week, plus the weekly class. No coding.
+              Six weeks. 20 core lessons of about 30 minutes each, plus optional Tinman lessons and bonus labs. Week 1 has five lessons. No coding.
             </p>
           </div>
 

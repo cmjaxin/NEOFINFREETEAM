@@ -57,6 +57,45 @@ function ExampleBox({ title, text }: { title: string; text: string }) {
   )
 }
 
+const SETUP_LINK = '/academy/week-1-foundation/build-your-ai-email-assistant#set-up-routine'
+
+// Turns web addresses and the name of the routine setup block into links.
+function Linked({ text, accent }: { text: string; accent: string }) {
+  return (
+    <>
+      {text.split(/(https:\/\/[^\s"')]*[^\s"').,]|"How to set up any routine")/g).map((part, i) =>
+        part.startsWith('https://') ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: accent }}>{part}</a>
+          : part === '"How to set up any routine"' ? <a key={i} href={SETUP_LINK} style={{ color: accent }}>{part}</a>
+          : part
+      )}
+    </>
+  )
+}
+
+function LessonSection({ section, accent }: { section: NonNullable<AcademyLesson['sections']>[number]; accent: string }) {
+  const body = { fontSize: 14.5, color: C.text, lineHeight: 1.75, whiteSpace: 'pre-line' as const, margin: 0 }
+  return (
+    <div id={section.anchor} style={{ border: `1px solid ${C.cardBorder}`, background: C.card, borderRadius: 14, padding: '20px 22px', margin: '0 0 32px', scrollMarginTop: 90 }}>
+      <h2 style={{ fontSize: 18, fontWeight: 800, color: C.white, margin: '0 0 12px' }}>{section.title}</h2>
+      <p style={body}><Linked text={section.text} accent={accent} /></p>
+      {section.table && (
+        <div style={{ overflowX: 'auto', margin: '14px 0' }}>
+          <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 13, color: C.text }}>
+            <tbody>
+              {section.table.map((row, r) => (
+                <tr key={r}>{row.map((cell, c) => (
+                  <td key={c} style={{ border: `1px solid ${C.cardBorder}`, padding: '8px 10px', verticalAlign: 'top', fontWeight: r === 0 ? 800 : 400 }}>{cell}</td>
+                ))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {section.after && <p style={body}><Linked text={section.after} accent={accent} /></p>}
+    </div>
+  )
+}
+
 function Bulleted({ text }: { text: string }) {
   const style = { fontSize: 15, color: C.text, lineHeight: 1.75, margin: 0 }
   const groups: { bullet: boolean; lines: string[] }[] = []
@@ -362,7 +401,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                             color: done ? 'rgba(255,255,255,0.3)' : C.text,
                             textDecoration: done ? 'line-through' : 'none',
                             transition: 'color 0.2s',
-                          }}>{step}</p>
+                          }}><Linked text={step} accent={accent} /></p>
                         </div>
                       </div>
                       {imgs.length > 0 && (
@@ -394,6 +433,8 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {lesson.id === 'W1D1' && (
               <a href="/academy/neo-starter-file.md" download style={{ display: 'inline-block', marginBottom: 24, color: accent, fontWeight: 800, fontSize: 14 }}>⬇ Download the NEO starter file</a>
             )}
+
+            {lesson.sections?.filter(s => s.place === 'steps').map(s => <LessonSection key={s.anchor} section={s} accent={accent} />)}
 
             {lesson.id === 'SETUP' && <PluginList accent={accent} />}
 
@@ -483,6 +524,8 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                 ))}
               </div>
             </div>
+
+            {lesson.sections?.filter(s => s.place === 'checklist').map(s => <LessonSection key={s.anchor} section={s} accent={accent} />)}
 
             {/* Nav buttons */}
             <div style={{ display: 'flex', gap: 12 }}>
