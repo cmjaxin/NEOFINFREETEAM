@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import type { AcademyLesson, AcademyModule } from '@/lib/academy'
 import Link from 'next/link'
+import HelpChat from './HelpChat'
 
 const C = {
   navy: '#0A2540', cyan: '#5BCBF5', border: 'rgba(255,255,255,0.08)',
@@ -429,6 +430,9 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
           </div>
         </div>
       </div>
+
+      <HelpChat key={lesson.id} lessonId={lesson.id} lessonTitle={lesson.title} />
+      <div style={{ height: 70, flexShrink: 0 }} />
     </div>
   )
 }
