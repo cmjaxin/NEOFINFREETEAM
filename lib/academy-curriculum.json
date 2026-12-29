@@ -786,8 +786,8 @@
       "estimated_minutes": 30,
       "required": true,
       "module_slug": "week-4-daily-rhythm",
-      "objective": "Get a morning briefing with your priorities, meetings and promises coming due.",
-      "concept": "Your morning brief answers one question: what do I need to do first today? It pulls from your calendar, inbox and commitment tracker. If a source isn't available, the brief says so — it never makes up information or pretends data is there when it isn't.",
+      "objective": "Get a morning briefing with your priorities, meetings, promises coming due and BNTouch tasks that are missed or due today.",
+      "concept": "Your morning brief answers one question: what do I need to do first today? It reads your calendar, inbox, commitment tracker and BNTouch tasks. BNTouch is look only. If a source isn't available, the brief says so.",
       "why": "Starting every day without a priority list means you spend the first 30 minutes figuring out where to begin. An AI-built morning brief eliminates that — and makes sure nothing slips through because you forgot to check somewhere.",
       "steps": [
         "Open Dot and start a new conversation. Paste today's calendar events, any urgent emails and your commitment tracker.",
@@ -795,11 +795,13 @@
         "Once the manual test looks right, go to ChatGPT > Scheduled > New task. Paste the 'Scheduled Morning Brief' prompt (the second prompt card below), not the manual one. Set weekdays at 7:30 AM, delivered in ChatGPT.",
         "Review the first scheduled run. If a source wasn't available, the brief should say 'Unavailable' — not show zeros or invented data. That's the right behavior.",
         "Write down this task in your Task Register: what it does, where it gets its data, when it runs, and how to stop it.",
-        "Make sure your email assistant and morning brief are not doing the same work twice. The brief summarizes; the email assistant drafts."
+        "Make sure your email assistant and morning brief are not doing the same work twice. The brief summarizes; the email assistant drafts.",
+        "BNTouch: ask Dot to open www.bntouchmortgage.net in its Cloud Browser. When it reaches the login screen, click 'Take over', sign in with your own BNTouch login, then click 'Return control'. Never paste your password or code into chat. Signing in on your own browser tab does not sign Dot in.",
+        "Ask Dot to check your BNTouch tasks and list missed ones and ones due today. Confirm it shows your name, then check two tasks against BNTouch. Your sign-in can expire overnight; if the brief says BNTouch is unavailable, sign in again and ask Dot to rerun the check."
       ],
-      "prompt_template": "Create my morning brief for today. Use only the sources I provide here: calendar events, inbox summary and commitment tracker. For anything you can't see, say 'Unavailable'. Do not make up data.\n\nGive me:\n1. My top 3 priorities, why each matters and the next action\n2. Today's meetings and what I need to know\n3. Anything overdue or stalled\n4. Commitments coming due\n\nKeep it under a 2-minute read. Draft only. Don't send or change anything.",
+      "prompt_template": "Create my morning brief for today. Use only the sources I provide here: calendar events, inbox summary commitment tracker and my BNTouch tasks. For anything you can't see, say 'Unavailable'. Do not make up data.\n\nGive me:\n1. My top 3 priorities, why each matters and the next action\n2. Today's meetings and what I need to know\n3. Anything overdue or stalled\n4. Commitments coming due\n5. BNTouch tasks: missed and due today\n\nKeep it under a 2-minute read. Draft only. Don't send or change anything.\n\nBNTouch (look only, in your Cloud Browser): first confirm it is signed in as me. If it shows anyone else, stop. List my own tasks as MISSED (overdue, oldest first) and DUE TODAY, with contact name, task and due date. Never create, edit, complete, reassign or delete anything, and never click or change Safe Mode. If it is logged out or blocked, write 'BNTouch: Unavailable, sign in to refresh' and finish the rest of the brief.",
       "exercise": "Run it on your real calendar and tracker and check two priorities against the source.",
-      "safety": "Open Activity/Scheduled and inspect pending approvals. If access fails, stop the scheduled run and use the approved input manually.",
+      "safety": "Open Activity/Scheduled and inspect pending approvals. If access fails, stop the scheduled run and use the approved input manually. BNTouch is look only: Dot never changes anything there.",
       "checklist": [
         {
           "key": "brief_reviewed",
@@ -815,9 +817,14 @@
           "key": "no_duplication",
           "label": "Email assistant and morning brief not doing the same job",
           "required": true
+        },
+        {
+          "key": "bntouch_tasks_checked",
+          "label": "BNTouch tasks in the brief show my account, and two were checked against BNTouch",
+          "required": true
         }
       ],
-      "troubleshooting": "Open Activity/Scheduled and inspect pending approvals. If access fails, stop the scheduled run and use the approved input manually.",
+      "troubleshooting": "BNTouch says unavailable? Sign in again through 'Take over'. If Cloud Browser is turned off or blocked, ask your admin and check your BNTouch tasks yourself.",
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
@@ -836,10 +843,10 @@
       "extra_prompts": [
         {
           "title": "Scheduled Morning Brief",
-          "text": "Create my weekday morning brief for today ([my time zone]). Read ONLY from my connected sources:\n1. Outlook Calendar: today's meetings, times and attendees.\n2. Outlook Email: unread or urgent messages from the last 24 hours.\n3. Google Drive: my commitment tracker sheet. Say when it was last updated.\n\nGive me: (1) top 3 priorities with why and next action, (2) today's meetings, (3) overdue or stalled items, (4) commitments due. Keep it under a 2-minute read. Write 'Unavailable' for anything you cannot read. Never invent data. Draft only: no sends or changes."
+          "text": "Create my weekday morning brief for today ([my time zone]). Read ONLY from my connected sources:\n1. Outlook Calendar: today's meetings, times and attendees.\n2. Outlook Email: unread or urgent messages from the last 24 hours.\n3. Google Drive: my commitment tracker sheet. Say when it was last updated.\n4. BNTouch tasks (see below).\n\nGive me: (1) top 3 priorities with why and next action, (2) today's meetings, (3) overdue or stalled items, (4) commitments due, (5) BNTouch tasks missed and due today. Keep it under a 2-minute read. Write 'Unavailable' for anything you cannot read. Never invent data. Draft only: no sends or changes.\n\nBNTouch (look only, in your Cloud Browser): first confirm it is signed in as me. If it shows anyone else, stop. List my own tasks as MISSED (overdue, oldest first) and DUE TODAY, with contact name, task and due date. Never create, edit, complete, reassign or delete anything, and never click or change Safe Mode. If it is logged out or blocked, write 'BNTouch: Unavailable, sign in to refresh' and finish the rest of the brief."
         }
       ],
-      "done_when": "Done when the brief is right on two checked items and is scheduled or saved for manual use."
+      "done_when": "Done when the brief is right on two checked items, including your BNTouch tasks, and is scheduled or saved for manual use."
     },
     {
       "id": "W2D7",
