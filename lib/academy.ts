@@ -66,6 +66,7 @@ export interface AcademyLesson {
   step_image_alts?: Record<string, string>
   step_blocks?: Record<string, StepBlock[]>
   example_output?: { title: string; text: string }
+  lead_prompt?: { title: string; text: string }
   sections?: { anchor: string; place: 'steps' | 'checklist'; title: string; text: string; table?: string[][]; after?: string }[]
   prerequisites: string[]
   video_url: string | null

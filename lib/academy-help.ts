@@ -43,6 +43,7 @@ function lessonText(l: AcademyLesson): string {
       b.type === 'image' || b.type === 'example' || b.type === 'plugins' ? '' : `STEP ${Number(i) + 1} ALSO: ${b.text}`)),
     (l.id === 'SETUP' || l.id === 'T06') && `PLUGINS (in the 'Plugins: links and how to install' dropdown):\n${PLUGIN_HOWTO.join('\n')}\n${[...PLUGINS, TINMAN_PLUGIN].map(p => `- ${p.name}: ${p.url}`).join('\n')}`,
     ...(l.sections ?? []).map(s => [s.title.toUpperCase(), s.text, ...(s.table ?? []).map(r => r.join(' | ')), s.after ?? ''].join('\n')),
+    l.lead_prompt && `PROMPT "${l.lead_prompt.title}": ${l.lead_prompt.text}`,
     l.exercise && `PRACTICE: ${l.exercise}`,
     l.safety && `SAFETY NOTE: ${l.safety}`,
     `CHECKLIST:\n${l.checklist.map(c => `- ${c.label}`).join('\n')}`,

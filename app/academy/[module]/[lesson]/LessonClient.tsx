@@ -438,6 +438,8 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
 
             {lesson.id === 'SETUP' && <PluginList accent={accent} />}
 
+            {lesson.lead_prompt && <StepExtra block={{ type: 'prompt', ...lesson.lead_prompt }} accent={accent} />}
+
             {/* Prompt block */}
             {lesson.prompt_template && (
               <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
