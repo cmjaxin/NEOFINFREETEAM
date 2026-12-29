@@ -28,12 +28,13 @@ export interface AcademyLesson {
   step_images?: Record<string, string[]>
   prompt_template: string
   prompt_label?: string
-  extra_prompts?: { title: string; text: string }[]
+  extra_prompts?: { title: string; text: string; optional?: boolean }[]
   expected_files: string[]
   exercise: string
   safety: string
   checklist: ChecklistItem[]
   troubleshooting: string
+  done_when?: string
   prerequisites: string[]
   video_url: string | null
   video_brief: string

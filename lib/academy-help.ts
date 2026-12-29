@@ -34,6 +34,7 @@ function lessonText(l: AcademyLesson): string {
   const parts = [
     `TITLE: ${l.title}`,
     `GOAL: ${l.objective}`,
+    l.done_when,
     `IDEA: ${l.concept}`,
     `STEPS:\n${l.steps.map((s, i) => `Step ${i + 1}: ${s}`).join('\n')}`,
     l.prompt_template && `PROMPT (under the heading "${l.prompt_label ?? 'Paste into Dot'}"):\n${l.prompt_template}`,

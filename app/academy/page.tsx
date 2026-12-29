@@ -9,9 +9,13 @@ const C = {
 }
 
 const WEEK_THEME = [
+  { accent: '#5BCBF5', bg: 'linear-gradient(135deg,#0A2540 0%,#0F3460 100%)', badge: 'Setup', icon: '🔑' },
   { accent: '#5BCBF5', bg: 'linear-gradient(135deg,#0A2540 0%,#0F3460 100%)', badge: 'Week 1', icon: '🤖' },
-  { accent: '#818CF8', bg: 'linear-gradient(135deg,#1E1B4B 0%,#312E81 100%)', badge: 'Week 2', icon: '📈' },
-  { accent: '#34D399', bg: 'linear-gradient(135deg,#064E3B 0%,#065F46 100%)', badge: 'Week 3', icon: '🚀' },
+  { accent: '#818CF8', bg: 'linear-gradient(135deg,#1E1B4B 0%,#312E81 100%)', badge: 'Week 2', icon: '📥' },
+  { accent: '#34D399', bg: 'linear-gradient(135deg,#064E3B 0%,#065F46 100%)', badge: 'Week 3', icon: '📈' },
+  { accent: '#5BCBF5', bg: 'linear-gradient(135deg,#0A2540 0%,#0F3460 100%)', badge: 'Week 4', icon: '☀️' },
+  { accent: '#818CF8', bg: 'linear-gradient(135deg,#1E1B4B 0%,#312E81 100%)', badge: 'Week 5', icon: '🤝' },
+  { accent: '#34D399', bg: 'linear-gradient(135deg,#064E3B 0%,#065F46 100%)', badge: 'Week 6', icon: '🚀' },
   { accent: '#FBBF24', bg: 'linear-gradient(135deg,#451A03 0%,#78350F 100%)', badge: 'Bonus', icon: '⭐' },
 ]
 
@@ -47,7 +51,7 @@ export default async function AcademyDashboard() {
           <div style={{ width: 32, height: 32, borderRadius: 10, background: C.cyan, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 16, color: C.navy }}>N</div>
           <div>
             <div style={{ fontSize: 13, fontWeight: 800, color: C.white, letterSpacing: '-0.01em' }}>NEO FinFree AI Academy</div>
-            <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>15-Day Accelerator</div>
+            <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>6-Week Program</div>
           </div>
         </div>
 
@@ -62,7 +66,7 @@ export default async function AcademyDashboard() {
               Build Your AI<br />Mortgage Business
             </h1>
             <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.5)', margin: 0, maxWidth: 420, lineHeight: 1.6 }}>
-              Three weeks. No coding. A complete AI employee that handles your inbox, finds opportunities, and grows your pipeline.
+              Six weeks. Three 30-minute lessons a week, plus the weekly class. No coding.
             </p>
           </div>
 
@@ -72,7 +76,7 @@ export default async function AcademyDashboard() {
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 14 }}>
               <span style={{ fontSize: 44, fontWeight: 900, color: C.white, lineHeight: 1 }}>{doneCount}</span>
               <span style={{ fontSize: 20, color: 'rgba(255,255,255,0.3)', fontWeight: 600 }}>/ {requiredLessons.length}</span>
-              <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', marginLeft: 4 }}>days</span>
+              <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', marginLeft: 4 }}>lessons</span>
             </div>
             <div style={{ height: 6, background: 'rgba(255,255,255,0.08)', borderRadius: 99, overflow: 'hidden', marginBottom: 10 }}>
               <div style={{ height: '100%', background: C.cyan, width: `${pct}%`, borderRadius: 99, transition: 'width 0.6s ease' }} />

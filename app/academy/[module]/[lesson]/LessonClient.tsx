@@ -13,10 +13,14 @@ const C = {
 }
 
 const WEEK_ACCENT: Record<number, string> = {
+  0: '#5BCBF5',
   1: '#5BCBF5',
   2: '#818CF8',
   3: '#34D399',
-  4: '#FBBF24',
+  4: '#5BCBF5',
+  5: '#818CF8',
+  6: '#34D399',
+  7: '#FBBF24',
 }
 
 function CopyButton({ text }: { text: string }) {
@@ -114,7 +118,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             <span style={{ fontSize: 12, color: C.white, fontWeight: 600 }}>{lesson.title}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>Day {stepNumber} of {totalSteps}</span>
+            <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>Lesson {stepNumber} of {totalSteps}</span>
             <button
               onClick={() => setSidebarOpen(o => !o)}
               style={{ background: 'rgba(255,255,255,0.06)', border: `1px solid ${C.border}`, color: 'rgba(255,255,255,0.6)', borderRadius: 7, padding: '5px 12px', fontSize: 11, cursor: 'pointer', fontWeight: 600 }}
@@ -205,7 +209,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {/* Day badge + title */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
               <div style={{ background: accent, color: C.navy, fontSize: 10, fontWeight: 900, padding: '4px 12px', borderRadius: 20, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                Day {lesson.position}
+                {lesson.module === 0 ? 'Setup' : lesson.module === 7 ? `Lab ${lesson.position}` : `Week ${lesson.module} · Lesson ${lesson.position}`}
               </div>
               {!lesson.required && (
                 <div style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.4)', fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 20 }}>Bonus</div>
@@ -223,6 +227,16 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               <div style={{ fontSize: 10, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>What You'll Accomplish</div>
               <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>{lesson.objective}</p>
             </div>
+
+            {lesson.done_when && (
+              <div style={{ background: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.3)', borderRadius: 10, padding: '14px 18px', marginBottom: 32, fontSize: 14.5, fontWeight: 700, color: C.text, lineHeight: 1.6 }}>
+                ✓ {lesson.done_when}
+              </div>
+            )}
+
+            {lesson.video_url && (
+              <video src={lesson.video_url} controls preload="metadata" style={{ width: '100%', borderRadius: 12, marginBottom: 32 }} />
+            )}
 
             {/* Why it matters */}
             <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12, padding: '18px 20px', marginBottom: 32 }}>
@@ -300,6 +314,10 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               </div>
             </div>
 
+            {lesson.id === 'W1D1' && (
+              <a href="/academy/neo-starter-file.md" download style={{ display: 'inline-block', marginBottom: 24, color: accent, fontWeight: 800, fontSize: 14 }}>⬇ Download the NEO starter file</a>
+            )}
+
             {/* Prompt block */}
             {lesson.prompt_template && (
               <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
@@ -320,8 +338,9 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               </div>
             )}
 
-            {lesson.extra_prompts?.map(p => (
-              <div key={p.title} style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
+            {lesson.extra_prompts?.map(p => {
+              const card = (
+              <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
                 <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{p.title}</div>
                 <div style={{ padding: 20, fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC', lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                   {p.text}
@@ -330,12 +349,19 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                   <CopyButton text={p.text} />
                 </div>
               </div>
-            ))}
+              )
+              return p.optional ? (
+                <details key={p.title} style={{ marginBottom: 24 }}>
+                  <summary style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', cursor: 'pointer', marginBottom: 12 }}>Optional: {p.title}</summary>
+                  {card}
+                </details>
+              ) : <div key={p.title}>{card}</div>
+            })}
 
             {/* Exercise */}
             {lesson.exercise && (
               <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12, padding: '18px 20px', marginBottom: 28 }}>
-                <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Practice</div>
+                <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Your Task</div>
                 <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65, whiteSpace: 'pre-line' }}>{lesson.exercise}</p>
               </div>
             )}

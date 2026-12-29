@@ -47,7 +47,7 @@ export default async function OverviewPage() {
               <div key={mod.slug}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                   <div style={{ fontSize: 10, fontWeight: 800, color: C.cyan, background: C.navy, padding: '3px 10px', borderRadius: 20, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                    Module {mod.position}
+                    {mod.position === 0 ? 'Start' : mod.position === 7 ? 'Bonus' : `Week ${mod.position}`}
                   </div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: C.navy }}>{mod.title}</div>
                   <div style={{ marginLeft: 'auto', fontSize: 11, color: C.muted }}>{mDone}/{mLessons.length}</div>

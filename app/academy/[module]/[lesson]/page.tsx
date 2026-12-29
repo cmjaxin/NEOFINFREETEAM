@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { getLesson, getModule, getPrevNext, getLessonsForModule, lessons } from '@/lib/academy'
 import LessonClient from './LessonClient'
@@ -8,7 +8,12 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
 
   const lesson = getLesson(moduleSlug, lessonSlug)
   const mod = getModule(moduleSlug)
-  if (!lesson || !mod) notFound()
+  if (!lesson || !mod) {
+    // Old links from before lessons moved weeks
+    const moved = lessons.find(l => l.slug === lessonSlug)
+    if (moved) redirect(`/academy/${moved.module_slug}/${moved.slug}`)
+    notFound()
+  }
 
   const { prev, next } = getPrevNext(lesson)
   const moduleLessons = getLessonsForModule(moduleSlug)

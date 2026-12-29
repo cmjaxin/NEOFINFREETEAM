@@ -23,11 +23,12 @@ export default async function AdminPage() {
 
   const { data: progressSummary } = await supabase
     .from('academy_progress')
-    .select('user_id, status')
+    .select('user_id, lesson_id, status')
 
   const completedByUser: Record<string, number> = {}
+  const requiredIds = new Set(lessons.filter(l => l.required).map(l => l.id))
   for (const row of progressSummary ?? []) {
-    if (row.status === 'completed') {
+    if (row.status === 'completed' && requiredIds.has(row.lesson_id)) {
       completedByUser[row.user_id] = (completedByUser[row.user_id] ?? 0) + 1
     }
   }
