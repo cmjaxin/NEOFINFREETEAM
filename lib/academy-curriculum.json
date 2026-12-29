@@ -105,6 +105,9 @@
           "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step03-03.png",
           "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step03-04.png"
         ],
+        "3": [
+          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step04-01.png"
+        ],
         "4": [
           "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step05-01.png",
           "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step05-02.png",
@@ -175,6 +178,9 @@
       "video_brief": "",
       "expected_files": [],
       "step_images": {
+        "0": [
+          "/academy/screenshots/train-ai-on-your-business-voice-and-directives-step01-01.png"
+        ],
         "1": [
           "/academy/screenshots/train-ai-on-your-business-voice-and-directives-step02-01.png"
         ],
@@ -493,6 +499,10 @@
         ],
         "2": [
           "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step03-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step05-01.png",
+          "/academy/screenshots/january-pipeline-and-daily-ai-follow-up-step05-02.png"
         ]
       },
       "extra_prompts": [
@@ -839,6 +849,9 @@
         "2": [
           "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step03-01.png"
         ],
+        "4": [
+          "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step05-01.png"
+        ],
         "5": [
           "/academy/screenshots/pipeline-meeting-follow-through-and-crm-tasks-step06-01.png"
         ]
@@ -916,6 +929,9 @@
           "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step03-02.png",
           "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step03-03.png"
         ],
+        "3": [
+          "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step04-01.png"
+        ],
         "5": [
           "/academy/screenshots/build-skills-schedule-and-secure-your-automations-step06-01.png"
         ]
@@ -981,6 +997,10 @@
       "video_brief": "",
       "expected_files": [],
       "step_images": {
+        "0": [
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step01-01.png",
+          "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step01-02.png"
+        ],
         "2": [
           "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step03-01.png",
           "/academy/screenshots/graduate-your-90-day-ai-business-operating-system-step03-02.png"
@@ -1046,6 +1066,10 @@
       "video_brief": "",
       "expected_files": [],
       "step_images": {
+        "0": [
+          "/academy/screenshots/voice-and-business-profile-deep-dive-step01-01.png",
+          "/academy/screenshots/voice-and-business-profile-deep-dive-step01-02.png"
+        ],
         "1": [
           "/academy/screenshots/voice-and-business-profile-deep-dive-step02-01.png",
           "/academy/screenshots/voice-and-business-profile-deep-dive-step02-02.png"
@@ -1458,6 +1482,8 @@
       "expected_files": [],
       "step_images": {
         "0": [
+          "/academy/screenshots/advanced-integrations-and-automation-reliability-step01-01.png",
+          "/academy/screenshots/advanced-integrations-and-automation-reliability-step01-02.png",
           "/academy/screenshots/advanced-integrations-and-automation-reliability-step01-03.png"
         ],
         "1": [
@@ -1513,6 +1539,9 @@
       "video_brief": "",
       "expected_files": [],
       "step_images": {
+        "0": [
+          "/academy/screenshots/build-your-mortgage-business-playbook-step01-01.png"
+        ],
         "1": [
           "/academy/screenshots/build-your-mortgage-business-playbook-step02-01.png"
         ],
@@ -1572,8 +1601,14 @@
       "video_brief": "",
       "expected_files": [],
       "step_images": {
+        "0": [
+          "/academy/screenshots/organize-your-ai-resource-library-step01-01.png"
+        ],
         "1": [
           "/academy/screenshots/organize-your-ai-resource-library-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/organize-your-ai-resource-library-step03-01.png"
         ],
         "3": [
           "/academy/screenshots/organize-your-ai-resource-library-step04-01.png"
@@ -1841,6 +1876,9 @@
       "step_images": {
         "0": [
           "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step02-01.png"
         ],
         "2": [
           "/academy/screenshots/build-your-ai-mortgage-pipeline-dashboard-step03-01.png"
