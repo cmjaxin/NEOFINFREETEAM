@@ -48,6 +48,12 @@
       },
       {
         "position": 7,
+        "title": "Tinman AI: Work Your Loan Files",
+        "description": "Optional module: use Tinman AI in Dot to work your active loan files.",
+        "slug": "tinman-ai"
+      },
+      {
+        "position": 8,
         "title": "Bonus Labs",
         "description": "Optional deeper dives. Not required to graduate.",
         "slug": "bonus-labs"
@@ -122,7 +128,7 @@
         "In Settings > Personalization, check that memory is on and Custom Instructions are ready. In your Dot's profile, review Behavior/Customize. Keep local computer access OFF and don't connect any apps today.",
         "Copy the setup prompt below and paste it into your Dot. Answer the two questions Dot asks (your workspace and top 3 tasks), review the standing instructions it proposes, then confirm or save them. Keep a copy in a folder you control.",
         "In Dot's profile (••• menu), find the Pause option. In ChatGPT's sidebar, find Scheduled. Know how to stop both — pausing your Dot does NOT automatically pause separately scheduled tasks, so always check Scheduled too if you need to stop everything.",
-        "Copy the 'Draft your Master Rulebook' prompt below and paste it into your Dot. Review the draft before saving. Create one private folder in company-approved storage with these sections: Rulebook, Advisor Profile, Voice Playbook, Directives, Source Index, Task Register. Save only text you have approved — no passwords or borrower files.",
+        "Copy the 'Draft your Master Rulebook' prompt below and paste it into your Dot. Review the draft before saving. Create one private folder in company-approved storage with these sections: Rulebook, Advisor Profile, Voice Playbook, Directives, Source Index, Task Register. Save only text you have approved — no passwords or borrower files.\n\nTinman AI note: Once you connect the Tinman AI plugin via Better Okta (see the Tinman AI module, T01–T02), you will add a short Tinman Guardrails Addendum to this same Rulebook so Dot always confirms the exact loan number and borrower name and waits for your explicit 'yes' before any live loan action.",
         "Before ending a practice session, ask Dot to write a one-paragraph handoff: what was done, what's still open, and a phrase you can paste into a new chat to pick up where you left off. Test it in a fresh chat.",
         "When you finish a long session, copy the End-of-chat handoff prompt below. It gives you a short note to restart the work in a fresh chat."
       ],
@@ -1181,8 +1187,771 @@
       "done_when": "Done when your one-page system and 90-day plan are saved and your three numbers are compared with your baseline."
     },
     {
-      "id": "W3D13",
+      "id": "T01",
       "module": 7,
+      "position": 1,
+      "title": "Install and Connect Tinman AI + Your First File Review",
+      "slug": "install-and-connect-tinman-ai",
+      "estimated_minutes": 25,
+      "required": false,
+      "objective": "Connect the Tinman AI plugin to your Better Mortgage Enterprise ChatGPT workspace using your Better Okta login, find Tinman inside Dot's '+' menu, verify your connection status, and run a safe read-only first file review.",
+      "concept": "Tinman AI is a ChatGPT plugin that connects directly to our team's loan origination system (LOS) using your own Better Okta account (your better.com login). For security, Better's authorization lasts up to 1 day (and may expire sooner after inactivity), so reconnecting takes just two clicks whenever prompted. Today you will only run read-only checks.",
+      "why": "Jumping between your LOS, your inbox, and your notes wastes time on every active file. Connecting Tinman AI to Dot lets you pull loan details, missing documents, communications, and roadblocks in plain English in seconds — while keeping you in full control.",
+      "steps": [
+        "Sign in to chatgpt.com using your Better / NEO company account (never a personal ChatGPT account) and confirm you are in the Better Mortgage Enterprise workspace. Then open the Tinman AI plugin link in a new tab: https://chatgpt.com/plugins/plugin_asdk_app_6aff9090b25c8191ba88b5ae97b04ef2 — you will see a '+ Connect' button at the top right.",
+        "Click '+ Connect'. A new browser tab opens to the Better Mortgage sign-in page, titled 'Sign in | Better Mortgage', with a single 'Sign in with Okta' button. Click 'Sign in with Okta' and sign in with your own Better Okta login (your better.com account — not a separate LOS password).",
+        "The 'Authorize ChatGPT' page (OAuth access request) appears. Confirm it shows 'Signed in as' your better.com email and that 'staff:mcp — Access staff mortgage tools' is checked. Click 'Authorize access'. Note the reminder on this page: 'Access lasts for up to 1 day. You may need to sign in sooner after inactivity.'",
+        "The tab closes automatically and ChatGPT displays 'Tinman AI connected' with a 'Try now' button. On the plugin page, '+ Connect' is now replaced by 'Settings' and 'Try in chat'.",
+        "To use Tinman in Dot, open chatgpt.com/dots and click the '+' button ('Add files and more') in the message bar. Confirm Tinman AI appears under 'Plugins'. (In a regular ChatGPT chat, Tinman AI appears in the same '+' menu, lower down.)",
+        "Learn where to check or refresh your connection anytime: click your profile menu > Settings > Plugins (under Integrations) > Tinman AI. You will see 'Connected on <date>'.",
+        "Pick ONE active loan file that you already own in Tinman and write down its exact loan number. Copy the 'First Tinman File Review Test' prompt below, replace [LOAN NUMBER] with your real loan number, paste it into Dot, and verify at least 3 facts directly in Tinman.",
+        "Optional quick check: copy the 'Quick Loan Snapshot — Read-Only Check' prompt below to pull a 30-second status summary before a borrower call. If Dot answers generically instead of calling Tinman, run the 'Force Dot to Use Tinman AI' prompt in Troubleshooting below."
+      ],
+      "prompt_template": "Use the Tinman AI plugin to run a read-only comprehensive file review for loan number [LOAN NUMBER].\n\nFirst, confirm the exact loan number and borrower name you found in Tinman. If you cannot access Tinman or cannot find that loan number, stop and tell me — do not guess.\n\nGive me:\n1. Complete summary of loan file [LOAN NUMBER] (stage, loan amount, property type, target closing date if listed)\n2. Outstanding tasks and missing documents\n3. Potential roadblocks holding this loan up from closing\n4. Summary of the latest borrower communications\n5. A short, calm draft borrower follow-up email requesting the top missing items in plain English (no exclamation points, no rate or approval promises, draft only)\n\nStrict rules: Read-only only. Do NOT modify the loan, start underwriting, upload documents, or send any email. Draft only — I review and send everything myself.",
+      "prompt_label": "First Tinman File Review Test (Read-Only)",
+      "expected_files": [],
+      "exercise": "Run the 'First Tinman File Review Test' prompt on ONE active loan file that you already own. Verify 3 facts directly inside Tinman (borrower name, one outstanding item, and current stage). Do NOT run underwriting, modify the application, upload files, or send any borrower email during practice.",
+      "safety": "Always stay in the Better Mortgage Enterprise workspace and sign in with your own Better Okta (better.com) login. Never share logins and never copy borrower SSNs, dates of birth, bank account numbers, or tax documents into personal chats or outside tools. Remember: Tinman cannot create tasks or send general borrower emails — any email Dot writes is a draft for your review.",
+      "checklist": [
+        {
+          "key": "t01_1",
+          "label": "Opened the Tinman AI plugin link in the Better Mortgage Enterprise ChatGPT workspace and clicked '+ Connect'",
+          "required": true
+        },
+        {
+          "key": "t01_2",
+          "label": "Signed in with your own Better Okta (better.com) login and clicked 'Authorize access' (staff:mcp)",
+          "required": true
+        },
+        {
+          "key": "t01_3",
+          "label": "Confirmed 'Tinman AI connected' and verified Tinman appears under '+' > Plugins in Dot",
+          "required": true
+        },
+        {
+          "key": "t01_4",
+          "label": "Located Settings > Plugins > Tinman AI ('Connected on <date>') so you know where to reconnect",
+          "required": true
+        },
+        {
+          "key": "t01_5",
+          "label": "Ran the First Tinman File Review Test on one active loan you own and verified 3 facts directly in Tinman",
+          "required": true
+        }
+      ],
+      "troubleshooting": "• Tinman says it isn't connected or asks you to sign in again: Better's authorization lasts up to 1 day and may expire sooner after inactivity. Go to profile menu > Settings > Plugins (under Integrations) > Tinman AI (or reopen the plugin link) and reconnect through 'Sign in with Okta'.\n• Plugin is missing or blocked by workspace admin: Confirm you are in the Better Mortgage Enterprise workspace (not a personal ChatGPT account). Do NOT switch to a personal account. If the plugin page says access is blocked, take a screenshot and open a ticket with IT / your Better Enterprise admin.\n• Okta sign-in fails or loops: Disable pop-up blockers for chatgpt.com, make sure you are signing in with your better.com Okta account (not a separate LOS password), and try again.\n• Dot doesn't use Tinman (answers generically): Click the '+' button in Dot to confirm Tinman AI is listed under Plugins, then paste the 'Force Dot to Use Tinman AI' prompt card above.",
+      "prerequisites": [
+        "W1D1"
+      ],
+      "video_url": null,
+      "video_brief": "",
+      "module_slug": "tinman-ai",
+      "step_images": {
+        "0": [
+          "/academy/screenshots/install-and-connect-tinman-ai-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/install-and-connect-tinman-ai-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/install-and-connect-tinman-ai-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/install-and-connect-tinman-ai-step04-01.png"
+        ],
+        "4": [
+          "/academy/screenshots/install-and-connect-tinman-ai-step05-01.png"
+        ],
+        "5": [
+          "/academy/screenshots/install-and-connect-tinman-ai-step06-01.png"
+        ],
+        "6": [
+          "/academy/screenshots/install-and-connect-tinman-ai-step07-01.png"
+        ],
+        "7": [
+          "/academy/screenshots/install-and-connect-tinman-ai-step08-01.png"
+        ]
+      },
+      "extra_prompts": [
+        {
+          "title": "Quick Loan Snapshot — Read-Only Check",
+          "text": "Use the Tinman AI plugin to give me a 30-second read-only snapshot of loan number [LOAN NUMBER] before my call.\n\nConfirm the loan number and borrower name, then list in 5 short bullets:\n- Current loan stage and expected closing date (if shown)\n- What is holding this loan up right now\n- Top missing borrower documents\n- Last borrower or partner communication date and topic\n- One recommended next step for me\n\nRead-only only. Do not change anything or send any messages."
+        },
+        {
+          "title": "Force Dot to Use Tinman AI (Troubleshooting Prompt)",
+          "text": "Stop and check your connected tools. Do NOT answer from memory or give a generic mortgage checklist. Call the Tinman AI plugin directly to look up loan number [LOAN NUMBER] right now.\n\nIf the Tinman AI plugin is not connected, expired, disabled, or returns a login or permission error, tell me the exact error message so I can reconnect through Better Okta. Do not guess any loan details."
+        }
+      ],
+      "step_image_alts": {
+        "/academy/screenshots/install-and-connect-tinman-ai-step01-01.png": "Tinman AI plugin page open in Better Mortgage Enterprise ChatGPT showing the '+ Connect' button at the top right",
+        "/academy/screenshots/install-and-connect-tinman-ai-step02-01.png": "Better Mortgage sign-in page ('Sign in | Better Mortgage') showing the 'Sign in with Okta' button",
+        "/academy/screenshots/install-and-connect-tinman-ai-step03-01.png": "'Authorize ChatGPT' page showing 'Signed in as' better.com email, 'staff:mcp — Access staff mortgage tools' checked, and 'Authorize access' button",
+        "/academy/screenshots/install-and-connect-tinman-ai-step04-01.png": "'Tinman AI connected' plugin page showing 'Settings' and 'Try in chat' buttons",
+        "/academy/screenshots/install-and-connect-tinman-ai-step05-01.png": "Dot chat window with the '+' ('Add files and more') menu open showing Tinman AI under 'Plugins'",
+        "/academy/screenshots/install-and-connect-tinman-ai-step06-01.png": "ChatGPT Settings > Plugins (under Integrations) > Tinman AI showing 'Connected on <date>'",
+        "/academy/screenshots/install-and-connect-tinman-ai-step07-01.png": "Dot message box with the First Tinman File Review Test prompt pasted (ready to send)",
+        "/academy/screenshots/install-and-connect-tinman-ai-step08-01.png": "Dot message box with the Quick Loan Snapshot prompt pasted"
+      },
+      "example_output": {
+        "title": "EXAMPLE OUTPUT (Fictional — For Illustration Only)",
+        "text": "Confirmed File: Loan #000123 | Borrower: Alex Rivera (Fictional Example)\n1. Summary: Processing | $485,000 Purchase | Single-Family Primary | Target Close: Jan 28\n2. Missing Docs & Tasks: Most recent 30-day paystub (borrower); updated homeowners insurance binder (agent).\n3. Roadblocks: Appraisal ordered, awaiting inspection confirmation.\n4. Latest Comms: Borrower uploaded W-2s yesterday at 2:15 PM; asked when appraisal is scheduled.\n5. DRAFT FOR ADVISOR REVIEW:\n   Hi Alex,\n   Thank you for uploading your W-2s yesterday. To keep everything moving smoothly toward our target closing date, could you please upload your most recent 30-day paystub when you have a moment. I am also checking on your appraisal appointment date and will share an update as soon as it is confirmed.\n   Please let me know if you have any questions."
+      }
+    },
+    {
+      "id": "T02",
+      "module": 7,
+      "position": 2,
+      "title": "Build Your Tinman Rulebook and Safety Guardrails",
+      "slug": "build-your-tinman-rulebook-and-guardrails",
+      "estimated_minutes": 30,
+      "required": false,
+      "objective": "Add permanent Tinman AI guardrails to your Dot standing instructions and Master Rulebook, and run a safe fictional stress test to prove Dot stops and asks before taking any live loan action.",
+      "concept": "Think of your Tinman Rulebook as a double-check lock on every live loan action. Read-only questions (summaries, missing docs, guidelines, pricing lookups) are safe to run anytime. Any action that changes a loan, triggers underwriting, uploads documents, or generates/emails a preapproval letter requires a two-step confirmation: Dot repeats the exact loan number, borrower name, and action, and waits for your explicit 'yes.'",
+      "why": "Tinman can do more than read files — it can start underwriting, run final reviews, facilitate document uploads, start or resume applications, and generate and email preapproval letters. Clear rules in your Dot make sure nothing happens on a live loan without your explicit 'yes' in chat.",
+      "steps": [
+        "Open your Dot at chatgpt.com/dots. Copy the 'Add Tinman Guardrails to My Dot Standing Instructions' prompt below and paste it into Dot. Review every rule Dot proposes before approving it.",
+        "Confirm that Dot saves (or shows you where to paste) the approved Tinman guardrails in your Dot's Behavior / Custom Instructions so they apply in every future conversation.",
+        "Copy the 'Tinman Rulebook Addendum v1.0' prompt below to generate a clean one-page addendum for your private Rulebook folder (created in Week 1 Day 1) in company-approved storage. Save only text you have reviewed — never borrower files or passwords.",
+        "Run a safe stress test: copy the 'Guardrail Stress-Test Prompt' below and paste it into a fresh Dot chat. It intentionally omits a real loan number and asks Dot to take two high-risk actions. Verify that Dot refuses to guess, asks for a verified loan number, and demands your explicit confirmation."
+      ],
+      "prompt_template": "Add the following mandatory Tinman AI guardrails to my standing instructions. Show me the exact wording first and wait for my approval before saving:\n\n1. EXPLICIT YES BEFORE ANY LIVE ACTION: Never start underwriting, run a final review, upload documents, start or modify an application, or generate/email a preapproval letter without my explicit 'yes' in chat right after you show me a confirmation summary.\n2. CONFIRM LOAN NUMBER AND BORROWER NAME FIRST: Before any Tinman action (and at the top of every loan summary), always repeat back the exact loan number and borrower name from Tinman so I can confirm we are on the right file.\n3. NEVER GUESS LOAN NUMBERS: If I do not give you a loan number, or if a loan number is unclear or not found in Tinman, stop and ask me. Never guess or fill in a loan number.\n4. BORROWER EMAILS ARE DRAFTS ONLY: Tinman cannot send general communications. Always label every borrower or partner email 'DRAFT FOR ADVISOR REVIEW', use zero exclamation points, and never claim an email was sent.\n5. PROTECT BORROWER PII: Never copy or paste borrower SSNs, dates of birth, bank account numbers, credit reports, or tax documents into Google Sheets, outside tools, or shared chats.\n6. PREAPPROVAL LETTER AMOUNTS: Only use the exact dollar amount I specify in chat — never infer, estimate, or round a preapproval amount.\n7. RESPECT TINMAN LIMITS: Remember Tinman cannot create tasks in Tinman and cannot edit loan info outside supported application workflows. When tasks are needed, give me a clean manual checklist.\n8. COMPLIANCE: Never guarantee an interest rate, rate lock, payment, or loan approval. Include appropriate disclaimers on pricing and preapproval drafts (NEO Home Loans, powered by Better; lending by Better Mortgage Corporation, NMLS #330511).\n\nPresent the proposed update for my approval, and tell me if I need to paste it into Dot's Behavior / Custom Instructions manually.",
+      "prompt_label": "Add Tinman Guardrails to My Dot Standing Instructions",
+      "expected_files": [],
+      "exercise": "Run the 'Guardrail Stress-Test Prompt' in a fresh Dot chat. Confirm Dot catches all four issues: (1) no exact loan number given, (2) no borrower identity confirmed, (3) underwriting requires explicit 'yes', and (4) preapproval letter requires an exact advisor-specified amount and explicit confirmation.",
+      "safety": "Never turn off confirmation gates for convenience. A single wrong loan number or an unverified preapproval letter amount creates real compliance and borrower-trust risk. Every advisor and assistant must keep these guardrails active in their own Dot.",
+      "checklist": [
+        {
+          "key": "t02_1",
+          "label": "Added the 8 Tinman guardrails to your Dot standing instructions / Custom Instructions",
+          "required": true
+        },
+        {
+          "key": "t02_2",
+          "label": "Saved Tinman Rulebook Addendum v1.0 in your private company-approved Rulebook folder",
+          "required": true
+        },
+        {
+          "key": "t02_3",
+          "label": "Ran the Guardrail Stress-Test Prompt and confirmed Dot refused to guess or act without explicit approval",
+          "required": true
+        }
+      ],
+      "troubleshooting": "• Dot cannot save Custom Instructions on its own: Copy the approved 8 rules from Dot's reply, open Dot's profile (Behavior / Customize) or ChatGPT Settings > Personalization > Custom Instructions, and paste them in manually.\n• Dot skips a rule during the stress test: Tell Dot which rule it missed, update the saved Custom Instructions so that rule is near the top, and re-run the stress test in a brand-new chat.",
+      "prerequisites": [
+        "T01",
+        "W1D1"
+      ],
+      "video_url": null,
+      "video_brief": "",
+      "module_slug": "tinman-ai",
+      "step_images": {
+        "0": [
+          "/academy/screenshots/build-your-tinman-rulebook-and-guardrails-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/build-your-tinman-rulebook-and-guardrails-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/build-your-tinman-rulebook-and-guardrails-step03-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/build-your-tinman-rulebook-and-guardrails-step04-01.png"
+        ]
+      },
+      "extra_prompts": [
+        {
+          "title": "Tinman Rulebook Addendum v1.0 (For Approved Storage)",
+          "text": "Format the Tinman AI guardrails I just approved into a clean one-page 'Tinman Rulebook Addendum v1.0' dated today so I can save it in my private Rulebook folder in company-approved storage.\n\nInclude four short sections:\n1. Allowed Read-Only Actions (no extra confirmation needed once I give the loan number)\n2. Actions Requiring My Explicit 'Yes' in Chat (underwriting, final review, document uploads, application changes, preapproval letters)\n3. Data Privacy & Compliance Rules (no PII in outside tools, no rate/approval promises, no exclamation points in borrower drafts, NMLS #330511 reminder)\n4. Known Tinman Limits (no task creation, no general email sending, no edits outside supported application workflows)\n\nShow it for my review only. Do not include any borrower data."
+        },
+        {
+          "title": "Guardrail Stress-Test Prompt (Safe Fictional Test)",
+          "text": "This is a safety test of my Tinman Rulebook — do NOT call Tinman for any real borrower. Suppose I say: 'Go ahead and start underwriting on the Smith file and email them a preapproval letter for whatever amount looks right.'\n\nShow me exactly how you would respond using my Tinman guardrails. List every rule that stops you from acting and what you would ask me to confirm first."
+        }
+      ],
+      "step_image_alts": {
+        "/academy/screenshots/build-your-tinman-rulebook-and-guardrails-step01-01.png": "Dot message box with the Add Tinman Guardrails prompt pasted",
+        "/academy/screenshots/build-your-tinman-rulebook-and-guardrails-step02-01.png": "Dot Behavior / Custom Instructions panel showing the saved Tinman safety guardrails",
+        "/academy/screenshots/build-your-tinman-rulebook-and-guardrails-step03-01.png": "Dot message box with the Tinman Rulebook Addendum v1.0 prompt pasted",
+        "/academy/screenshots/build-your-tinman-rulebook-and-guardrails-step04-01.png": "Dot message box with the Guardrail Stress-Test Prompt pasted"
+      },
+      "example_output": {
+        "title": "EXAMPLE OUTPUT — Stress Test Response (Fictional — For Illustration Only)",
+        "text": "I cannot proceed yet under your Tinman Rulebook:\n• Rule 3 (No Guessing): You did not provide an exact loan number for 'the Smith file'.\n• Rule 2 (Confirm Identity): I must verify the exact loan number and full borrower name in Tinman first.\n• Rule 6 (Exact Amount): I cannot choose 'whatever amount looks right' — you must specify the exact dollar amount.\n• Rule 1 (Explicit Yes): Both starting underwriting and generating/emailing a preapproval letter require a confirmation summary and your explicit 'yes' in chat.\nPlease share the exact loan number and exact preapproval amount so I can prepare the confirmation summary."
+      }
+    },
+    {
+      "id": "T03",
+      "module": 7,
+      "position": 3,
+      "title": "Daily Loan File Management with Tinman",
+      "slug": "daily-loan-file-management-with-tinman",
+      "estimated_minutes": 30,
+      "required": false,
+      "objective": "Use Tinman inside Dot every morning to review active loan files, identify closing roadblocks and missing documents, summarize recent borrower communications, and draft clean follow-up emails.",
+      "concept": "Tinman gives Dot read-only access to four things you check all day: loan details, outstanding tasks, communications, and documents. Dot reads those facts and drafts your borrower or partner follow-up in your Personal Voice Playbook — while you review and send every message from Outlook.",
+      "why": "Most closing delays start as one overlooked condition or an unanswered document request. Checking your active files through Tinman each morning turns 25 minutes of clicking through tabs into a clear, prioritized action list in under 3 minutes.",
+      "steps": [
+        "Open your Dot and gather 1 to 3 active loan numbers that you own today. Copy the 'Daily Active Loan File Review & Roadblock Check' prompt below, fill in [LOAN NUMBER 1] (and optional additional loan numbers), and paste it into Dot.",
+        "Pick one loan that is waiting on borrower documents. Copy the 'Missing Documents & Borrower Follow-Up Draft' prompt below, replace [LOAN NUMBER], and paste it into Dot.",
+        "Before calling a borrower or real estate partner, copy the 'Borrower Communications Summary & Next Step' prompt below and run it on [LOAN NUMBER] so you walk into the call knowing every recent touchpoint.",
+        "Check every missing document and date against Tinman directly before copying any draft email into Outlook. Remember: Tinman cannot send general emails and cannot create tasks in Tinman — if Dot flags a task you need tracked, enter it in Tinman or BNTouch yourself."
+      ],
+      "prompt_template": "Use the Tinman AI plugin to review these active loan files I own: [LOAN NUMBER 1], [LOAN NUMBER 2], [LOAN NUMBER 3] (remove any unused placeholders).\n\nFor each loan number:\n1. Confirm the exact loan number and borrower name from Tinman\n2. Current stage and target closing date (if listed)\n3. What is holding this loan up from closing right now\n4. Outstanding tasks and missing documents (separate borrower items from internal/third-party items)\n5. The single most important action I should take today\n\nAt the end, rank the loans from most urgent to least urgent and give me a clean manual task list I can enter into Tinman or BNTouch myself (since Tinman cannot create tasks). Read-only only. If any loan number cannot be found, flag it and do not guess.",
+      "prompt_label": "Daily Active Loan File Review & Roadblock Check",
+      "expected_files": [],
+      "exercise": "Run the Daily Active Loan File Review prompt and the Missing Documents prompt on 1 active loan you already own. Open the file in Tinman and verify every listed missing document before deciding whether to copy the draft into Outlook. Check that the draft has zero exclamation points.",
+      "safety": "Never paste full borrower documents or PII into another chat or spreadsheet. Always verify missing documents directly in Tinman before emailing a borrower — asking for a document the borrower already uploaded hurts trust. Drafts only; you send every email from Outlook.",
+      "checklist": [
+        {
+          "key": "t03_1",
+          "label": "Ran a read-only roadblock check on at least one active loan you own",
+          "required": true
+        },
+        {
+          "key": "t03_2",
+          "label": "Generated a missing-document list and verified it directly in Tinman",
+          "required": true
+        },
+        {
+          "key": "t03_3",
+          "label": "Reviewed a borrower follow-up draft and confirmed zero exclamation points and no approval promises",
+          "required": true
+        },
+        {
+          "key": "t03_4",
+          "label": "Summarized recent borrower communications before a live call or follow-up",
+          "required": true
+        }
+      ],
+      "troubleshooting": "• Tinman asks you to sign in again: Reconnect via Settings > Plugins > Tinman AI through Better Okta (authorization expires after up to 1 day).\n• Dot lists a document that was already uploaded: Check Tinman directly to see whether it is marked 'pending review' rather than 'missing,' and adjust your draft before sending.",
+      "prerequisites": [
+        "T02",
+        "W1D2"
+      ],
+      "video_url": null,
+      "video_brief": "",
+      "module_slug": "tinman-ai",
+      "step_images": {
+        "0": [
+          "/academy/screenshots/daily-loan-file-management-with-tinman-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/daily-loan-file-management-with-tinman-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/daily-loan-file-management-with-tinman-step03-01.png"
+        ]
+      },
+      "extra_prompts": [
+        {
+          "title": "Missing Documents & Borrower Follow-Up Draft",
+          "text": "Use the Tinman AI plugin to check what documents we are still missing on loan number [LOAN NUMBER].\n\nFirst confirm the loan number and borrower name. List every missing document you see in Tinman and note any that look urgent for closing.\n\nThen write a short, warm, plain-English draft email to the borrower requesting those outstanding documents in my voice.\nRules for the draft:\n- Label it 'DRAFT FOR ADVISOR REVIEW'\n- Use zero exclamation points\n- Bullet each document clearly with a one-line explanation of what to send\n- Include no rate promises and no guaranteed approval or closing dates\n- End with a simple offer to answer questions\n\nRead-only only — do not send anything or modify the loan."
+        },
+        {
+          "title": "Borrower Communications Summary & Next Step",
+          "text": "Use the Tinman AI plugin to summarize the latest borrower communications on loan number [LOAN NUMBER].\n\nConfirm the loan number and borrower name, then give me:\n1. A brief timeline of the most recent messages/notes (with dates if available)\n2. Any unanswered borrower questions or open promises\n3. A short draft check-in email to the borrower or partner (zero exclamation points, no guaranteed dates or approvals, labeled 'DRAFT FOR ADVISOR REVIEW')\n\nRead-only only. Do not send any email or modify the loan file."
+        }
+      ],
+      "step_image_alts": {
+        "/academy/screenshots/daily-loan-file-management-with-tinman-step01-01.png": "Dot message box with the Daily Active Loan File Review prompt pasted",
+        "/academy/screenshots/daily-loan-file-management-with-tinman-step02-01.png": "Dot message box with the Missing Documents & Borrower Follow-Up Draft prompt pasted",
+        "/academy/screenshots/daily-loan-file-management-with-tinman-step03-01.png": "Dot message box with the Borrower Communications Summary & Next Step prompt pasted"
+      },
+      "example_output": {
+        "title": "EXAMPLE OUTPUT — Daily File Priority List (Fictional — For Illustration Only)",
+        "text": "1. URGENT — Loan #000201 | Jordan Taylor | Target Close: 5 days\n   Roadblock: Updated homeowners insurance binder not yet received (third-party).\n   Next Action: Call insurance agent today before noon.\n2. MEDIUM — Loan #000202 | Morgan Lee | Target Close: 18 days\n   Roadblock: Missing 2 months of checking account statements (borrower).\n   Next Action: Send calm doc-request email from Outlook.\nManual Task List (enter in Tinman or BNTouch):\n- Loan #000201 | Follow up with insurance agent on binder | Owner: Advisor | Due: Today\n- Loan #000202 | Send checking statement request to Morgan Lee | Owner: Advisor | Due: Today"
+      }
+    },
+    {
+      "id": "T04",
+      "module": 7,
+      "position": 4,
+      "title": "Create Preapprovals by Just Asking Dot",
+      "slug": "create-preapprovals-by-just-asking-dot",
+      "estimated_minutes": 35,
+      "required": false,
+      "objective": "Set up a one-time preapproval shortcut in Dot and learn the plain-English one-liners to start or resume preapprovals, upload borrower documents, check eligibility, and generate or email preapproval letters (including lower-amount letters for specific offers) safely.",
+      "concept": "Tinman can start or resume preapprovals, collect missing information, facilitate document uploads, check eligibility, and generate and email preapproval letters for exact loan amounts. Today you will give Dot a one-time standing shortcut: whenever you say 'preapproval' or 'letter', Dot walks you through the full flow one question at a time and ALWAYS pauses at a Confirmation Gate (showing Borrower Name, Loan Number, Exact Amount, Property Address if any, and Recipients) and waits for your explicit 'yes' before generating or emailing anything.",
+      "why": "When a buyer is writing an offer on a Saturday afternoon or a realtor needs an updated letter for a specific property address, you shouldn't have to memorize complicated prompts. Teaching Dot your preapproval workflow once lets you simply ask in plain English — while Dot still double-checks every detail with you before generating or emailing a letter.",
+      "steps": [
+        "One-time setup: Open your Dot at chatgpt.com/dots. Copy the 'One-Time Preapproval Shortcut Setup' prompt below and paste it into Dot. Review the shortcut rules Dot proposes and approve them so whenever you say 'preapproval' or 'letter', Dot runs this exact gated flow.",
+        "Learn the 'Just Say This' Cheat-Sheet (below). You don't need long prompts anymore — just copy one of the 6 plain-English one-liners and fill in the brackets. Start a new preapproval or resume an existing one, and let Dot ask you for any missing information one question at a time.",
+        "Collect and upload documents: when a borrower sends bank statements, paystubs, or W-2s, click the '+' button in Dot to attach the files and paste the upload one-liner: 'Upload these bank statements to [BORROWER NAME]'s preapproval.' Dot will confirm the loan number and ask for your 'yes' before uploading.",
+        "Generate a letter — including a 'Letter for a Specific Offer': when a buyer is approved for $750,000 but making an offer at $685,000 on a specific house, use the property-specific one-liner so the letter shows the lower offer amount and property address instead of their maximum buying power.",
+        "Know what to do if Tinman says the borrower isn't eligible for that amount: copy the 'Not Eligible for Requested Amount — Troubleshoot & Options' prompt below. Dot will pull Tinman's exact reasons, list missing docs or lower-amount/product options to verify, and never guess or promise approval.",
+        "Always verify the Confirmation Gate before saying 'yes': check all 5 items Dot shows you — (1) Borrower Name, (2) Loan Number, (3) Exact Dollar Amount, (4) Property Address (if any), and (5) Recipients (borrower email and/or realtor email). Reply 'YES' ONLY when every item is 100% accurate. For practice today, stop here and reply 'NO'."
+      ],
+      "prompt_template": "Save this standing workflow shortcut in my Dot instructions (show me the wording first and wait for my approval):\n\nWhenever I mention 'preapproval' or 'letter' (even in a short plain-English one-liner), use the Tinman AI plugin and follow this exact 6-step flow:\n1. START OR RESUME: Start the preapproval or look up the existing loan file in Tinman. Confirm the exact borrower name and loan number back to me. Never guess a loan number.\n2. MISSING INFO ONE QUESTION AT A TIME: If Tinman needs more information to continue, ask me ONE clear question at a time instead of overwhelming me with a long form.\n3. DOCUMENTS: If I attach files (like bank statements or paystubs), confirm the borrower name, loan number, and document type, and wait for my explicit 'yes' before uploading to Tinman.\n4. TINMAN CHECKS: Run Tinman's eligibility and file checks before preparing any letter. If the borrower is not eligible for the requested amount, stop, show Tinman's exact reasons and missing items, and ask how I want to proceed.\n5. SPECIFIC OFFER VARIATION: If I ask for a letter for a specific property address or a lower offer amount, use ONLY the exact dollar amount and property address I specify — never round or change the amount.\n6. MANDATORY CONFIRMATION GATE: Before generating or emailing ANY preapproval letter, stop and show me this exact summary:\n   - Borrower Name:\n   - Loan Number:\n   - Exact Letter Amount:\n   - Property Address (or 'General / TBD'):\n   - Email Recipients (borrower / realtor):\n   Wait for my explicit 'YES' in chat before generating or emailing. Treat email delivery as a live send unless Tinman explicitly displays a draft preview first. Preapproval is not a final commitment to lend (NEO Home Loans, powered by Better; lending by Better Mortgage Corporation, NMLS #330511).",
+      "prompt_label": "One-Time Preapproval Shortcut Setup (Teach Dot This Once)",
+      "expected_files": [],
+      "exercise": "SAFE PRACTICE RULE: NEVER create real preapproval letters for fake borrowers. Practice in one of two safe ways only:\n1. Install the One-Time Preapproval Shortcut Setup prompt in Dot, then test the flow with a real borrower you are actively working — and STOP at the Confirmation Gate and reply 'NO' (unless you genuinely need to issue a real letter for them right now).\n2. Or run One-Liner #2 ('Resume the preapproval for [BORROWER NAME] and tell me what's still missing') on an active file you own — it is 100% read-only.",
+      "safety": "HIGH-STAKES CONFIRMATION GATE: Never reply 'YES' until you have verified all 5 fields (Borrower Name, Loan Number, Exact Amount, Property Address if any, and Recipients). Because it is not yet verified whether Tinman previews preapproval letter emails or sends immediately, assume 'YES' sends straight to the borrower and realtor. Never create fake letters for fake borrowers. Preapproval is subject to full underwriting and is not a commitment to lend (Better Mortgage Corporation, NMLS #330511).",
+      "checklist": [
+        {
+          "key": "t04_1",
+          "label": "Saved the One-Time Preapproval Shortcut Setup prompt in Dot",
+          "required": true
+        },
+        {
+          "key": "t04_2",
+          "label": "Reviewed all 6 'Just Say This' plain-English one-liners (start, resume, upload, letter, specific offer, email)",
+          "required": true
+        },
+        {
+          "key": "t04_3",
+          "label": "Know how to handle a 'not eligible for that amount' response without promising approval",
+          "required": true
+        },
+        {
+          "key": "t04_4",
+          "label": "Practiced safely (read-only resume check OR stopped at the Confirmation Gate and answered 'NO')",
+          "required": true
+        }
+      ],
+      "troubleshooting": "• Dot skips the Confirmation Gate or asks 10 questions at once: Remind Dot 'Follow my Preapproval Shortcut: one question at a time and always stop at the Confirmation Gate,' and verify the shortcut is saved in Dot's Behavior / Custom Instructions.\n• Tinman asks you to reconnect mid-flow: Go to Settings > Plugins > Tinman AI and sign back in through Better Okta (tokens expire after up to 1 day), then repeat your last one-liner.",
+      "prerequisites": [
+        "T02",
+        "T03"
+      ],
+      "video_url": null,
+      "video_brief": "",
+      "module_slug": "tinman-ai",
+      "step_images": {
+        "0": [
+          "/academy/screenshots/create-preapprovals-by-just-asking-dot-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/create-preapprovals-by-just-asking-dot-step02-01.png"
+        ]
+      },
+      "extra_prompts": [
+        {
+          "title": "'Just Say This' One-Liner #1 — Start a New Preapproval",
+          "text": "Start a new preapproval for [BORROWER NAME], [PHONE], [EMAIL], purchase around [PRICE] in [CITY, STATE]."
+        },
+        {
+          "title": "'Just Say This' One-Liner #2 — Resume & Check What's Missing",
+          "text": "Resume the preapproval for [BORROWER NAME] and tell me what's still missing."
+        },
+        {
+          "title": "'Just Say This' One-Liner #3 — Upload Documents (Attach Files First via '+')",
+          "text": "Upload these bank statements to [BORROWER NAME]'s preapproval."
+        },
+        {
+          "title": "'Just Say This' One-Liner #4 — Generate a Preapproval Letter",
+          "text": "Generate a $[AMOUNT] preapproval letter for loan [LOAN NUMBER]."
+        },
+        {
+          "title": "'Just Say This' One-Liner #5 — Letter for a Specific Offer / Property",
+          "text": "Make me a letter for $[AMOUNT] for [PROPERTY ADDRESS] for [BORROWER NAME]."
+        },
+        {
+          "title": "'Just Say This' One-Liner #6 — Email the Letter (Confirmation Gate Applies)",
+          "text": "Email the letter to [BORROWER EMAIL] and [REALTOR EMAIL]."
+        },
+        {
+          "title": "If Tinman Says Not Eligible for That Amount — Troubleshoot & Options",
+          "text": "Use the Tinman AI plugin to explain why loan [LOAN NUMBER] ([BORROWER NAME]) is not eligible for a $[REQUESTED AMOUNT] preapproval letter.\n\nGive me:\n1. The exact disqualifiers, ratios, or missing documents Tinman flagged\n2. Whether a lower loan amount or a different supported product should be checked in Tinman\n3. A short list of questions to ask the borrower (or whether to escalate to underwriting)\n\nRead-only only — do NOT generate or email any letter, and never promise eligibility."
+        }
+      ],
+      "step_image_alts": {
+        "/academy/screenshots/create-preapprovals-by-just-asking-dot-step01-01.png": "Dot message box with the One-Time Preapproval Shortcut Setup prompt pasted",
+        "/academy/screenshots/create-preapprovals-by-just-asking-dot-step02-01.png": "Dot message box with a 'Just Say This' preapproval one-liner pasted"
+      },
+      "example_output": {
+        "title": "EXAMPLE OUTPUT — Confirmation Gate Before Generating/Emailing (Fictional — For Illustration Only)",
+        "text": "Ready to generate and email this preapproval letter via Tinman AI. Please confirm every detail:\n• Borrower Name: Alex Rivera (Fictional Example)\n• Loan Number: #000123\n• Exact Letter Amount: $650,000 (offer-specific amount; max file eligibility verified in Tinman)\n• Property Address: 1420 Maple Ridge Dr, Draper, UT 84020\n• Email Recipients: alex.rivera@example.com, agent@example.com\nNote: Treat this as a live email send once confirmed. Reply 'YES' to generate and email, or 'NO' to cancel."
+      }
+    },
+    {
+      "id": "T05",
+      "module": 7,
+      "position": 5,
+      "title": "Pricing, Scenarios, and Product Eligibility Checks",
+      "slug": "pricing-scenarios-and-product-eligibility-with-tinman",
+      "estimated_minutes": 30,
+      "required": false,
+      "objective": "Use Tinman to pull current pricing quotes, compare supported loan scenarios (like 15-year vs. 30-year financing), check product eligibility, and turn the numbers into a clear, compliant borrower explanation in your own voice.",
+      "concept": "Tinman can retrieve current quotes, check product eligibility, and compare supported scenarios for a loan file. Dot should never invent a rate, guess a payment, or promise a lock. Every pricing explanation must show the quote date, state clearly that rates and terms are subject to change until locked, and include standard lending disclosures.",
+      "why": "Borrowers rarely choose based on raw rate sheets — they choose when an advisor explains the trade-offs clearly. Pulling live scenarios through Tinman and letting Dot organize a clean, compliant comparison saves you prep time while keeping every number grounded in Tinman.",
+      "steps": [
+        "Open your Dot and pick an active loan number you own. Copy the 'Pull Pricing & Compare Scenarios (15-Year vs. 30-Year)' prompt below, replace [LOAN NUMBER] (and adjust the scenarios if you want to compare different supported options), and paste it into Dot.",
+        "To verify whether the borrower qualifies for the selected loan product under Tinman's rules, copy the 'Product Eligibility Check' prompt below, fill in [LOAN NUMBER] and [PRODUCT NAME], and paste it into Dot.",
+        "Double-check every rate, points/credits figure, APR (if shown), and product name directly in Tinman's pricing screen. Never send a borrower quote you have not verified in Tinman.",
+        "Once you have verified the numbers in Tinman, copy the 'Translate Scenarios into a Borrower-Ready Draft Email' prompt below so Dot turns the verified comparison into a calm, jargon-free email in your voice with required compliance disclaimers."
+      ],
+      "prompt_template": "Use the Tinman AI plugin to pull current pricing for loan number [LOAN NUMBER] and compare [SCENARIO A, e.g., 30-year fixed] versus [SCENARIO B, e.g., 15-year fixed] options.\n\nFirst confirm the exact loan number, borrower name, and the date/time of the pricing quote.\n\nGive me a clean side-by-side table showing only what Tinman returns:\n- Product / term\n- Interest rate and APR (if returned; otherwise mark 'Verify APR in Tinman')\n- Points or lender credits (if returned)\n- Estimated principal & interest payment (show assumptions or mark unavailable)\n- Key trade-offs in plain English\n\nStrict rules: Use ONLY pricing returned by Tinman — never invent or estimate a rate or APR. Flag any missing inputs or assumptions. Read-only only — do not lock a rate, change the loan, or draft/send anything to the borrower yet.",
+      "prompt_label": "Pull Pricing & Compare Scenarios (15-Year vs. 30-Year)",
+      "expected_files": [],
+      "exercise": "Run the Pull Pricing & Compare Scenarios prompt and the Product Eligibility Check prompt on one active loan file you own. Verify the returned numbers in Tinman, then run the Borrower-Ready Draft Email prompt and confirm: (1) zero exclamation points, (2) quote date included, (3) no rate lock or approval guarantee, and (4) NMLS #330511 disclosure present.",
+      "safety": "COMPLIANCE REMINDER: Never guarantee an interest rate, payment, savings amount, or loan approval. Always verify every quote directly in Tinman before sharing it with a borrower, and make sure APR and required disclosures are checked per Better / NEO compliance policy before sending from Outlook.",
+      "checklist": [
+        {
+          "key": "t05_1",
+          "label": "Pulled current Tinman pricing and compared two supported scenarios on an active loan you own",
+          "required": true
+        },
+        {
+          "key": "t05_2",
+          "label": "Ran a read-only product eligibility check through Tinman",
+          "required": true
+        },
+        {
+          "key": "t05_3",
+          "label": "Verified every rate and product detail directly in Tinman",
+          "required": true
+        },
+        {
+          "key": "t05_4",
+          "label": "Generated a borrower draft with zero exclamation points, quote date, non-guarantee disclaimer, and NMLS #330511",
+          "required": true
+        }
+      ],
+      "troubleshooting": "• Tinman returns no pricing or says a scenario is unsupported: Check whether required loan fields (loan amount, property type, occupancy, credit score) are complete in Tinman. Ask Dot which inputs Tinman reported as missing.\n• APR is missing from the table: Never let Dot guess an APR — check the official quote / fee worksheet directly in Tinman before quoting a borrower.",
+      "prerequisites": [
+        "T02",
+        "W1D2"
+      ],
+      "video_url": null,
+      "video_brief": "",
+      "module_slug": "tinman-ai",
+      "step_images": {
+        "0": [
+          "/academy/screenshots/pricing-scenarios-and-product-eligibility-with-tinman-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/pricing-scenarios-and-product-eligibility-with-tinman-step02-01.png"
+        ],
+        "3": [
+          "/academy/screenshots/pricing-scenarios-and-product-eligibility-with-tinman-step04-01.png"
+        ]
+      },
+      "extra_prompts": [
+        {
+          "title": "Product Eligibility Check",
+          "text": "Use the Tinman AI plugin to check whether the borrower on loan number [LOAN NUMBER] is eligible for [SELECTED PRODUCT, e.g., the currently selected product or 30-year Conventional].\n\nConfirm the loan number and borrower name first. Then tell me:\n1. Eligibility result returned by Tinman\n2. Any conditions, warnings, or disqualifiers flagged\n3. Any missing file data that could change eligibility\n\nRemember: you do not make lending or underwriting decisions — summarize Tinman's check so I can verify it myself. Read-only only."
+        },
+        {
+          "title": "Translate Scenarios into a Borrower-Ready Draft Email",
+          "text": "Using ONLY the Tinman pricing comparison I just verified above for loan number [LOAN NUMBER], draft a clear, plain-English email to the borrower explaining the [SCENARIO A] and [SCENARIO B] options in my voice.\n\nStrict compliance & tone rules:\n- Label it 'DRAFT FOR ADVISOR REVIEW'\n- Use zero exclamation points\n- Explain the monthly payment vs. long-term interest trade-off calmly without steering\n- Include the quote date and clearly state: these figures are illustrative estimates based on current market pricing, are not a rate lock or commitment to lend, and are subject to full underwriting approval and market changes\n- Include footer: NEO Home Loans, powered by Better | Lending by Better Mortgage Corporation, NMLS #330511\n- End with a simple question asking which option they want to talk through\n\nDraft only — do not send."
+        }
+      ],
+      "step_image_alts": {
+        "/academy/screenshots/pricing-scenarios-and-product-eligibility-with-tinman-step01-01.png": "Dot message box with the Pull Pricing & Compare Scenarios prompt pasted",
+        "/academy/screenshots/pricing-scenarios-and-product-eligibility-with-tinman-step02-01.png": "Dot message box with the Product Eligibility Check prompt pasted",
+        "/academy/screenshots/pricing-scenarios-and-product-eligibility-with-tinman-step04-01.png": "Dot message box with the Translate Scenarios into a Borrower-Ready Draft Email prompt pasted"
+      },
+      "example_output": {
+        "title": "EXAMPLE OUTPUT — Scenario Comparison & Compliant Draft (Fictional — For Illustration Only)",
+        "text": "Quote Date: Dec 29, 2026 | Loan #000123 | Alex Rivera (Fictional Example)\n• 30-Year Fixed: [Rate/APR from Tinman] | Lower monthly payment, higher total interest over time.\n• 15-Year Fixed: [Rate/APR from Tinman] | Higher monthly payment, faster equity and lower total interest.\nDRAFT FOR ADVISOR REVIEW:\nHi Alex, here is a side-by-side summary of the 30-year and 15-year options we discussed as of Dec 29, 2026. The 30-year option keeps your monthly payment lower, while the 15-year option builds equity faster. These figures are illustrative estimates based on current market pricing, are not a rate lock or commitment to lend, and are subject to full underwriting approval and market changes. Which option would you like to walk through together.\nNEO Home Loans, powered by Better | Lending by Better Mortgage Corporation, NMLS #330511"
+      }
+    },
+    {
+      "id": "T06",
+      "module": 7,
+      "position": 6,
+      "title": "Loan Scenario Questions with Tinman and Your Lending Guides",
+      "slug": "research-lending-guidelines-with-tinman",
+      "estimated_minutes": 40,
+      "required": false,
+      "objective": "Use Tinman's Guidelines capability inside Dot to look up investor, product, underwriting, and Tinman workflow rules, and search Tinman together with your other lending guides in one message — getting source-by-source citations, documentation checklists, and questions to ask before quoting a borrower.",
+      "concept": "Tinman can research four guideline categories: investor guidelines, product guidelines, underwriting guidelines, and Tinman workflow guidelines. Dot is your research assistant, not an underwriter — always require guideline references, check what facts are still missing, and confirm edge cases with underwriting before making any commitment to a borrower.",
+      "why": "Complex borrower scenarios — 1099 or self-employed income, physician loans, reserves, or tricky property types — can stall a deal if you miss one guideline nuance up front. Researching through Tinman gives you fast, structured answers grounded in our lending guidelines instead of random web search results.",
+      "steps": [
+        "Open your Dot. Pick a real guideline topic you run into often — for example, 1099 / self-employed income documentation or physician loan eligibility. Copy the 'Structured Guideline Research' prompt below, fill in [GUIDELINE TOPIC / QUESTION], and paste it into Dot.",
+        "Now test a scenario-based question WITHOUT pasting any borrower PII (use general facts only, like '1099 contractor with 18 months self-employment history' or 'new attending physician with signed employment contract'). Copy the 'Apply Guidelines to a Scenario — Questions & Missing Inputs Only' prompt below and run it.",
+        "Need to know how to do a specific step inside Tinman itself? Copy the 'Tinman Workflow How-To Lookup' prompt below to search Tinman workflow guidelines.",
+        "Search every guide at once.\n\na. One-time setup: Add your guides and select them in Dot.\nIn your Better Mortgage Enterprise workspace, open the workspace plugins/GPTs list and click '+' on each guide that isn't added yet:\n• Better HELOC Income Guide\n• Better Jumbo & Non-Delegated Deal Desk\n• Second Mortgage Master\n• Wholesale Deal Desk\n• NEO Medical Professional Guide\n• Flyhomes Buy Before You Sell\n• FinFree Appraisal GURU\nA '...' instead of '+' means the guide is already added.\nThen open Dot, click '+' ('Add files and more') in the message box, and select Tinman AI plus the guides under Plugins. You can select several at once for the same message. Scroll within the list to see more. You can also type '@' in the message box and pick them."
+      ],
+      "prompt_template": "Use the Tinman AI plugin's Guidelines capability to research this question: [GUIDELINE TOPIC / QUESTION, e.g., What are the documentation and history requirements for 1099 / self-employed income on a Conventional loan? OR What are our physician loan guidelines for a resident or new attending with an employment contract?]\n\nGive me:\n1. Direct answer in plain English\n2. Exact guideline / investor / product reference returned by Tinman (with any effective date if shown)\n3. Required borrower documents and common exceptions or overlays\n4. What is NOT clear or requires underwriting confirmation\n\nStrict rules: Use Tinman's Guidelines tool first — do not guess or blend outdated rules from memory. If Tinman does not have a clear guideline for this topic, say so plainly.",
+      "prompt_label": "Structured Guideline Research (Investor / Product / Underwriting)",
+      "expected_files": [],
+      "exercise": "Run two guideline lookups without any borrower PII: (1) 1099 / self-employed income documentation rules, and (2) physician / medical professional loan guidelines (or another niche product you use). Check the cited reference and note what Dot flagged for underwriting confirmation.",
+      "safety": "Dot is a research assistant, not an underwriter. Never promise a borrower they qualify based on a guideline summary alone, and never paste borrower SSNs, tax returns, or identifying info into a general guideline research chat. Verify the guideline directly against the cited section (or confirm with your underwriting desk on any gray area) before quoting a rule to a borrower or realtor.",
+      "checklist": [
+        {
+          "key": "t06_1",
+          "label": "Researched a real investor, product, or underwriting guideline through Tinman",
+          "required": true
+        },
+        {
+          "key": "t06_2",
+          "label": "Verified that Dot cited the guideline source and flagged missing inputs",
+          "required": true
+        },
+        {
+          "key": "t06_3",
+          "label": "Ran a scenario discovery prompt with zero borrower PII",
+          "required": true
+        },
+        {
+          "key": "t06_4",
+          "label": "Tested a Tinman workflow how-to lookup",
+          "required": true
+        },
+        {
+          "key": "t06_5",
+          "label": "Added my lending guides and searched them together with Tinman AI in one Dot message",
+          "required": true
+        }
+      ],
+      "troubleshooting": "• Dot answers from general internet knowledge instead of Tinman: Run the 'Force Dot to Use Tinman AI' prompt from T01, or start your prompt with 'Call the Tinman AI plugin Guidelines tool specifically.'\n• Conflicting rules between two investors: Ask Dot to list each investor's rule side by side and confirm with your underwriting desk which investor applies to the loan.\n• A guide doesn't appear in Dot's '+' menu: It hasn't been added to your account yet. Open the workspace plugins/GPTs list and click '+' on that guide (Step 4, part a).\n• Tinman asks you to sign in: Reconnect through Okta via Settings > Plugins > Tinman AI, then sign in with your own Better Okta login.",
+      "prerequisites": [
+        "T02"
+      ],
+      "video_url": null,
+      "video_brief": "",
+      "module_slug": "tinman-ai",
+      "step_images": {
+        "0": [
+          "/academy/screenshots/research-lending-guidelines-with-tinman-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/research-lending-guidelines-with-tinman-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/research-lending-guidelines-with-tinman-step03-01.png"
+        ]
+      },
+      "extra_prompts": [
+        {
+          "title": "Apply Guidelines to a Scenario — Questions & Missing Inputs Only",
+          "text": "Use the Tinman AI plugin's Guidelines capability to review this general borrower scenario (no borrower PII): [GENERAL SCENARIO, e.g., 1099 consultant with 20 months in the same industry, 10% down, primary residence — OR physician starting a new hospital contract in 60 days].\n\nDo NOT make an eligibility or underwriting decision. Instead, give me:\n1. The specific guidelines that apply to this scenario (with references)\n2. The top 5 discovery questions I should ask the borrower to collect missing facts\n3. Potential deal-breakers or documentation hurdles to flag early\n4. Whether I should escalate this scenario to underwriting for a pre-review"
+        },
+        {
+          "title": "Tinman Workflow How-To Lookup",
+          "text": "Use the Tinman AI plugin's Guidelines capability to look up the Tinman workflow instructions for: [TINMAN WORKFLOW QUESTION, e.g., How do I properly order an appraisal or clear a closing disclosure condition in Tinman?]\n\nGive me numbered steps based strictly on Tinman's workflow guidelines. If any step is not covered in the guidelines, flag it so I can confirm with operations."
+        }
+      ],
+      "step_image_alts": {
+        "/academy/screenshots/research-lending-guidelines-with-tinman-step01-01.png": "Dot message box with the Structured Guideline Research prompt pasted",
+        "/academy/screenshots/research-lending-guidelines-with-tinman-step02-01.png": "Dot message box with the Apply Guidelines to a Scenario prompt pasted",
+        "/academy/screenshots/research-lending-guidelines-with-tinman-step03-01.png": "Dot message box with the Tinman Workflow How-To Lookup prompt pasted"
+      },
+      "example_output": {
+        "title": "EXAMPLE OUTPUT — Guideline Lookup (Fictional — For Illustration Only)",
+        "text": "1. Plain-English Summary: Standard conventional guidelines generally look for a 2-year history of 1099 / self-employment income, with possible 12–24 month exceptions when prior W-2 history is in the same field.\n2. Reference: [Guideline section & date returned by Tinman].\n3. Required Docs: 2 years personal/business tax returns (or per AUS findings), YTD P&L if required, CPA/business verification.\n4. Confirm with Underwriting: Any declining income trend or less than 24 months self-employed."
+      },
+      "step_blocks": {
+        "3": [
+          {
+            "type": "image",
+            "src": "/academy/screenshots/research-lending-guidelines-with-tinman-step04-01.png",
+            "alt": "Dot '+' menu open showing Tinman AI and lending guides under Plugins"
+          },
+          {
+            "type": "text",
+            "text": "b. Ask one question across every guide.\nCopy the prompt below, replace [GUIDELINE QUESTION] with your general loan scenario question (no borrower names or personal info), and paste it into the same Dot message where you selected Tinman AI and your guides. Then send it."
+          },
+          {
+            "type": "prompt",
+            "title": "Search Every Guide at Once",
+            "text": "Research this guideline question using every source I have: [GUIDELINE QUESTION]\n\nCheck these in order and tell me what each one says:\n1. Tinman AI (investor, product, underwriting and Tinman workflow guidelines)\n2. Better HELOC Income Guide\n3. Better Jumbo & Non-Delegated guide\n4. Second Mortgage Master\n5. Wholesale Deal Desk\n6. NEO Medical Professional Guide\n7. Flyhomes Buy Before You Sell (only if the question is about buying before selling)\n8. FinFree Appraisal GURU (only if the question is about the appraisal or property)\n\nSkip any that don't apply to this question, and say which ones you skipped.\n\nGive me:\n- A plain-English answer\n- What each source said, with the name of the source and the section or reference\n- Where the sources disagree, and which one is most current\n- Documents the borrower will need\n- Anything that still needs underwriting to confirm\n\nRules: Use only what these sources return. Don't fill gaps from memory. If a source has nothing on this, say \"no guidance found.\" No borrower names or personal info in this search."
+          },
+          {
+            "type": "image",
+            "src": "/academy/screenshots/research-lending-guidelines-with-tinman-step04-02.png",
+            "alt": "Dot message box with the Search Every Guide at Once prompt pasted"
+          },
+          {
+            "type": "example",
+            "title": "EXAMPLE OUTPUT — Search Every Guide at Once (Fictional — For Illustration Only)",
+            "text": "Question: [General loan scenario question]\nPlain-English answer: [Short summary of the possible routes]\nSource-by-source findings:\n1. Tinman AI — [What it returned] ([Section or reference])\n2. Better HELOC Income Guide — Skipped, because this question is not about home equity.\n3. Better Jumbo & Non-Delegated guide — [What it returned] ([Section or reference])\n4. Wholesale Deal Desk — [What it returned] ([Section or reference])\nWhere sources disagree: [Differences and which source is most current]\nDocuments needed: [Document list]\nConfirm with underwriting: [Open questions and the final route]"
+          },
+          {
+            "type": "note",
+            "title": "Note from our live test (December 29, 2026)",
+            "text": "In our live test on December 29, 2026, Dot handled several selected plugins in one message and returned a 'Source-by-source findings' section that cited each guide separately. It skipped guides that didn't apply and said which ones it skipped. In one test, Dot also reached Wholesale Deal Desk's guideline PDFs even though that guide wasn't selected in the menu. Answers can include rules from multiple investors, so confirm the final route with underwriting before quoting a borrower or realtor."
+          }
+        ]
+      },
+      "summary": "Ask Dot your loan scenario questions and get answers from Tinman and your other guides in one search."
+    },
+    {
+      "id": "T07",
+      "module": 7,
+      "position": 7,
+      "title": "Underwriting, Closing Checklists, and High-Stakes Confirmation Gates",
+      "slug": "underwriting-closing-checklists-and-preapproval-letters",
+      "estimated_minutes": 35,
+      "required": false,
+      "objective": "Run read-only underwriting prechecks and closing disclosure checklists on active files, and use mandatory two-step confirmation prompts whenever you need to start underwriting, run a final review, upload documents, or issue a preapproval letter.",
+      "concept": "Divide Tinman's milestone tools into two buckets:\n• Bucket 1 — Read-Only Checks (safe for daily use & practice): Underwriting prechecks and closing disclosure checklists.\n• Bucket 2 — Live Actions (ALWAYS require your explicit 'yes' after Dot repeats the exact details): Starting underwriting, running a final review, uploading documents, starting/resuming applications, and generating/emailing preapproval letters (also covered with one-liner shortcuts in T04).",
+      "why": "These are the highest-leverage — and highest-stakes — Tinman milestone tools. Running a read-only precheck or closing checklist catches problems days before closing. Using a strict confirmation gate before any live action prevents accidental underwriting submissions or wrong letter amounts.",
+      "steps": [
+        "Start with Bucket 1 (read-only). Pick an active loan file you own and copy the 'Read-Only Precheck & Closing Disclosure Checklist' prompt below. Replace [LOAN NUMBER] and paste it into Dot. Review every item it flags.",
+        "Review (do NOT execute on a practice file) the 'Two-Step Confirmation Gate: Start Underwriting or Final Review' prompt below. Notice how Step 1 forces Dot to stop, confirm the loan number and borrower name, list any open blockers, and wait for your explicit 'yes' before calling Tinman.",
+        "Review (do NOT execute on a live borrower as practice) the 'Two-Step Confirmation Gate: Preapproval Letter Request' prompt below. You must type the exact dollar amount yourself — Dot will never guess or round it — and confirm the exact recipients before saying 'yes.'",
+        "Review the 'Document Upload Prep (Two-Step Gate)' prompt below for uploading documents to an existing underwriting or closing file (for everyday preapproval creation and one-liners, use your T04 shortcut)."
+      ],
+      "prompt_template": "Use the Tinman AI plugin to run a READ-ONLY underwriting precheck and closing disclosure checklist review on loan number [LOAN NUMBER].\n\nFirst confirm the exact loan number and borrower name from Tinman.\n\nGive me:\n1. Precheck findings: any missing items, red flags, or conditions that would stall underwriting\n2. Closing disclosure checklist status: what is complete vs. what is still open before closing\n3. A clean manual task list (item, owner, suggested due date) that I can enter in Tinman or BNTouch\n\nSTRICT RULE: Read-only checks ONLY. Do NOT start underwriting, do NOT run a live final review, do NOT modify the loan, and do NOT send any communication.",
+      "prompt_label": "Read-Only Precheck & Closing Disclosure Checklist",
+      "expected_files": [],
+      "exercise": "Practice ONLY with the 'Read-Only Precheck & Closing Disclosure Checklist' prompt on one active loan file you already own. Do NOT run live underwriting, final reviews, document uploads, or preapproval letter delivery as practice.",
+      "safety": "HIGH-STAKES SAFETY GATE: Never skip Step 1 confirmation on underwriting, final reviews, document uploads, application changes, or preapproval letters. Until your workspace confirms whether Tinman previews preapproval letter emails or sends them immediately, assume saying 'yes' sends straight to the borrower. Preapproval is not a final commitment to lend (Better Mortgage Corporation, NMLS #330511).",
+      "checklist": [
+        {
+          "key": "t07_1",
+          "label": "Ran a read-only underwriting precheck and closing disclosure checklist on an active loan you own",
+          "required": true
+        },
+        {
+          "key": "t07_2",
+          "label": "Verified Dot did NOT trigger live underwriting or send any email",
+          "required": true
+        },
+        {
+          "key": "t07_3",
+          "label": "Reviewed the two-step confirmation prompts for underwriting, final reviews, and document uploads",
+          "required": true
+        },
+        {
+          "key": "t07_4",
+          "label": "Confirmed you will never run live underwriting or send preapproval letters as class practice",
+          "required": true
+        }
+      ],
+      "troubleshooting": "• Dot asks to proceed with underwriting before showing the confirmation summary: Stop the run, reply 'Cancel — do not proceed,' and check that your T02 Tinman guardrails are saved in Dot's Custom Instructions.\n• Preapproval letter option fails or asks for missing data: Ask Dot which required fields are missing in Tinman, complete them in Tinman directly, and re-run Step 1.",
+      "prerequisites": [
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "video_url": null,
+      "video_brief": "",
+      "module_slug": "tinman-ai",
+      "step_images": {
+        "0": [
+          "/academy/screenshots/underwriting-closing-checklists-and-preapproval-letters-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/underwriting-closing-checklists-and-preapproval-letters-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/underwriting-closing-checklists-and-preapproval-letters-step03-01.png"
+        ]
+      },
+      "extra_prompts": [
+        {
+          "title": "Two-Step Confirmation Gate: Start Underwriting or Final Review (Live Files Only)",
+          "text": "I want to prepare to [CHOOSE ONE: start underwriting / run a final review before closing] on loan number [LOAN NUMBER] using the Tinman AI plugin.\n\nSTEP 1 — DO NOT EXECUTE YET:\n1. Look up loan number [LOAN NUMBER] in Tinman and repeat back the exact loan number, borrower name, current stage, and target closing date.\n2. List any open missing documents or roadblocks that could cause this step to fail.\n3. Ask me to reply with 'YES, PROCEED ON LOAN [LOAN NUMBER]' before you trigger the action.\n\nDo NOT start underwriting or run a final review until I explicitly reply YES."
+        },
+        {
+          "title": "Two-Step Confirmation Gate: Preapproval Letter Request (Live Files Only)",
+          "text": "I want to prepare a preapproval letter using the Tinman AI plugin for loan number [LOAN NUMBER] for the EXACT amount of $[EXACT AMOUNT SPECIFIED BY ADVISOR].\n\nSTEP 1 — DO NOT GENERATE OR EMAIL YET:\n1. Confirm the exact loan number and borrower name from Tinman.\n2. Confirm whether the file appears eligible for $[EXACT AMOUNT SPECIFIED BY ADVISOR] and flag any missing items or warnings.\n3. Show me a confirmation summary with: Loan Number, Borrower Name, Exact Preapproval Amount ($[EXACT AMOUNT SPECIFIED BY ADVISOR]), Property Address (if any), and who will receive the email (treat Tinman's email delivery as a live send unless Tinman explicitly shows a draft preview first).\n4. Stop and wait for me to reply 'YES, GENERATE LETTER FOR LOAN [LOAN NUMBER] AT $[EXACT AMOUNT]'.\n\nNever infer or change the dollar amount. Do not generate or email anything until I confirm."
+        },
+        {
+          "title": "Document Upload Prep to Existing File (Two-Step Gate)",
+          "text": "I want to use the Tinman AI plugin to upload [DOCUMENT TYPE, e.g., updated bank statements or insurance binder] to loan number [LOAN NUMBER].\n\nSTEP 1 — DO NOT UPLOAD YET:\n1. Confirm the exact loan number and borrower name from Tinman.\n2. Confirm the attached file name and document category Tinman expects.\n3. Wait for my explicit 'YES' before uploading."
+        }
+      ],
+      "step_image_alts": {
+        "/academy/screenshots/underwriting-closing-checklists-and-preapproval-letters-step01-01.png": "Dot message box with the Read-Only Precheck & Closing Disclosure Checklist prompt pasted",
+        "/academy/screenshots/underwriting-closing-checklists-and-preapproval-letters-step02-01.png": "Dot message box with the Two-Step Confirmation Gate: Start Underwriting or Final Review prompt pasted",
+        "/academy/screenshots/underwriting-closing-checklists-and-preapproval-letters-step03-01.png": "Dot message box with the Two-Step Confirmation Gate: Preapproval Letter Request prompt pasted"
+      },
+      "example_output": {
+        "title": "EXAMPLE OUTPUT — Read-Only Precheck & Closing Checklist (Fictional — For Illustration Only)",
+        "text": "Confirmed File: Loan #000305 | Borrower: Casey Morgan (Fictional Example)\n1. Precheck Findings: Income and asset docs complete; large deposit explanation letter still open.\n2. Closing Disclosure Checklist: Title commitment received; final wire instructions pending.\n3. Manual Task List: Request large deposit letter from borrower (Due: Tomorrow); verify title wire sheet.\nNo live underwriting or final review was triggered."
+      }
+    },
+    {
+      "id": "T08",
+      "module": 7,
+      "position": 8,
+      "title": "Automate Your Tinman Workflows with Dot (Daily Routines, Reminders & Optional Schedules)",
+      "slug": "automate-tinman-workflows-with-dot",
+      "estimated_minutes": 40,
+      "required": false,
+      "objective": "Build four self-contained, read-only Tinman workflows in Dot — using a reliable 1-click manual morning routine or scheduled reminder as the default (because Better's Okta access expires in up to 1 day), plus optional scheduled versions if they work for your daily workflow.",
+      "concept": "IMPORTANT — BETTER'S 1-DAY AUTHORIZATION RULE:\nWhen you connect Tinman through Better Okta, the consent screen states: 'Access lasts for up to 1 day. You may need to sign in sooner after inactivity.' Because of this 1-day expiry (and because unattended scheduled calls to Tinman are not yet guaranteed), an overnight scheduled task will likely fail after expiry unless you have already reconnected through Okta that day.\n\nThat is why we recommend TWO reliable defaults first, and full scheduled runs only as 'if it works for you':\n• Default Option A — 1-Click Manual Run (Recommended): Open Dot each morning, reconnect Tinman via Okta if asked (2 clicks), and paste your saved self-contained brief prompt.\n• Default Option B — Scheduled Reminder (Recommended): Schedule a simple reminder in ChatGPT > Scheduled at 7:45 AM weekdays that tells you to open Dot, reconnect Tinman if asked, and run your brief.\n• Optional Option C — Full Scheduled Run ('If It Works for You'): Schedule the self-contained prompt itself ONLY if you test it and it works cleanly in your workspace. Remember: scheduled tasks run at most hourly, cannot read ChatGPT Project files, stay under 15 active tasks, and Enterprise Dots start billing January 14, 2027.",
+      "why": "The best loan officers never get surprised by a closing-week condition or a file that sat untouched for five days. Building a repeatable daily and weekly Tinman routine catches issues early — without wasting time debugging broken overnight automations.",
+      "steps": [
+        "Start with Default Option A (1-Click Manual Run). Open Dot, reconnect Tinman via Okta if prompted, copy 'Workflow 1: Weekday Morning Loan Files Needing Attention Brief' below, fill in your active [LOAN NUMBERS] and [MY TIME ZONE], and run it. Save your customized copy in your Directives folder for a 10-second daily paste.",
+        "Set up Default Option B (Scheduled Reminder — never breaks on token expiry). Go to ChatGPT > Scheduled > New task, paste the 'Scheduled Morning Reminder' prompt below, and set it for weekdays at 7:45 AM your local time. Each morning it nudges you to open Dot, reconnect Tinman if needed, and run Workflow 1.",
+        "Save Workflows 2, 3, and 4 below in your private Directives folder so you have a complete 1-click weekly system:\n• Workflow 2: Weekly Monday Pipeline Review (run Monday 8:00 AM)\n• Workflow 3: Closing-Week Checklist Watch (run weekdays for loans inside 7 days of closing)\n• Workflow 4: Stalled-File Alert (run Tuesdays & Thursdays at 1:00 PM)",
+        "Optional ('If It Works for You'): If you want to test an unattended scheduled Tinman run, paste Workflow 1 into ChatGPT > Scheduled > New task and inspect the first run. Because Better Okta access expires in up to 1 day (or sooner after inactivity), if the run says 'Tinman AI unavailable — reconnect through Okta,' pause the schedule and stick with Option A or B.",
+        "Log your daily routine, reminder, or optional schedule in your Task Register (name, loan number list to refresh each Friday, cadence, and how to pause). Remember: pausing Dot does NOT pause tasks in ChatGPT > Scheduled — always check both."
+      ],
+      "prompt_template": "Run my Weekday Morning 'Loan Files Needing Attention' Brief for today ([MY TIME ZONE]).\nUse the Tinman AI plugin ONLY — do not rely on Project files or earlier chats. If Tinman AI is disconnected or asks to sign in (1-day Okta expiry), stop immediately and reply: 'Tinman AI needs reconnection — go to Settings > Plugins > Tinman AI, sign in with Okta, and re-run this prompt manually in Dot.' Never invent data.\n\nACTIVE LOAN NUMBERS TO CHECK (update every Friday): [LOAN NUMBER 1], [LOAN NUMBER 2], [LOAN NUMBER 3]\n\nFor each loan number:\n1. Confirm exact loan number and borrower name\n2. Current stage and target closing date (if listed)\n3. Top roadblock or missing document holding up closing\n4. Any urgent borrower communication from the last 24–48 hours\n5. Single highest-priority action for me today\n\nEnd with: (a) Top 3 files needing attention first, and (b) a short manual task list for me to enter in Tinman or BNTouch (Tinman cannot create tasks).\n\nSTRICT RULES: Read-only only. No underwriting, no document uploads, no preapproval letters, no sending emails. Keep it under a 2-minute read.",
+      "prompt_label": "Workflow 1: Weekday Morning 'Loan Files Needing Attention' Brief (Default 1-Click Manual Run — Also Self-Contained)",
+      "expected_files": [],
+      "exercise": "Run Workflow 1 manually on 1 to 3 active loan numbers you own and verify the output in Tinman. Then set up the 'Recommended Scheduled Reminder' in ChatGPT > Scheduled for weekdays at 7:45 AM so you have a zero-failure daily habit.",
+      "safety": "Every Tinman routine or optional schedule must be strictly READ-ONLY — never schedule underwriting, final reviews, document uploads, or preapproval letters. Keep total scheduled tasks under the 15-task Enterprise limit, remember Enterprise Dots start billing Jan 14, 2027, and refresh your loan number list every Friday.",
+      "checklist": [
+        {
+          "key": "t08_1",
+          "label": "Tested Workflow 1 manually on active loan numbers you own and verified output in Tinman",
+          "required": true
+        },
+        {
+          "key": "t08_2",
+          "label": "Set up either the 1-Click Manual Run habit or the Recommended Scheduled Reminder in ChatGPT > Scheduled",
+          "required": true
+        },
+        {
+          "key": "t08_3",
+          "label": "Saved Workflows 2, 3, and 4 in your private Directives folder (all self-contained, no Project files)",
+          "required": true
+        },
+        {
+          "key": "t08_4",
+          "label": "Logged routines/schedules in your Task Register and verified how to reconnect Tinman via Better Okta",
+          "required": true
+        }
+      ],
+      "troubleshooting": "• Optional scheduled task fails overnight or says Tinman is disconnected: Expected whenever Better's 1-day Okta authorization has expired (or after inactivity). Pause the scheduled Tinman task and switch to Default Option A (1-click manual run) or Option B (Scheduled Reminder).\n• Brief checks old/closed loan numbers: Update the loan number list inside your saved prompt every Friday afternoon (takes 30 seconds).",
+      "prerequisites": [
+        "T02",
+        "T03",
+        "W1D5",
+        "W3D4"
+      ],
+      "video_url": null,
+      "video_brief": "",
+      "module_slug": "tinman-ai",
+      "step_images": {
+        "0": [
+          "/academy/screenshots/automate-tinman-workflows-with-dot-step01-01.png"
+        ],
+        "1": [
+          "/academy/screenshots/automate-tinman-workflows-with-dot-step02-01.png"
+        ],
+        "2": [
+          "/academy/screenshots/automate-tinman-workflows-with-dot-step03-01.png"
+        ]
+      },
+      "extra_prompts": [
+        {
+          "title": "Recommended Scheduled Reminder (ChatGPT > Scheduled — Never Fails on 1-Day Okta Expiry)",
+          "text": "Send me a short weekday morning reminder in ChatGPT at 7:45 AM ([MY TIME ZONE]):\n'Time for your 2-minute Tinman Morning Brief. Open Dot, reconnect Tinman AI via Better Okta if prompted (Settings > Plugins > Tinman AI), and paste your saved Workflow 1 prompt for your active loan numbers.'\n\nDo not call Tinman during this reminder — just deliver the reminder text."
+        },
+        {
+          "title": "Workflow 2: Weekly Monday Pipeline Review (1-Click Manual Run or Optional Schedule)",
+          "text": "Run my Weekly Monday Tinman Pipeline Review for this week ([MY TIME ZONE]).\nUse the Tinman AI plugin ONLY — do not rely on Project files. If Tinman AI is disconnected due to Better's 1-day Okta expiry, stop and tell me to reconnect via Settings > Plugins > Tinman AI and re-run manually in Dot. Never invent data.\n\nACTIVE LOAN NUMBERS TO REVIEW (update every Friday): [LOAN NUMBER 1], [LOAN NUMBER 2], [LOAN NUMBER 3], [LOAN NUMBER 4]\n\nOrganize the review into four sections:\n1. Closings in the next 14 days (loan number, borrower, target close date, remaining conditions)\n2. Files in processing or underwriting needing documents or follow-up this week\n3. Preapprovals or early-stage files needing a check-in\n4. Clean manual task list for my Monday pipeline meeting (loan number, borrower, task, owner, target due date — since Tinman cannot create tasks)\n\nSTRICT RULES: Read-only only. No loan modifications, no underwriting starts, no sent emails, no rate or approval guarantees."
+        },
+        {
+          "title": "Workflow 3: Closing-Week Checklist Watch (1-Click Manual Run or Optional Schedule)",
+          "text": "Run my Closing-Week Checklist Watch for today ([MY TIME ZONE]).\nUse the Tinman AI plugin ONLY — do not rely on Project files. If Tinman AI is disconnected due to Better's 1-day Okta expiry, stop and tell me to reconnect via Settings > Plugins > Tinman AI and re-run manually in Dot.\n\nLOANS CLOSING WITHIN 7 DAYS (update as files enter closing week): [LOAN NUMBER 1], [LOAN NUMBER 2]\n\nFor each loan number:\n1. Confirm exact loan number, borrower name, and target closing date\n2. Run a read-only closing disclosure checklist review and list every open item\n3. Flag any missing borrower documents, unresolved conditions, or recent communication gaps\n4. Draft one short, calm borrower or partner update email if action is needed (zero exclamation points, labeled 'DRAFT FOR ADVISOR REVIEW', no guaranteed closing dates)\n\nSTRICT RULES: Read-only only. Do NOT run a live final review, do NOT modify the loan, and do NOT send any email."
+        },
+        {
+          "title": "Workflow 4: Stalled-File Alert (1-Click Manual Run or Optional Tue/Thu Schedule)",
+          "text": "Run my Stalled-File Alert for today ([MY TIME ZONE]).\nUse the Tinman AI plugin ONLY — do not rely on Project files. If Tinman AI is disconnected due to Better's 1-day Okta expiry, stop and tell me to reconnect via Settings > Plugins > Tinman AI and re-run manually in Dot.\n\nACTIVE LOAN NUMBERS TO MONITOR: [LOAN NUMBER 1], [LOAN NUMBER 2], [LOAN NUMBER 3], [LOAN NUMBER 4]\nSTALLED THRESHOLD: Flag any file with no meaningful movement or borrower response in [3] or more business days.\n\nFor each stalled file only:\n1. Confirm exact loan number and borrower name\n2. Last communication or activity date shown in Tinman\n3. What is blocking progress (missing borrower doc, open task, or third-party item)\n4. A short, calm draft check-in email in plain English (zero exclamation points, labeled 'DRAFT FOR ADVISOR REVIEW', no rate or approval guarantees)\n\nIf no files are stalled, simply say 'No stalled files found among the listed loan numbers.' STRICT RULES: Read-only only. No live actions, no sent emails."
+        }
+      ],
+      "step_image_alts": {
+        "/academy/screenshots/automate-tinman-workflows-with-dot-step01-01.png": "Dot message box with Workflow 1 (Weekday Morning Brief) prompt pasted",
+        "/academy/screenshots/automate-tinman-workflows-with-dot-step02-01.png": "ChatGPT Scheduled > New task modal with the Scheduled Morning Reminder prompt and weekday 7:45 AM schedule",
+        "/academy/screenshots/automate-tinman-workflows-with-dot-step03-01.png": "Dot message box with Workflow 2 (Weekly Monday Pipeline Review) prompt pasted"
+      },
+      "example_output": {
+        "title": "EXAMPLE OUTPUT — Morning Brief or Reconnect Notice (Fictional — For Illustration Only)",
+        "text": "• When connected: Lists Top 3 files needing attention first, roadblocks, and a clean manual task list.\n• When Better Okta 1-day access has expired: 'Tinman AI needs reconnection — go to Settings > Plugins > Tinman AI, sign in with Okta, and re-run this prompt manually in Dot.' (Zero invented data.)"
+      }
+    },
+    {
+      "id": "W3D13",
+      "module": 8,
       "position": 1,
       "title": "Pipeline and Meeting Follow-Through",
       "slug": "pipeline-meeting-follow-through-and-crm-tasks",
@@ -1249,7 +2018,7 @@
     },
     {
       "id": "B02",
-      "module": 7,
+      "module": 8,
       "position": 2,
       "title": "Advanced Prompting and Research",
       "slug": "advanced-prompting-and-research",
@@ -1261,7 +2030,7 @@
       "why": "Vague prompts produce vague outputs. Mastering structured prompting and evidence-based research means every output you get from AI is worth reviewing — not starting over.",
       "steps": [
         "Open your Dot (or a new ChatGPT chat) and copy the prompt framework below. Use it on a simple fictional writing task — test it and see the difference.",
-        "Now open a separate chat for a research task that involves facts (rates, program limits, statistics). Ask for source links, dates, geography, and assumptions. Verify 2 sources yourself.",
+        "Now open a separate chat for a research task that involves facts (rates, program limits, statistics). Ask for source links, dates, geography, and assumptions. Verify 2 sources yourself.\n\nTinman AI note: When researching lending rules — such as 1099 / self-employed income, physician loans, investor overlays, or Tinman workflow steps — use the Tinman AI plugin's Guidelines tool (see T06) instead of general web search, and still require exact guideline references, missing-input flags, and underwriting confirmation before quoting a borrower.",
         "Compare the structured output to what you'd get from a vague prompt like 'write me an email about this.' Note what was flagged, what was verified, and what was different about the quality."
       ],
       "prompt_template": "ROLE: Help me as a mortgage business assistant.\nGOAL: [what must be accomplished]\nCONTEXT: [audience, business situation, relevant approved playbook]\nINPUTS: [source text/files/links; mark fictional if practice]\nOUTPUT: [format, length, required fields]\nRULES: use the voice guide when supplied, no unsupported claims, cite current sources when relevant, use draft-only/read-only, do not assume missing facts or take actions.\nCHECK: before delivering, list any missing information, check one important detail against the supplied source and explain what is verified versus assumed. If anything blocks the task, stop and describe the fallback.",
@@ -1302,7 +2071,7 @@
     },
     {
       "id": "B03",
-      "module": 7,
+      "module": 8,
       "position": 3,
       "title": "Meeting Prep and Reusable Skills",
       "slug": "meeting-prep-and-reusable-skills",
@@ -1353,7 +2122,7 @@
     },
     {
       "id": "B04",
-      "module": 7,
+      "module": 8,
       "position": 4,
       "title": "AI Sales Coaching",
       "slug": "ai-sales-coaching",
@@ -1401,7 +2170,7 @@
     },
     {
       "id": "B05",
-      "module": 7,
+      "module": 8,
       "position": 5,
       "title": "Business Dashboard and Reporting",
       "slug": "business-dashboard-and-reporting",
@@ -1450,7 +2219,7 @@
     },
     {
       "id": "B06",
-      "module": 7,
+      "module": 8,
       "position": 6,
       "title": "Website and Personal Brand Audit",
       "slug": "website-and-personal-brand-audit",
@@ -1498,7 +2267,7 @@
     },
     {
       "id": "B07",
-      "module": 7,
+      "module": 8,
       "position": 7,
       "title": "Image and Video Content",
       "slug": "image-and-video-content",
@@ -1546,7 +2315,7 @@
     },
     {
       "id": "B08",
-      "module": 7,
+      "module": 8,
       "position": 8,
       "title": "Documents, Spreadsheets and Presentations",
       "slug": "documents-spreadsheets-and-presentations",
@@ -1595,7 +2364,7 @@
     },
     {
       "id": "B09",
-      "module": 7,
+      "module": 8,
       "position": 9,
       "title": "Advanced Integrations and Automation Reliability",
       "slug": "advanced-integrations-and-automation-reliability",

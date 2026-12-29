@@ -16,6 +16,7 @@ const WEEK_THEME = [
   { accent: '#5BCBF5', bg: 'linear-gradient(135deg,#0A2540 0%,#0F3460 100%)', badge: 'Week 4', icon: '☀️' },
   { accent: '#818CF8', bg: 'linear-gradient(135deg,#1E1B4B 0%,#312E81 100%)', badge: 'Week 5', icon: '🤝' },
   { accent: '#34D399', bg: 'linear-gradient(135deg,#064E3B 0%,#065F46 100%)', badge: 'Week 6', icon: '🚀' },
+  { accent: '#818CF8', bg: 'linear-gradient(135deg,#1E1B4B 0%,#312E81 100%)', badge: 'Tinman', icon: '🗂️' },
   { accent: '#FBBF24', bg: 'linear-gradient(135deg,#451A03 0%,#78350F 100%)', badge: 'Bonus', icon: '⭐' },
 ]
 

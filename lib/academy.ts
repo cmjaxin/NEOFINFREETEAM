@@ -13,6 +13,11 @@ export interface ChecklistItem {
   required: boolean
 }
 
+export type StepBlock =
+  | { type: 'image'; src: string; alt: string }
+  | { type: 'text'; text: string }
+  | { type: 'prompt' | 'example' | 'note'; title: string; text: string }
+
 export interface AcademyLesson {
   id: string
   module: number
@@ -35,6 +40,10 @@ export interface AcademyLesson {
   checklist: ChecklistItem[]
   troubleshooting: string
   done_when?: string
+  summary?: string
+  step_image_alts?: Record<string, string>
+  step_blocks?: Record<string, StepBlock[]>
+  example_output?: { title: string; text: string }
   prerequisites: string[]
   video_url: string | null
   video_brief: string

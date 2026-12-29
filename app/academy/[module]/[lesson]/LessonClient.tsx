@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import type { AcademyLesson, AcademyModule } from '@/lib/academy'
+import type { AcademyLesson, AcademyModule, StepBlock } from '@/lib/academy'
 import Link from 'next/link'
 import HelpChat from './HelpChat'
 
@@ -20,7 +20,8 @@ const WEEK_ACCENT: Record<number, string> = {
   4: '#5BCBF5',
   5: '#818CF8',
   6: '#34D399',
-  7: '#FBBF24',
+  7: '#818CF8',
+  8: '#FBBF24',
 }
 
 function CopyButton({ text }: { text: string }) {
@@ -42,6 +43,39 @@ function CopyButton({ text }: { text: string }) {
     >
       {copied ? '✓ Copied' : '⎘ Copy Prompt'}
     </button>
+  )
+}
+
+function ExampleBox({ title, text }: { title: string; text: string }) {
+  return (
+    <div style={{ border: '1px dashed rgba(255,255,255,0.3)', borderRadius: 12, padding: '16px 20px', margin: '14px 0 28px' }}>
+      <div style={{ fontSize: 11, fontWeight: 800, color: '#FBBF24', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>Fictional example, not real data</div>
+      <div style={{ fontSize: 13, fontWeight: 700, color: C.text, marginBottom: 6 }}>{title}</div>
+      <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{text}</div>
+    </div>
+  )
+}
+
+function StepExtra({ block, accent }: { block: StepBlock; accent: string }) {
+  if (block.type === 'image') return (
+    <a href={block.src} target="_blank" rel="noopener noreferrer" style={{ display: 'block', marginTop: 14 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={block.src} alt={block.alt} loading="lazy" style={{ width: '100%', borderRadius: 8, border: '1px solid rgba(255,255,255,0.08)', cursor: 'zoom-in', display: 'block' }} />
+    </a>
+  )
+  if (block.type === 'text') return <p style={{ fontSize: 14.5, lineHeight: 1.7, color: C.text, whiteSpace: 'pre-line' }}>{block.text}</p>
+  if (block.type === 'example') return <ExampleBox title={block.title} text={block.text} />
+  if (block.type === 'note') return (
+    <div style={{ borderLeft: `3px solid ${accent}`, padding: '4px 14px', margin: '14px 0', fontSize: 13.5, color: C.text, lineHeight: 1.6 }}>
+      <strong>{block.title}</strong><br />{block.text}
+    </div>
+  )
+  return (
+    <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, margin: '14px 0' }}>
+      <div style={{ fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 12 }}>{block.title}</div>
+      <div style={{ fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC', lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word', marginBottom: 16 }}>{block.text}</div>
+      <CopyButton text={block.text} />
+    </div>
   )
 }
 
@@ -209,9 +243,9 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {/* Day badge + title */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
               <div style={{ background: accent, color: C.navy, fontSize: 10, fontWeight: 900, padding: '4px 12px', borderRadius: 20, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                {lesson.module === 0 ? 'Setup' : lesson.module === 7 ? `Lab ${lesson.position}` : `Week ${lesson.module} · Lesson ${lesson.position}`}
+                {lesson.module === 0 ? 'Setup' : lesson.module === 8 ? `Lab ${lesson.position}` : lesson.module === 7 ? `Tinman · Lesson ${lesson.position}` : `Week ${lesson.module} · Lesson ${lesson.position}`}
               </div>
-              {!lesson.required && (
+              {lesson.module === 8 && (
                 <div style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.4)', fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 20 }}>Bonus</div>
               )}
               {isCompleted && (
@@ -257,11 +291,12 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                 {lesson.steps.map((step, i) => {
                   const done = !!completedSteps[i]
                   const imgs: string[] = lesson.step_images?.[String(i)] ?? []
+                  const blocks = lesson.step_blocks?.[String(i)] ?? []
                   return (
                     <div key={i} style={{
                       background: done ? 'rgba(22,163,74,0.06)' : 'transparent',
                       border: `1px solid ${done ? 'rgba(22,163,74,0.2)' : 'transparent'}`,
-                      borderRadius: 10, padding: done || imgs.length ? '12px 14px' : '4px 0',
+                      borderRadius: 10, padding: done || imgs.length || blocks.length ? '12px 14px' : '4px 0',
                       transition: 'all 0.2s',
                     }}>
                       <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
@@ -296,7 +331,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={src}
-                                alt={`Step ${i + 1} screenshot ${j + 1}`}
+                                alt={lesson.step_image_alts?.[src] ?? `Step ${i + 1} screenshot ${j + 1}`}
                                 loading="lazy"
                                 style={{
                                   width: '100%', borderRadius: 8,
@@ -308,6 +343,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                           ))}
                         </div>
                       )}
+                      {blocks.map((b, j) => <StepExtra key={j} block={b} accent={accent} />)}
                     </div>
                   )
                 })}
@@ -358,6 +394,8 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               ) : <div key={p.title}>{card}</div>
             })}
 
+            {lesson.example_output && <ExampleBox title={lesson.example_output.title} text={lesson.example_output.text} />}
+
             {/* Exercise */}
             {lesson.exercise && (
               <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12, padding: '18px 20px', marginBottom: 28 }}>
@@ -370,7 +408,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {lesson.safety && (
               <div style={{ background: 'rgba(251,191,36,0.06)', border: '1px solid rgba(251,191,36,0.2)', borderRadius: 10, padding: '14px 18px', marginBottom: 28 }}>
                 <div style={{ fontSize: 10, fontWeight: 800, color: '#FBBF24', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>⚠ Safety Note</div>
-                <p style={{ margin: 0, fontSize: 13.5, color: 'rgba(255,255,255,0.65)', lineHeight: 1.6 }}>{lesson.safety}</p>
+                <p style={{ margin: 0, fontSize: 13.5, color: 'rgba(255,255,255,0.65)', lineHeight: 1.6, whiteSpace: 'pre-line' }}>{lesson.safety}</p>
               </div>
             )}
 
@@ -439,7 +477,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {lesson.troubleshooting && (
               <details style={{ marginTop: 28 }}>
                 <summary style={{ fontSize: 13, color: 'rgba(255,255,255,0.3)', cursor: 'pointer', userSelect: 'none' }}>Having trouble?</summary>
-                <p style={{ marginTop: 10, fontSize: 13.5, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6 }}>{lesson.troubleshooting}</p>
+                <p style={{ marginTop: 10, fontSize: 13.5, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6, whiteSpace: 'pre-line' }}>{lesson.troubleshooting}</p>
               </details>
             )}
 

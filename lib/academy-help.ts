@@ -39,6 +39,8 @@ function lessonText(l: AcademyLesson): string {
     `STEPS:\n${l.steps.map((s, i) => `Step ${i + 1}: ${s}`).join('\n')}`,
     l.prompt_template && `PROMPT (under the heading "${l.prompt_label ?? 'Paste into Dot'}"):\n${l.prompt_template}`,
     ...(l.extra_prompts ?? []).map(p => `EXTRA PROMPT "${p.title}":\n${p.text}`),
+    ...Object.entries(l.step_blocks ?? {}).flatMap(([i, bs]) => bs.map(b =>
+      b.type === 'image' || b.type === 'example' ? '' : `STEP ${Number(i) + 1} ALSO: ${b.text}`)),
     l.exercise && `PRACTICE: ${l.exercise}`,
     l.safety && `SAFETY NOTE: ${l.safety}`,
     `CHECKLIST:\n${l.checklist.map(c => `- ${c.label}`).join('\n')}`,
