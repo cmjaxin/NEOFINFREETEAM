@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
-import { lessons, modules, type AcademyLesson } from './academy'
+import { lessons, modules, PLUGINS, PLUGIN_HOWTO, TINMAN_PLUGIN, type AcademyLesson } from './academy'
 
 export const HELP_DAILY_LIMIT = 20
 export const HELP_MAX_QUESTION = 1000
@@ -40,7 +40,8 @@ function lessonText(l: AcademyLesson): string {
     l.prompt_template && `PROMPT (under the heading "${l.prompt_label ?? 'Paste into Dot'}"):\n${l.prompt_template}`,
     ...(l.extra_prompts ?? []).map(p => `EXTRA PROMPT "${p.title}":\n${p.text}`),
     ...Object.entries(l.step_blocks ?? {}).flatMap(([i, bs]) => bs.map(b =>
-      b.type === 'image' || b.type === 'example' ? '' : `STEP ${Number(i) + 1} ALSO: ${b.text}`)),
+      b.type === 'image' || b.type === 'example' || b.type === 'plugins' ? '' : `STEP ${Number(i) + 1} ALSO: ${b.text}`)),
+    (l.id === 'SETUP' || l.id === 'T06') && `PLUGINS (in the 'Plugins: links and how to install' dropdown):\n${PLUGIN_HOWTO.join('\n')}\n${[...PLUGINS, TINMAN_PLUGIN].map(p => `- ${p.name}: ${p.url}`).join('\n')}`,
     l.exercise && `PRACTICE: ${l.exercise}`,
     l.safety && `SAFETY NOTE: ${l.safety}`,
     `CHECKLIST:\n${l.checklist.map(c => `- ${c.label}`).join('\n')}`,

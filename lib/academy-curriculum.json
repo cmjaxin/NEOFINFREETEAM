@@ -6,8 +6,8 @@
     "modules": [
       {
         "position": 0,
-        "title": "Before Day 1: Setup Call",
-        "description": "A call to test your logins and tools and record your starting numbers.",
+        "title": "Before Day 1: Get Set Up",
+        "description": "Test your logins, install your plugins and record your starting numbers. You can do it all yourself.",
         "slug": "setup"
       },
       {
@@ -65,34 +65,34 @@
       "id": "SETUP",
       "module": 0,
       "position": 1,
-      "title": "Setup Call: Test Logins and Install Plugins",
+      "title": "Get Set Up: Logins and Plugins",
       "slug": "setup-call",
       "estimated_minutes": 30,
       "required": true,
       "module_slug": "setup",
-      "objective": "Get every login, tool and plugin working before Week 1, and record where you are starting.",
-      "concept": "Set up once, with help. Then every lesson can be about your business instead of passwords.",
-      "why": "A blocked login on Day 1 costs a whole lesson. Fix it on a call first.",
+      "objective": "Get your logins and plugins working before Week 1, and record where you are starting.",
+      "concept": "Set up once. Then every lesson can be about your business instead of passwords.",
+      "why": "A blocked login on Day 1 costs a whole lesson. Fix it first.",
       "steps": [
-        "Book your 1-on-1 setup call with your instructor before Week 1.",
-        "On the call, sign in to ChatGPT with your NEO company account and confirm the workspace.",
-        "Test your Outlook email and calendar sign-in.",
-        "Test your Tinman sign-in.",
-        "Install the 8 NEO plugins from the list your instructor gives you. Note any that are blocked and who will fix it.",
+        "Go to chatgpt.com and sign in with your NEO company account, not a personal one. Confirm the workspace in the account menu.",
+        "Test your Outlook email and calendar: open both and make sure you can see today's mail and meetings.",
+        "Connect Tinman AI: open the Tinman link in the plugin list below, click '+ Connect' and sign in with your own Better Okta login. Tinman lesson 1 (T01) shows each screen.",
+        "Install the 8 plugins. Open 'Plugins: links and how to install' below, open each link and click 'Install plugin'. If one already shows 'Try in chat', you have it.",
+        "Test one: start a new chat, type @Second, pick Second Mortgage Master and ask 'What is the minimum FICO?' The answer should cite a guideline.",
         "Copy the prompt below and record your starting numbers for last week. You will compare against them every Friday."
       ],
       "prompt_template": "Record my academy starting numbers. Ask me one at a time for last week's: (1) hours I spent on email, follow-up and admin, (2) past clients I contacted, (3) Realtor conversations I had. Label estimates as estimates. Give me a three-line baseline with today's date that I can save. Do not guess any number.",
-      "exercise": "Save your baseline where you can find it on Friday.",
-      "safety": "Never read a password or verification code aloud or paste it into chat, including on the call.",
+      "exercise": "Save your starting numbers where you can find them on Friday.",
+      "safety": "Never paste a password or verification code into chat.",
       "checklist": [
         {
           "key": "logins_tested",
-          "label": "ChatGPT, Outlook and Tinman sign-ins tested",
+          "label": "ChatGPT, Outlook and Tinman sign-ins work",
           "required": true
         },
         {
           "key": "plugins_installed",
-          "label": "Plugins installed, or blocked ones listed with an owner",
+          "label": "All 8 plugins installed, or blocked ones reported to IT",
           "required": true
         },
         {
@@ -101,14 +101,14 @@
           "required": true
         }
       ],
-      "troubleshooting": "If something is blocked, write down the exact message and send it to your instructor.",
+      "troubleshooting": "Plugin missing or blocked? Check you are in the company workspace, not a personal account. If it still says blocked, take a screenshot and open a ticket with IT or your ChatGPT admin.",
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
       "expected_files": [],
       "step_images": {},
       "extra_prompts": [],
-      "done_when": "Done when your logins work, the plugins are installed or listed as blocked, and your baseline is saved."
+      "done_when": "Done when your logins work, the 8 plugins are installed or reported as blocked, and your starting numbers are saved."
     },
     {
       "id": "W1D1",
@@ -474,7 +474,7 @@
       "position": 3,
       "title": "Preapproval Letters With Tinman",
       "slug": "tinman-preapproval-letter",
-      "estimated_minutes": 30,
+      "estimated_minutes": 2,
       "required": true,
       "module_slug": "week-2-inbox",
       "objective": "Connect Tinman and learn the safe way to create preapproval letters, using the lessons in the Tinman AI module.",
@@ -582,7 +582,7 @@
         "Check at least 2 results against the actual email or note. Confirm the date they said it and that you have not already followed up.",
         "Save the list to your pipeline sheet in Drive. Skip anyone who has opted out, has not given permission, was contacted recently or already replied.",
         "Read each draft, edit it to sound like you, and send the ones you approve.\n\nTinman AI note: If any reactivated contact already has an active or prior loan number in Tinman, run a quick read-only Tinman snapshot (T03) before sending your reconnect email so you know their exact file status, recent communications, and missing items — without ever pasting borrower PII into outside tools.",
-        "On Friday, run the scoreboard prompt: hours saved, past clients contacted and Realtor conversations, compared with your setup call baseline."
+        "On Friday, run the scoreboard prompt: hours saved, past clients contacted and Realtor conversations, compared with your starting numbers."
       ],
       "prompt_template": "I want to find my January reactivation opportunities. Look through the records I've provided and find anyone who explicitly said they wanted to reconnect in January or after the holidays — in messages or notes from September 1 through December 31 of last year.\n\nFor each person, tell me:\n- Their name and record\n- What they actually said (the specific message or note)\n- When they said it\n- When I last contacted them\n- Whether they're opted in to follow-up\n\nRemove from the list:\n- Anyone who has opted out\n- Anyone I've already followed up with since they made the request\n- Anyone where the timing is vague ('sometime next year' doesn't count)\n- Duplicates — use the most recent record\n\nFor the people who qualify, draft a short, warm reconnect message in my voice. No rate predictions, no payment comparisons, no savings claims. One simple question to open the conversation.\n\nAnything you're not sure about — flag it separately so I can decide. Draft only. I send.\n\nRECORDS TO REVIEW (paste your pipeline sheet rows or approved records, or write 'Search my connected Outlook Email from Sept 1 to Dec 31'): [paste here]",
       "exercise": "Build the list from your real records and contact at least one person on it.",
@@ -613,7 +613,7 @@
       "extra_prompts": [
         {
           "title": "Friday scoreboard",
-          "text": "Build my Friday scoreboard. Compare this week with my setup call baseline: (1) estimated hours saved, (2) past clients contacted, (3) Realtor conversations. Use only my log and the sent mail I approve. Drafts do not count. Label estimates, and say unavailable if data is missing. Then list up to 10 people to call next with the reason.\n\nMY BASELINE AND LOG: [paste here]"
+          "text": "Build my Friday scoreboard. Compare this week with my starting numbers: (1) estimated hours saved, (2) past clients contacted, (3) Realtor conversations. Use only my log and the sent mail I approve. Drafts do not count. Label estimates, and say unavailable if data is missing. Then list up to 10 people to call next with the reason.\n\nMY BASELINE AND LOG: [paste here]"
         }
       ],
       "done_when": "Done when your list is saved, two rows are checked and one real message is sent by you."
@@ -1137,7 +1137,7 @@
         "Optional: before a big business decision, run the pressure test prompt below so you hear the case against it too."
       ],
       "prompt_template": "Use my approved profile, voice guide, operating rules, playbook index, connection matrix, skills, task register, Friday scoreboard and time log [provide approved summaries]. Create my Personal AI Operating System: what I do and what AI helps with; top operating rules; reference index/owners; each usable connection and fallback; each skill and trigger; scheduled tasks and review/stop controls; known limitations and unresolved approvals. Separate verified live, verified test, manual and blocked workflows. Build a 90-day roadmap with 3 improvements (one per 30 days), goal, inputs/outputs, owner, prerequisite approvals, pilot/test plan, target weekly minutes saved, measurement and review date. Include a weekly 30-minute operator review: update one playbook, verify runs, check sources, inspect permission changes, resolve exceptions. No new automation or access changes without approval. Do not invent savings or claim a live integration is ready. End with a one-page summary and capstone checklist.",
-      "exercise": "Compare your scoreboard with your setup call baseline and share the three numbers in the weekly class.",
+      "exercise": "Compare your scoreboard with your starting numbers and share the three numbers in the weekly class.",
       "safety": "Use approved manual mode until an integration is available. Complete follow-up remediation with instructor before enabling live automation. No invented savings or capabilities.",
       "checklist": [
         {
@@ -1731,6 +1731,9 @@
       },
       "step_blocks": {
         "3": [
+          {
+            "type": "plugins"
+          },
           {
             "type": "image",
             "src": "/academy/screenshots/research-lending-guidelines-with-tinman-step04-01.png",

@@ -16,7 +16,29 @@ export interface ChecklistItem {
 export type StepBlock =
   | { type: 'image'; src: string; alt: string }
   | { type: 'text'; text: string }
+  | { type: 'plugins' }
   | { type: 'prompt' | 'example' | 'note'; title: string; text: string }
+
+export const PLUGINS = [
+  { name: "FinFree Sales Coach (Loan Atlas Sales Coach)", url: 'https://chatgpt.com/plugins/Plugin_201c8852a6cc8191b1b8c8ba4d1b90e3' },
+  { name: "Better Jumbo & Non-Delegated Deal Desk", url: 'https://chatgpt.com/plugins/Plugin_d0a2b72e801481918d91fd3c174cd684' },
+  { name: "Better HELOC Income Analysis & Underwriting Guide", url: 'https://chatgpt.com/plugins/Plugin_4ab23c4c441c8191917879bd83111eab' },
+  { name: "FinFree Appraisal GURU", url: 'https://chatgpt.com/plugins/Plugin_1007a7644a808191a4587ebcbfcf2136' },
+  { name: "Wholesale Deal Desk", url: 'https://chatgpt.com/plugins/Plugin_5677f34c25f48191b52ef8a0714fc21f' },
+  { name: "Second Mortgage Master", url: 'https://chatgpt.com/plugins/Plugin_e75c92427b5c8191810abadf1e389ab4' },
+  { name: "NEO Medical Professional Guideline Assistant", url: 'https://chatgpt.com/plugins/Plugin_80b1a284bc5881918e1ab75274f2f7ac' },
+  { name: "Flyhomes Buy Before You Sell", url: 'https://chatgpt.com/plugins/Plugin_32446e5752148191b91fe6af968589a3' },
+]
+
+export const TINMAN_PLUGIN = { name: 'Tinman AI (connect with Better Okta)', url: 'https://chatgpt.com/plugins/plugin_asdk_app_6aff9090b25c8191ba88b5ae97b04ef2' }
+
+export const PLUGIN_HOWTO = [
+  'Open the plugin link and sign in to ChatGPT if it asks.',
+  "Click 'Install plugin' in the top right. It installs in a few seconds and the button changes to 'Try in chat'.",
+  "To use it, click 'New chat' in the left sidebar.",
+  "Type @ and the start of the plugin name (for example '@Second'), then click it or press Enter. You can also click '+' in the message box and pick it.",
+  'Type your question after the plugin tag and press Enter. A guideline answer cites the guideline and page it came from.',
+]
 
 export interface AcademyLesson {
   id: string

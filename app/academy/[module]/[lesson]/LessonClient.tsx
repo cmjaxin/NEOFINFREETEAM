@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { PLUGINS, PLUGIN_HOWTO, TINMAN_PLUGIN } from '@/lib/academy'
 import type { AcademyLesson, AcademyModule, StepBlock } from '@/lib/academy'
 import Link from 'next/link'
 import HelpChat from './HelpChat'
@@ -56,6 +57,45 @@ function ExampleBox({ title, text }: { title: string; text: string }) {
   )
 }
 
+function Bulleted({ text }: { text: string }) {
+  const style = { fontSize: 15, color: C.text, lineHeight: 1.75, margin: 0 }
+  const groups: { bullet: boolean; lines: string[] }[] = []
+  for (const line of text.split('\n').filter(l => l.trim())) {
+    const bullet = line.trim().startsWith('•')
+    const clean = bullet ? line.trim().slice(1).trim() : line
+    const last = groups[groups.length - 1]
+    if (last && last.bullet === bullet) last.lines.push(clean)
+    else groups.push({ bullet, lines: [clean] })
+  }
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      {groups.map((g, i) => g.bullet
+        ? <ul key={i} style={{ ...style, paddingLeft: 22, listStyle: 'disc' }}>{g.lines.map(l => <li key={l} style={{ marginBottom: 6 }}>{l}</li>)}</ul>
+        : <p key={i} style={{ ...style, whiteSpace: 'pre-line' }}>{g.lines.join('\n')}</p>)}
+    </div>
+  )
+}
+
+function PluginList({ accent }: { accent: string }) {
+  return (
+    <details style={{ border: `1px solid ${C.cardBorder}`, background: C.card, borderRadius: 12, padding: '14px 18px', margin: '14px 0 24px' }}>
+      <summary style={{ cursor: 'pointer', fontSize: 14, fontWeight: 800, color: accent }}>Plugins: links and how to install</summary>
+      <div style={{ fontSize: 14, color: C.text, lineHeight: 1.7, marginTop: 12 }}>
+        <strong>How to install and use</strong>
+        <ol style={{ margin: '6px 0 16px', paddingLeft: 20 }}>{PLUGIN_HOWTO.map(s => <li key={s}>{s}</li>)}</ol>
+        <strong>The 8 plugins</strong>
+        <ul style={{ margin: '6px 0 16px', paddingLeft: 20 }}>
+          {PLUGINS.map(p => <li key={p.url}><a href={p.url} target="_blank" rel="noopener noreferrer" style={{ color: accent }}>{p.name}</a></li>)}
+        </ul>
+        <strong>Loan file tool</strong>
+        <ul style={{ margin: '6px 0 0', paddingLeft: 20 }}>
+          <li><a href={TINMAN_PLUGIN.url} target="_blank" rel="noopener noreferrer" style={{ color: accent }}>{TINMAN_PLUGIN.name}</a></li>
+        </ul>
+      </div>
+    </details>
+  )
+}
+
 function StepExtra({ block, accent }: { block: StepBlock; accent: string }) {
   if (block.type === 'image') return (
     <a href={block.src} target="_blank" rel="noopener noreferrer" style={{ display: 'block', marginTop: 14 }}>
@@ -63,6 +103,7 @@ function StepExtra({ block, accent }: { block: StepBlock; accent: string }) {
       <img src={block.src} alt={block.alt} loading="lazy" style={{ width: '100%', borderRadius: 8, border: '1px solid rgba(255,255,255,0.08)', cursor: 'zoom-in', display: 'block' }} />
     </a>
   )
+  if (block.type === 'plugins') return <PluginList accent={accent} />
   if (block.type === 'text') return <p style={{ fontSize: 14.5, lineHeight: 1.7, color: C.text, whiteSpace: 'pre-line' }}>{block.text}</p>
   if (block.type === 'example') return <ExampleBox title={block.title} text={block.text} />
   if (block.type === 'note') return (
@@ -72,7 +113,7 @@ function StepExtra({ block, accent }: { block: StepBlock; accent: string }) {
   )
   return (
     <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, margin: '14px 0' }}>
-      <div style={{ fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 12 }}>{block.title}</div>
+      <div style={{ fontSize: 14, fontWeight: 800, color: C.white, marginBottom: 12 }}>{block.title}</div>
       <div style={{ fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC', lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word', marginBottom: 16 }}>{block.text}</div>
       <CopyButton text={block.text} />
     </div>
@@ -281,7 +322,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {/* Concept */}
             <div style={{ marginBottom: 36 }}>
               <h2 style={{ fontSize: 11, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 14 }}>The Concept</h2>
-              <p style={{ fontSize: 15, color: C.text, lineHeight: 1.75, margin: 0 }}>{lesson.concept}</p>
+              <Bulleted text={lesson.concept} />
             </div>
 
             {/* Steps */}
@@ -361,12 +402,14 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               </div>
             )}
 
+            {lesson.id === 'SETUP' && <PluginList accent={accent} />}
+
             {/* Prompt block */}
             {lesson.prompt_template && (
               <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
                 <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Your Prompt</div>
-                  <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>{lesson.prompt_label ?? 'Paste into Dot'}</span>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: C.white, textAlign: 'right' }}>{lesson.prompt_label ?? 'Paste into Dot'}</span>
                 </div>
                 <div style={{
                   padding: '20px',
@@ -384,7 +427,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {lesson.extra_prompts?.map(p => {
               const card = (
               <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
-                <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{p.title}</div>
+                <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, fontSize: 14, fontWeight: 800, color: C.white }}>{p.title}</div>
                 <div style={{ padding: 20, fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC', lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                   {p.text}
                 </div>
