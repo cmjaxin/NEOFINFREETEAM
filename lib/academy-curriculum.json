@@ -74,7 +74,7 @@
       "concept": "Set up once. Then every lesson can be about your business instead of passwords.",
       "why": "A blocked login on Day 1 costs a whole lesson. Fix it first.",
       "steps": [
-        "Go to chatgpt.com and sign in with your NEO company account, not a personal one. Confirm the workspace in the account menu.",
+        "Go to chatgpt.com and sign in with your Better Enterprise account, not a personal one. Confirm the workspace in the account menu.",
         "Test your Outlook email and calendar: open both and make sure you can see today's mail and meetings.",
         "Connect Tinman AI: open the Tinman link in the plugin list below, click '+ Connect' and sign in with your own Better Okta login. Tinman lesson 1 (T01) shows each screen.",
         "Install the 8 plugins. Open 'Plugins: links and how to install' below, open each link and click 'Install plugin'. If one already shows 'Try in chat', you have it.",
@@ -123,7 +123,7 @@
       "concept": "Think of Dot like a new hire. Your Master Rulebook has the rules that apply to everything — things like never send without review, never make up facts. A directive is a step-by-step guide for one specific job. Keep them separate. When you catch yourself explaining the same correction three times, have Dot turn it into a rule — but you approve it before it's saved.",
       "why": "Without clear boundaries from day one, AI tools can take actions you didn't intend, mix personal and company data, or create problems for you. Five minutes of setup now prevents a lot of headaches later.",
       "steps": [
-        "Go to chatgpt.com. Sign in with your NEO company account — not a personal account. Confirm you're in the correct workspace in the account menu at the top right.",
+        "Go to chatgpt.com. Sign in with your Better Enterprise account — not a personal account. Confirm you're in the correct workspace in the account menu at the top right.",
         "Open chatgpt.com/dots in a new tab. Follow the prompts to name your Dot and set up its profile. If your company account doesn't support Dots, just use a named ChatGPT conversation.",
         "In Settings > Personalization, check that memory is on and Custom Instructions are ready. In your Dot's profile, review Behavior/Customize. Keep local computer access OFF and don't connect any apps today.",
         "Copy the setup prompt below and paste it into your Dot. Answer the two questions Dot asks (your workspace and top 3 tasks), review the standing instructions it proposes, then confirm or save them. Keep a copy in a folder you control.",
@@ -1195,7 +1195,7 @@
       "concept": "Tinman AI is a ChatGPT plugin that connects directly to our team's loan origination system (LOS) using your own Better Okta account (your better.com login). For security, Better's authorization lasts up to 1 day (and may expire sooner after inactivity), so reconnecting takes just two clicks whenever prompted. Today you will only run read-only checks.",
       "why": "Jumping between your LOS, your inbox, and your notes wastes time on every active file. Connecting Tinman AI to Dot lets you pull loan details, missing documents, communications, and roadblocks in plain English in seconds — while keeping you in full control.",
       "steps": [
-        "Sign in to chatgpt.com using your Better / NEO company account (never a personal ChatGPT account) and confirm you are in the Better Mortgage Enterprise workspace. Then open the Tinman AI plugin link in a new tab: https://chatgpt.com/plugins/plugin_asdk_app_6aff9090b25c8191ba88b5ae97b04ef2 — you will see a '+ Connect' button at the top right.",
+        "Sign in to chatgpt.com using your Better Enterprise account (never a personal ChatGPT account) and confirm you are in the Better Mortgage Enterprise workspace. Then open the Tinman AI plugin link in a new tab: https://chatgpt.com/plugins/plugin_asdk_app_6aff9090b25c8191ba88b5ae97b04ef2 — you will see a '+ Connect' button at the top right.",
         "Click '+ Connect'. A new browser tab opens to the Better Mortgage sign-in page, titled 'Sign in | Better Mortgage', with a single 'Sign in with Okta' button. Click 'Sign in with Okta' and sign in with your own Better Okta login (your better.com account — not a separate LOS password).",
         "The 'Authorize ChatGPT' page (OAuth access request) appears. Confirm it shows 'Signed in as' your better.com email and that 'staff:mcp — Access staff mortgage tools' is checked. Click 'Authorize access'. Note the reminder on this page: 'Access lasts for up to 1 day. You may need to sign in sooner after inactivity.'",
         "The tab closes automatically and ChatGPT displays 'Tinman AI connected' with a 'Try now' button. On the plugin page, '+ Connect' is now replaced by 'Settings' and 'Try in chat'.",
