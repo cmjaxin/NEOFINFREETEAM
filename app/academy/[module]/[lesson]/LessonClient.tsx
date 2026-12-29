@@ -216,6 +216,51 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
     else router.push('/academy')
   }
 
+  // Each prompt card sits under the step that uses it (lesson.prompt_steps).
+  const placed = (key: string) => lesson.prompt_steps?.[key] !== undefined
+
+  function leadCard() {
+    return lesson.lead_prompt ? <StepExtra block={{ type: 'prompt', ...lesson.lead_prompt }} accent={accent} /> : null
+  }
+
+  function mainCard() {
+    if (!lesson.prompt_template) return null
+    return (
+      <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', margin: '14px 0' }}>
+        <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Your Prompt</div>
+          <span style={{ fontSize: 14, fontWeight: 700, color: C.white, textAlign: 'right' }}>{lesson.prompt_label ?? 'Paste into Dot'}</span>
+        </div>
+        <div style={{ padding: '20px', fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC', lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word', maxHeight: 320, overflowY: 'auto' }}>
+          {lesson.prompt_template}
+        </div>
+        <div style={{ padding: '0 20px 20px' }}>
+          <CopyButton text={lesson.prompt_template} />
+        </div>
+      </div>
+    )
+  }
+
+  function extraCard(p: NonNullable<AcademyLesson['extra_prompts']>[number]) {
+    const card = (
+      <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', margin: '14px 0' }}>
+        <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, fontSize: 14, fontWeight: 800, color: C.white }}>{p.title}</div>
+        <div style={{ padding: 20, fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC', lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word', maxHeight: 320, overflowY: 'auto' }}>
+          {p.text}
+        </div>
+        <div style={{ padding: '0 20px 20px' }}>
+          <CopyButton text={p.text} />
+        </div>
+      </div>
+    )
+    return p.optional || p.by_hand ? (
+      <details key={p.title} style={{ margin: '14px 0' }}>
+        <summary style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', cursor: 'pointer' }}>{p.by_hand ? "Only if Dot can't set it up: " : 'Optional: '}{p.title}</summary>
+        {card}
+      </details>
+    ) : <div key={p.title}>{card}</div>
+  }
+
   return (
     <div style={{ minHeight: '100vh', background: C.bg, fontFamily: 'system-ui, -apple-system, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
@@ -389,11 +434,12 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                   const done = !!completedSteps[i]
                   const imgs: string[] = lesson.step_images?.[String(i)] ?? []
                   const blocks = lesson.step_blocks?.[String(i)] ?? []
+                  const hasCard = Object.values(lesson.prompt_steps ?? {}).includes(i)
                   return (
                     <div key={i} style={{
                       background: done ? 'rgba(22,163,74,0.06)' : 'transparent',
                       border: `1px solid ${done ? 'rgba(22,163,74,0.2)' : 'transparent'}`,
-                      borderRadius: 10, padding: done || imgs.length || blocks.length ? '12px 14px' : '4px 0',
+                      borderRadius: 10, padding: done || imgs.length || blocks.length || hasCard ? '12px 14px' : '4px 0',
                       transition: 'all 0.2s',
                     }}>
                       <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
@@ -412,7 +458,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                         >
                           {done ? '✓' : i + 1}
                         </button>
-                        <div style={{ flex: 1 }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
                           <p style={{
                             margin: 0, fontSize: 14.5, lineHeight: 1.7, whiteSpace: 'pre-line',
                             color: done ? 'rgba(255,255,255,0.3)' : C.text,
@@ -421,6 +467,10 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                           }}><Linked text={step} accent={accent} /></p>
                         </div>
                       </div>
+                      {lesson.prompt_steps?.lead === i && leadCard()}
+                      {lesson.prompt_steps?.main === i && mainCard()}
+                      {lesson.extra_prompts?.filter(p => lesson.prompt_steps?.[p.title] === i).map(extraCard)}
+                      {lesson.id === 'SETUP' && i === 3 && <PluginList accent={accent} />}
                       {imgs.length > 0 && (
                         <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
                           {imgs.map((src, j) => (
@@ -453,49 +503,10 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
 
             {lesson.sections?.filter(s => s.place === 'steps').map(s => <LessonSection key={s.anchor} section={s} accent={accent} />)}
 
-            {lesson.id === 'SETUP' && <PluginList accent={accent} />}
-
-            {lesson.lead_prompt && <StepExtra block={{ type: 'prompt', ...lesson.lead_prompt }} accent={accent} />}
-
-            {/* Prompt block */}
-            {lesson.prompt_template && (
-              <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
-                <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Your Prompt</div>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: C.white, textAlign: 'right' }}>{lesson.prompt_label ?? 'Paste into Dot'}</span>
-                </div>
-                <div style={{
-                  padding: '20px',
-                  fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC',
-                  lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word',
-                }}>
-                  {lesson.prompt_template}
-                </div>
-                <div style={{ padding: '0 20px 20px' }}>
-                  <CopyButton text={lesson.prompt_template} />
-                </div>
-              </div>
-            )}
-
-            {lesson.extra_prompts?.map(p => {
-              const card = (
-              <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
-                <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, fontSize: 14, fontWeight: 800, color: C.white }}>{p.title}</div>
-                <div style={{ padding: 20, fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace', fontSize: 13, color: '#A5B4FC', lineHeight: 1.75, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                  {p.text}
-                </div>
-                <div style={{ padding: '0 20px 20px' }}>
-                  <CopyButton text={p.text} />
-                </div>
-              </div>
-              )
-              return p.optional ? (
-                <details key={p.title} style={{ marginBottom: 24 }}>
-                  <summary style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', cursor: 'pointer', marginBottom: 12 }}>Optional: {p.title}</summary>
-                  {card}
-                </details>
-              ) : <div key={p.title}>{card}</div>
-            })}
+            {/* Prompts that do not belong to a step */}
+            {!placed('lead') && leadCard()}
+            {!placed('main') && mainCard()}
+            {lesson.extra_prompts?.filter(p => !placed(p.title)).map(extraCard)}
 
             {lesson.example_output && <ExampleBox title={lesson.example_output.title} text={lesson.example_output.text} />}
 

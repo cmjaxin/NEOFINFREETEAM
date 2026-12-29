@@ -55,7 +55,9 @@ export interface AcademyLesson {
   step_images?: Record<string, string[]>
   prompt_template: string
   prompt_label?: string
-  extra_prompts?: { title: string; text: string; optional?: boolean }[]
+  extra_prompts?: { title: string; text: string; optional?: boolean; by_hand?: boolean }[]
+  /** Step index (0-based) each prompt card sits under, keyed by 'main', 'lead' or the card title. */
+  prompt_steps?: Record<string, number>
   expected_files: string[]
   exercise: string
   safety: string
