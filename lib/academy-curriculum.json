@@ -472,44 +472,41 @@
       "id": "TINMAN",
       "module": 2,
       "position": 3,
-      "title": "Write a Preapproval Letter With Tinman",
+      "title": "Preapproval Letters With Tinman",
       "slug": "tinman-preapproval-letter",
       "estimated_minutes": 30,
       "required": true,
       "module_slug": "week-2-inbox",
-      "objective": "Draft a preapproval letter with the Tinman plugin and verify it line by line.",
-      "concept": "AI drafts from the source system. You are the accuracy check.",
-      "why": "It is a quick win: a letter you write often, drafted faster, checked by you.",
+      "objective": "Connect Tinman and learn the safe way to create preapproval letters, using the lessons in the Tinman AI module.",
+      "concept": "The full instructions live in the Tinman AI module. Do these two lessons now.",
+      "why": "A letter you write often is a quick win, as long as you check it before it goes anywhere.",
       "steps": [
-        "Sign in to ChatGPT with your NEO company account and open the Tinman plugin you installed on the setup call. Full plugin instructions are coming soon.",
-        "Pick one real file that is ready for a preapproval letter.",
-        "Copy the prompt below and paste it in.",
-        "Check every number, name, date and condition in the draft against Tinman.",
-        "Fix anything that does not match, then send the letter yourself through your normal process."
+        "Do T01, 'Install and Connect Tinman AI + Your First File Review', in the Tinman AI module.",
+        "Do T04, 'Create Preapprovals by Just Asking Dot'. T04 builds on T02 (guardrails) and T03, so read T02 first. For practice, stop at the confirmation step and reply 'NO'."
       ],
-      "prompt_template": "Using Tinman, draft the preapproval letter for [file]. Use only what is in Tinman. Mark anything missing as [CONFIRM: ____]. List every payment, amount, rate, date and condition with where you found it, so I can check each one. Do not send it or change anything.",
-      "exercise": "Draft one real letter and check it against Tinman before it goes anywhere.",
-      "safety": "Check every payment and letter against its source before it goes out. Only work on your own files, using company-approved tools.",
+      "prompt_template": "",
+      "exercise": "Open T01, then T04. Do not send a letter as practice.",
+      "safety": "Never reply 'YES' to a preapproval confirmation as practice. It may email the borrower right away.",
       "checklist": [
         {
           "key": "letter_drafted",
-          "label": "Drafted one preapproval letter",
+          "label": "Completed T01 and connected Tinman",
           "required": true
         },
         {
           "key": "figures_checked",
-          "label": "Every figure and condition checked against Tinman",
+          "label": "Completed T04 practice without sending a letter",
           "required": true
         }
       ],
-      "troubleshooting": "If the plugin is missing or blocked, tell your instructor. Write the letter your normal way.",
+      "troubleshooting": "If Tinman is missing or blocked, follow the troubleshooting in T01.",
       "prerequisites": [],
       "video_url": null,
       "video_brief": "",
       "expected_files": [],
       "step_images": {},
       "extra_prompts": [],
-      "done_when": "Done when one letter is drafted and every figure matches Tinman."
+      "done_when": "Done when Tinman is connected and you have practiced T04 without sending a letter."
     },
     {
       "id": "N05",
@@ -584,7 +581,7 @@
         "Open Dot with your approved email access or your pipeline sheet in Drive. Copy the prompt below and paste it in. It finds anyone who said they wanted to reconnect in January or after the holidays.",
         "Check at least 2 results against the actual email or note. Confirm the date they said it and that you have not already followed up.",
         "Save the list to your pipeline sheet in Drive. Skip anyone who has opted out, has not given permission, was contacted recently or already replied.",
-        "Read each draft, edit it to sound like you, and send the ones you approve.",
+        "Read each draft, edit it to sound like you, and send the ones you approve.\n\nTinman AI note: If any reactivated contact already has an active or prior loan number in Tinman, run a quick read-only Tinman snapshot (T03) before sending your reconnect email so you know their exact file status, recent communications, and missing items — without ever pasting borrower PII into outside tools.",
         "On Friday, run the scoreboard prompt: hours saved, past clients contacted and Realtor conversations, compared with your setup call baseline."
       ],
       "prompt_template": "I want to find my January reactivation opportunities. Look through the records I've provided and find anyone who explicitly said they wanted to reconnect in January or after the holidays — in messages or notes from September 1 through December 31 of last year.\n\nFor each person, tell me:\n- Their name and record\n- What they actually said (the specific message or note)\n- When they said it\n- When I last contacted them\n- Whether they're opted in to follow-up\n\nRemove from the list:\n- Anyone who has opted out\n- Anyone I've already followed up with since they made the request\n- Anyone where the timing is vague ('sometime next year' doesn't count)\n- Duplicates — use the most recent record\n\nFor the people who qualify, draft a short, warm reconnect message in my voice. No rate predictions, no payment comparisons, no savings claims. One simple question to open the conversation.\n\nAnything you're not sure about — flag it separately so I can decide. Draft only. I send.\n\nRECORDS TO REVIEW (paste your pipeline sheet rows or approved records, or write 'Search my connected Outlook Email from Sept 1 to Dec 31'): [paste here]",
@@ -798,7 +795,7 @@
       "steps": [
         "Open Dot and start a new conversation. Paste today's calendar events, any urgent emails and your commitment tracker.",
         "Copy the prompt below and paste it into Dot. Review the top 3 priorities it surfaces and check at least 2 of them against your actual sources to make sure they're right.",
-        "Once the manual test looks right, go to ChatGPT > Scheduled > New task. Paste the 'Scheduled Morning Brief' prompt (the second prompt card below), not the manual one. Set weekdays at 7:30 AM, delivered in ChatGPT.",
+        "Once the manual test looks right, go to ChatGPT > Scheduled > New task. Paste the 'Scheduled Morning Brief' prompt (the second prompt card below), not the manual one. Set weekdays at 7:30 AM, delivered in ChatGPT.\n\nTinman AI note: After you connect Tinman AI (module T01–T08), pair this morning brief with the Weekday Morning 'Loan Files Needing Attention' prompt (T08) to pull live roadblocks and missing documents directly from Tinman — run it as a quick 1-click manual paste (or via a scheduled reminder) because Better's Okta authorization lasts up to 1 day.",
         "Review the first scheduled run. If a source wasn't available, the brief should say 'Unavailable' — not show zeros or invented data. That's the right behavior.",
         "Write down this task in your Task Register: what it does, where it gets its data, when it runs, and how to stop it.",
         "Make sure your email assistant and morning brief are not doing the same work twice. The brief summarizes; the email assistant drafts.",
@@ -1083,7 +1080,7 @@
       "concept": "Anything that runs on its own needs one owner, a way to stop it and a weekly check. A failure should be reported, never silently retried.",
       "why": "Automation without oversight creates risk. Today you build the guardrails — a security review, failure handling, and single-owner rules — that keep your AI system reliable as it grows.",
       "steps": [
-        "Before scheduling any automation, answer these 5 questions: Does it repeat on a regular schedule? What data does it need and can Dot actually access it each time? What happens if it fails? Who is the owner? Does it fetch fresh data or use stale data? (Enterprise guardrails: keep active scheduled tasks under the 15-task limit, max frequency is once per hour, and remember scheduled tasks cannot read files stored inside a ChatGPT Project.)",
+        "Before scheduling any automation, answer these 5 questions: Does it repeat on a regular schedule? What data does it need and can Dot actually access it each time? What happens if it fails? Who is the owner? Does it fetch fresh data or use stale data? (Enterprise guardrails: keep active scheduled tasks under the 15-task limit, max frequency is once per hour, and remember scheduled tasks cannot read files stored inside a ChatGPT Project.)\n\nTinman AI note: Better's Okta authorization for Tinman lasts up to 1 day (and may expire sooner after inactivity), so unattended scheduled Tinman runs will likely fail after expiry unless you have reconnected that day. Default to a 1-click manual morning run or a scheduled reminder (see T08), keep prompts self-contained (never rely on Project files), and audit active schedules each Monday (Enterprise Dots billing begins January 14, 2027).",
         "Copy the 'Weekly automation health check' prompt below and run it in Dot to test your Monday weekly review. Test it once by withholding a source and confirming Dot reports the gap honestly rather than inventing data. Once it works manually, you can schedule it for Mondays at 8 AM in ChatGPT > Scheduled. On the first scheduled run, check that it actually saw your task list and run history; if it says it cannot see them, keep the Monday review manual and check Scheduled yourself.",
         "Save your Rulebook, directives, and task list in your company-approved storage. Include version numbers and the date each was last reviewed.",
         "Every Monday, review the health check output so missed, failed, paused, or stale scheduled tasks are caught within 7 days.",
@@ -1964,7 +1961,7 @@
       "steps": [
         "Open Dot and paste a snapshot of your pipeline from your MA Dashboard or Tinman (record IDs, stages, owners, last activity and open promises), or use mock records P-201 and P-202. Never treat an expected closing as a funding.",
         "Copy the prompt below and paste it into Dot. Ask it to find anything overdue, stalled, or missing a next step. Compare at least 2 results against your actual source to confirm they're right.",
-        "For each issue, Dot drafts a short internal check-in or a neutral client update for your review. It never decides what should happen with a loan — that's always you.",
+        "For each issue, Dot drafts a short internal check-in or a neutral client update for your review. It never decides what should happen with a loan — that's always you.\n\nTinman AI note: When reviewing active loans with the Tinman AI plugin, remember that Tinman CANNOT create tasks inside Tinman. Have Dot pull your active file roadblocks and missing documents, then output a clean manual task list (loan number, borrower name, task, owner, due date) for you to enter into Tinman or BNTouch yourself.",
         "Use the prompt below to prepare appointment confirmations. Dot can offer 3 available time slots from your calendar — it never books or reserves a slot on its own.",
         "After a meeting, paste your notes into Dot and ask it to pull out every commitment made: who promised what, by when. If a due date wasn't agreed on in the meeting, Dot flags it rather than inventing one.",
         "To spot stalled files, look at last activity date, open tasks, and conversation history. Don't use application status, % completed, or pre-approval fields — those don't tell you if someone needs a follow-up."

@@ -354,6 +354,13 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               <a href="/academy/neo-starter-file.md" download style={{ display: 'inline-block', marginBottom: 24, color: accent, fontWeight: 800, fontSize: 14 }}>⬇ Download the NEO starter file</a>
             )}
 
+            {lesson.id === 'TINMAN' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 32 }}>
+                <Link href="/academy/tinman-ai/install-and-connect-tinman-ai" style={{ color: accent, fontWeight: 800, fontSize: 14 }}>→ Open T01: Install and Connect Tinman AI</Link>
+                <Link href="/academy/tinman-ai/create-preapprovals-by-just-asking-dot" style={{ color: accent, fontWeight: 800, fontSize: 14 }}>→ Open T04: Create Preapprovals by Just Asking Dot</Link>
+              </div>
+            )}
+
             {/* Prompt block */}
             {lesson.prompt_template && (
               <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
