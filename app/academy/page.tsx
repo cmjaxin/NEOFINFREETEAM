@@ -11,7 +11,7 @@ const C = {
 const WEEK_THEME = [
   { accent: '#5BCBF5', bg: 'linear-gradient(135deg,#0A2540 0%,#0F3460 100%)', badge: 'Setup', icon: '🔑' },
   { accent: '#5BCBF5', bg: 'linear-gradient(135deg,#0A2540 0%,#0F3460 100%)', badge: 'Week 1', icon: '🤖' },
-  { accent: '#818CF8', bg: 'linear-gradient(135deg,#1E1B4B 0%,#312E81 100%)', badge: 'Week 2', icon: '📥' },
+  { accent: '#818CF8', bg: 'linear-gradient(135deg,#1E1B4B 0%,#312E81 100%)', badge: 'Week 2', icon: '🗂️' },
   { accent: '#34D399', bg: 'linear-gradient(135deg,#064E3B 0%,#065F46 100%)', badge: 'Week 3', icon: '📈' },
   { accent: '#5BCBF5', bg: 'linear-gradient(135deg,#0A2540 0%,#0F3460 100%)', badge: 'Week 4', icon: '☀️' },
   { accent: '#818CF8', bg: 'linear-gradient(135deg,#1E1B4B 0%,#312E81 100%)', badge: 'Week 5', icon: '🤝' },

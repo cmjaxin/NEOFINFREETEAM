@@ -10,7 +10,8 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
   const mod = getModule(moduleSlug)
   if (!lesson || !mod) {
     // Old links from before lessons moved weeks
-    const moved = lessons.find(l => l.slug === lessonSlug)
+    const slug = lessonSlug === 'tinman-preapproval-letter' ? 'install-and-connect-tinman-ai' : lessonSlug
+    const moved = lessons.find(l => l.slug === slug)
     if (moved) redirect(`/academy/${moved.module_slug}/${moved.slug}`)
     notFound()
   }
