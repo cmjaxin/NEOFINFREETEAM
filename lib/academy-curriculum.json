@@ -193,7 +193,6 @@
           "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step04-01.png"
         ],
         "4": [
-          "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step05-01.png",
           "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step05-02.png",
           "/academy/screenshots/meet-your-ai-employee-and-master-rulebook-step05-03.png"
         ]
@@ -2197,9 +2196,6 @@
         "0": [
           "/academy/screenshots/automate-tinman-workflows-with-dot-step01-01.png"
         ],
-        "1": [
-          "/academy/screenshots/automate-tinman-workflows-with-dot-step02-01.png"
-        ],
         "2": [
           "/academy/screenshots/automate-tinman-workflows-with-dot-step03-01.png"
         ]
@@ -2220,7 +2216,6 @@
       ],
       "step_image_alts": {
         "/academy/screenshots/automate-tinman-workflows-with-dot-step01-01.png": "Dot message box with Workflow 1 (Weekday Morning Brief) prompt pasted",
-        "/academy/screenshots/automate-tinman-workflows-with-dot-step02-01.png": "ChatGPT Schedule a task dialog with the Morning Brief routine and weekday 7:30 AM schedule",
         "/academy/screenshots/automate-tinman-workflows-with-dot-step03-01.png": "Dot message box with Workflow 2 (Weekly Monday Pipeline Review) prompt pasted"
       },
       "example_output": {
