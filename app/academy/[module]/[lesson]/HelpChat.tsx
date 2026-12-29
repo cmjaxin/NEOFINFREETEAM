@@ -88,7 +88,7 @@ export default function HelpChat({ lessonId, lessonTitle }: { lessonId: string; 
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit() } }}
             placeholder="Type your question"
             aria-label="Your question"
-            maxLength={2000}
+            maxLength={1000}
             rows={2}
             style={{ flex: 1, resize: 'none', background: '#111827', color: '#fff', border: '1px solid #1F2937', borderRadius: 10, padding: '9px 11px', fontSize: 16, fontFamily: 'inherit' }}
           />

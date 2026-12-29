@@ -1,8 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { lessons, modules, type AcademyLesson } from './academy'
 
-export const HELP_DAILY_LIMIT = 40
-export const HELP_MAX_QUESTION = 2000
+export const HELP_DAILY_LIMIT = 20
+export const HELP_MAX_QUESTION = 1000
 
 export type HelpMessage = { role: 'user' | 'assistant'; content: string }
 
@@ -23,9 +23,9 @@ export function cleanHistory(input: unknown): HelpMessage[] | null {
     const role = m?.role
     const content = typeof m?.content === 'string' ? m.content.trim() : ''
     if ((role !== 'user' && role !== 'assistant') || !content) return null
-    msgs.push({ role, content: redact(content.slice(0, role === 'user' ? HELP_MAX_QUESTION : 6000)) })
+    msgs.push({ role, content: redact(content.slice(0, HELP_MAX_QUESTION)) })
   }
-  const recent = msgs.slice(-9)
+  const recent = msgs.slice(-5)
   while (recent.length && recent[0].role !== 'user') recent.shift()
   return recent.length && recent[recent.length - 1].role === 'user' ? recent : null
 }
@@ -50,7 +50,7 @@ export function buildSystemPrompt(lesson: AcademyLesson): string {
   const outline = modules.map(m =>
     `${m.title}\n` + lessons.filter(l => l.module_slug === m.slug)
       .sort((a, b) => a.position - b.position)
-      .map(l => `- ${l.title}: ${l.objective}`).join('\n')
+      .map(l => `- ${l.title}`).join('\n')
   ).join('\n\n')
 
   return `You are the help assistant inside NEO AI Academy, a course that teaches mortgage advisors to use ChatGPT and a "Dot" assistant. The advisor is on the lesson below and is probably stuck. Many are not technical.
@@ -75,9 +75,10 @@ export async function askHelper(lesson: AcademyLesson, messages: HelpMessage[]):
   const client = new Anthropic({ timeout: 25_000, maxRetries: 1 })
   const response = await client.messages.create({
     model: 'claude-haiku-5-5',
-    max_tokens: 4000,
+    max_tokens: 500,
+    thinking: { type: 'disabled' },
     output_config: { effort: 'low' },
-    system: [{ type: 'text', text: buildSystemPrompt(lesson), cache_control: { type: 'ephemeral' } }],
+    system: buildSystemPrompt(lesson),
     messages,
   })
 
