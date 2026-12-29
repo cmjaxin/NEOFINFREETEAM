@@ -267,7 +267,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
                         </button>
                         <div style={{ flex: 1 }}>
                           <p style={{
-                            margin: 0, fontSize: 14.5, lineHeight: 1.7,
+                            margin: 0, fontSize: 14.5, lineHeight: 1.7, whiteSpace: 'pre-line',
                             color: done ? 'rgba(255,255,255,0.3)' : C.text,
                             textDecoration: done ? 'line-through' : 'none',
                             transition: 'color 0.2s',
@@ -304,7 +304,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
               <div style={{ background: '#060F1A', border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', marginBottom: 36 }}>
                 <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ fontSize: 11, fontWeight: 800, color: accent, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Your Prompt</div>
-                  <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>Paste into Dot</span>
+                  <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>{lesson.prompt_label ?? 'Paste into Dot'}</span>
                 </div>
                 <div style={{
                   padding: '20px',
@@ -335,7 +335,7 @@ export default function LessonClient({ lesson, mod, moduleLessons, completedIds:
             {lesson.exercise && (
               <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 12, padding: '18px 20px', marginBottom: 28 }}>
                 <div style={{ fontSize: 10, fontWeight: 800, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Practice</div>
-                <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65 }}>{lesson.exercise}</p>
+                <p style={{ margin: 0, fontSize: 14.5, color: C.text, lineHeight: 1.65, whiteSpace: 'pre-line' }}>{lesson.exercise}</p>
               </div>
             )}
 
