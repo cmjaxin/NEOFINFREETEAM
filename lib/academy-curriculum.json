@@ -2435,7 +2435,7 @@
         "Keep actual results separate from forecasts. Use your MA Dashboard numbers if you have them."
       ],
       "prompt_template": "Analyze this approved aggregate or de-identified weekly data [provide] for [current period] and [comparison period]. State metric definitions, coverage and source/date. Deduplicate by approved IDs if applicable and report exclusions/missing data, not invented zeros. Report new leads, eligible follow-ups due/completed and completion rate (completed/due), appointments held, referral conversations and verified pipeline stage counts/fundings if supplied. Compare same-length periods; calculate change in counts and rate percentage points; show numerator/denominator, math and rounding. No inference of loan qualification or consumer demographics. Reconcile key totals to source, flag discrepancies, and suggest 3 business actions grounded in verified data. Give a simple table and a row suitable for my private trend log. Draft/read-only, do not modify original files or publish. Mark estimates and limitations.",
-      "exercise": "Sample Data (Fictional — for Bonus Labs 5 & 8):\n• Week A (Dec 1–7): New leads = 9 | Eligible follow-ups due = 15 | Follow-ups completed = 12 | Appointments held = 4 | Referral conversations = 3 | Funded loans = 1\n• Week B (Dec 8–14): New leads = 11 | Eligible follow-ups due = 18 | Follow-ups completed = 15 | Appointments held = 6 | Referral conversations = 5 | Funded loans = 2\n(Check math: Week A completion = 12/15 = 80.0%; Week B completion = 15/18 = 83.3%; change = +3.3 percentage points.)\n\nUse the sample Week A and Week B data above. Verify the completion rate calculation manually (12/15 = 80% and 15/18 = 83.3%) and confirm the AI shows the numerator and denominator.",
+      "exercise": "Sample Data (Fictional — for Bonus Lab 5):\n• Week A (Dec 1–7): New leads = 9 | Eligible follow-ups due = 15 | Follow-ups completed = 12 | Appointments held = 4 | Referral conversations = 3 | Funded loans = 1\n• Week B (Dec 8–14): New leads = 11 | Eligible follow-ups due = 18 | Follow-ups completed = 15 | Appointments held = 6 | Referral conversations = 5 | Funded loans = 2\n(Check math: Week A completion = 12/15 = 80.0%; Week B completion = 15/18 = 83.3%; change = +3.3 percentage points.)\n\nUse the sample Week A and Week B data above. Verify the completion rate calculation manually (12/15 = 80% and 15/18 = 83.3%) and confirm the AI shows the numerator and denominator.",
       "safety": "Never invent missing values or lending outcomes. Record gaps honestly.",
       "checklist": [
         {
@@ -2550,53 +2550,9 @@
       }
     },
     {
-      "id": "B08",
-      "module": 8,
-      "position": 8,
-      "title": "Documents, Spreadsheets and Presentations",
-      "slug": "documents-spreadsheets-and-presentations",
-      "estimated_minutes": 30,
-      "required": false,
-      "module_slug": "bonus-labs",
-      "objective": "Produce a one-page summary, a clean data table, and a 5-slide presentation outline from your business data.",
-      "concept": "AI-produced documents, tables and presentations are starting points. Every total must reconcile to source data, every claim must cite its source, and every output must be human-reviewed before sharing externally.",
-      "why": "Half-finished documents slow everyone down. Learning to produce a clean one-pager, structured table and presentation outline from AI — with verified numbers — saves hours of formatting and rework.",
-      "steps": [
-        "Open Dot. Paste in your data or the mock data from Bonus Lab 5. Attach any approved files if that feature is available.",
-        "Copy the prompt below and paste it in. Ask for the one-pager, table, and presentation outline.",
-        "Verify every total against your source numbers. Each row in the table should have a source and date. Export only to your approved company storage."
-      ],
-      "prompt_template": "Using this approved mock or public input [provide], create (1) one-page plain-language summary, (2) clean table with metric definitions, source and date, calculated totals and assumptions if applicable, (3) five-slide presentation outline with one clear point per slide. Separate estimates, check numbers and cite sources. If file creation is available, offer editable files for review; otherwise return copy-ready text/table. Do not fabricate values, make loan decisions, use restricted records, or share/publish externally.",
-      "exercise": "Using the sample data from Bonus Lab 05, create a one-page summary, structured table and five-slide presentation outline. Verify all totals reconcile to source.\n\nSample Data (from Bonus Lab 5): Week A (Dec 1–7): 9 leads, 12/15 follow-ups completed (80.0%), 4 appointments, 3 referral convos, 1 funded. Week B (Dec 8–14): 11 leads, 15/18 follow-ups completed (83.3%), 6 appointments, 5 referral convos, 2 funded.",
-      "safety": "Do not fabricate values or use restricted records. Export only to approved storage. No external sharing without review.",
-      "checklist": [
-        {
-          "key": "totals_reconciled",
-          "label": "All totals reconcile to source data",
-          "required": true
-        },
-        {
-          "key": "claims_cited",
-          "label": "Every critical claim has a source citation",
-          "required": true
-        }
-      ],
-      "troubleshooting": "If file generation isn't available, return copy-ready text/table that can be pasted into your preferred app.",
-      "prerequisites": [],
-      "video_url": null,
-      "video_brief": "",
-      "expected_files": [],
-      "step_images": {},
-      "done_when": "Done when every total matches the source.",
-      "intro": "**In this lesson**\n\n- **What you'll build:** A one-page summary, a clean data table and a five-slide presentation outline.\n- **What Dot does for you:** Turns your business data into all three documents and tracks where each number came from.\n- **What you do:** Paste 1 prompt with your data and review.\n- **What changes in your day:** You can turn the same data into meeting materials whenever you need them.\n- **Time:** About 30 minutes.",
-      "prompt_steps": {
-        "main": 1
-      }
-    },
-    {
       "id": "B09",
       "module": 8,
-      "position": 9,
+      "position": 8,
       "title": "Advanced Integrations and Automation Reliability",
       "slug": "advanced-integrations-and-automation-reliability",
       "estimated_minutes": 30,
