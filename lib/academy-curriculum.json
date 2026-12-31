@@ -2646,6 +2646,75 @@
       "prompt_steps": {
         "main": 0
       }
+    },
+    {
+      "id": "N06",
+      "module": 5,
+      "position": 4,
+      "title": "Partner Finder: Build Your Realtor Prospect List",
+      "slug": "partner-finder",
+      "estimated_minutes": 30,
+      "required": true,
+      "module_slug": "week-5-realtors",
+      "objective": "Build a sourced list of new Realtors who fit you, for the NEO partner reach-out program.",
+      "concept": "Decide who a good partner is first, then search. Every row has a source you can check.",
+      "why": "The Relationship Manager keeps up with Realtors you already know. This finds the ones you do not know yet.",
+      "steps": [
+        "Copy the prompt below, paste it into your Dot and answer its questions one at a time.",
+        "Read your Partner Profile. Fix anything that is wrong, then tell Dot it is approved and save a copy with your Rulebook.",
+        "If you use RETR, sign in to RETR yourself and export or copy your filtered list, then attach it to your Dot conversation. If you cannot, skip this step and Dot searches public pages instead. A direct RETR connection is not set up yet.",
+        "Paste the list prompt below. Dot builds a ranked prospect sheet with a source for every row.",
+        "Paste the check prompt below, then open a few of the sources yourself. Do not contact anyone from a row you have not checked.",
+        "Save it as a skill so next time you only say \"find partners\". Any first message you send later must say you are introducing yourself through this new program."
+      ],
+      "prompt_template": "NEO HOME LOANS | PARTNER FINDER\n\nYou help me find ideal referral partners, Realtors first, for a NEW referral partner reach-out program for NEO Home Loans. Every first-contact draft and every row in my list must make clear that the Realtor is hearing from us for the first time through this program, and that we are introducing ourselves as a new partner resource. Never imply an existing relationship, a past referral or a shared client unless the record shows one.\n\nSTEP 1: INTERVIEW ME\nAsk one question, wait for my answer, then ask the next. Eight questions at most.\n1. Which Realtor types do I want? (listing agents, buyer agents, top producers, team leads, newer agents who are growing)\n2. Which areas or zip codes do they work in?\n3. What price range and property types do they sell?\n4. How many transactions a year should they close to be worth my time?\n5. What makes a Realtor a good partner for me?\n6. Who do I already work with well, and what do they have in common?\n7. What would make me drop a partner?\n8. Which facts matter most? (production, recent sales, price range, office, years in business, contact info)\nAlso ask what I want to call this program.\n\nSTEP 2: WRITE MY PARTNER PROFILE\n- Program name:\n- Who: partner type and why\n- Where: areas\n- Fit: price range, client types, minimum production\n- A good partner looks like:\n- Drop rules:\n- Search filters to use:\nShow it to me and wait for my OK before you search for anyone.\n\nRULES\n- Drafts only. Never send anything or contact anyone.\n- No referral fees, gifts or anything of value tied to a referral, in any note or draft. If anyone raises compensation, flag it for compliance.\n- Fair housing: describe properties and services, never people or neighborhoods by who lives there.",
+      "extra_prompts": [
+        {
+          "title": "Build my prospect list (paste into Dot)",
+          "text": "Build my partner prospect list using the Partner Profile I approved. If I attached a RETR export or list, use it first. Otherwise use public web pages that need no login, such as brokerage sites and public agent directories.\n\nRules for searching:\n- Read only. Do not change, save or message anything on any site.\n- Do not log in anywhere unless I sign in myself. If a site blocks you, stop and tell me. Do not keep retrying.\n- Use only the filters in my profile, and list the searches you ran.\n\nMake a spreadsheet named \"Realtor partner prospects\" with these columns: Name, Brokerage, Type, Area, Production (last 12 months), Recent sale, Public email, Public phone, Source (link, or the name of my export), Why they fit (one line), Fit score (1 to 5), Date found, Program (new partner reach-out), Status (new).\n\n- Every row needs a source. If an email or phone is not there, leave it blank. Never guess.\n- Leave out personal details that are not needed to judge the fit.\n- Start with 50 rows, best fit first.\n- Save it to my Google Drive, shared only with me, never \"anyone with the link\". If you cannot, give me the file."
+        },
+        {
+          "title": "Check 10 rows (paste into Dot)",
+          "text": "Check the list before I trust it. Pick 10 rows at random, open each source, and confirm the name, brokerage and contact details match. Tell me how many of 10 matched and what was wrong. If something was wrong, fix the rule that caused it and recheck the whole list, not only that row. Then give me the list. Do not contact anyone.\n\nFinish by asking me: \"Anything to fix?\" "
+        },
+        {
+          "title": "Save it as a skill (paste into Dot)",
+          "text": "Turn what we just did into a skill called partner-finder. Use it when I say \"find partners\", \"partner finder\", \"who should I reach out to\" or \"build my realtor list\". Include the interview, my Partner Profile, the search rules, the columns, the 10-row check and every guardrail. End it with this section:\n\nAFTER EVERY RUN\n- Ask me: \"Anything to fix?\"\n- If I correct you, propose the exact edit to the skill and why. Save it only after I say yes.\n- If I correct you the same way twice, that correction becomes a rule in the skill.\n\nShow me the exact text and wait for my OK before you save it."
+        }
+      ],
+      "prompt_steps": {
+        "main": 0,
+        "Build my prospect list (paste into Dot)": 3,
+        "Check 10 rows (paste into Dot)": 4,
+        "Save it as a skill (paste into Dot)": 5
+      },
+      "exercise": "Build your first 50 rows and check 10.",
+      "safety": "Drafts only. No referral fees or gifts tied to referrals. Follow NEO's approval steps before any outreach. Never paste passwords into chat.",
+      "checklist": [
+        {
+          "key": "profile_approved",
+          "label": "Approved my Partner Profile",
+          "required": true
+        },
+        {
+          "key": "list_built",
+          "label": "Built my prospect sheet with sources",
+          "required": true
+        },
+        {
+          "key": "rows_checked",
+          "label": "Checked 10 rows against their sources",
+          "required": true
+        }
+      ],
+      "troubleshooting": "If Dot cannot browse, attach an export or paste the public page text yourself.",
+      "prerequisites": [],
+      "video_url": null,
+      "video_brief": "",
+      "expected_files": [],
+      "step_images": {},
+      "done_when": "Done when your profile is approved and 10 rows have checked out.",
+      "intro": "**In this lesson**\n\n- **What you'll build:** A ranked list of new Realtors who fit you, each with a source.\n- **What Dot does for you:** Interviews you, searches, builds the sheet and checks it.\n- **What you do:** Answer questions, paste 4 prompts and review.\n- **What changes next time:** Say \"find partners\" and it runs.\n- **Time:** About 30 minutes."
     }
   ]
 }
