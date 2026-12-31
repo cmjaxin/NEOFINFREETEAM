@@ -17,6 +17,7 @@ export type StepBlock =
   | { type: 'image'; src: string; alt: string }
   | { type: 'text'; text: string }
   | { type: 'plugins' }
+  | { type: 'apps' }
   | { type: 'prompt' | 'example' | 'note'; title: string; text: string }
 
 export const PLUGINS = [
@@ -28,6 +29,19 @@ export const PLUGINS = [
   { name: "Second Mortgage Master", url: 'https://chatgpt.com/plugins/Plugin_e75c92427b5c8191810abadf1e389ab4' },
   { name: "NEO Medical Professional Guideline Assistant", url: 'https://chatgpt.com/plugins/Plugin_80b1a284bc5881918e1ab75274f2f7ac' },
   { name: "Flyhomes Buy Before You Sell", url: 'https://chatgpt.com/plugins/Plugin_32446e5752148191b91fe6af968589a3' },
+]
+
+export const APPS = [
+  { name: 'Microsoft OneDrive and SharePoint', find: 'SharePoint', why: 'Company files and templates live here. Dot can find a document instead of you hunting for it.' },
+  { name: 'Microsoft OneNote', find: 'OneNote', why: 'Meeting and call notes hold promises you made. Dot can pull them into your follow-ups.' },
+  { name: 'Microsoft Teams', find: 'Teams', why: 'Requests from your team get buried in chat. Dot can catch what is waiting on you.' },
+  { name: 'Dropbox', find: 'Dropbox', why: 'Dot can find flyers, forms and client-ready files you keep there.' },
+  { name: 'Box', find: 'Box', why: 'Dot can find shared documents you keep there.' },
+  { name: 'Slack', find: 'Slack', why: 'Dot can catch questions and commitments from your channels.' },
+  { name: 'Zoom', find: 'Zoom', why: 'Meeting summaries and transcripts become follow-ups without retyping.' },
+  { name: 'Calendly', find: 'Calendly', why: 'Dot can see who booked with you and prepare you for the meeting.' },
+  { name: 'DocuSign', find: 'DocuSign', why: 'Dot can see what is still waiting on a signature.' },
+  { name: 'Canva', find: 'Canva', why: 'Dot can start flyers and social posts from your brand designs.' },
 ]
 
 export const TINMAN_PLUGIN = { name: 'Tinman AI (connect in Week 2, Lesson 1)', url: 'https://chatgpt.com/plugins/plugin_asdk_app_6aff9090b25c8191ba88b5ae97b04ef2' }

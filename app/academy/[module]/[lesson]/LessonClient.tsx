@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { PLUGINS, PLUGIN_HOWTO, TINMAN_PLUGIN, overview } from '@/lib/academy'
+import { APPS, PLUGINS, PLUGIN_HOWTO, TINMAN_PLUGIN, overview } from '@/lib/academy'
 import type { AcademyLesson, AcademyModule, StepBlock } from '@/lib/academy'
 import Link from 'next/link'
 import HelpChat from './HelpChat'
@@ -136,6 +136,27 @@ function PluginList({ accent }: { accent: string }) {
   )
 }
 
+function AppList({ accent }: { accent: string }) {
+  return (
+    <div style={{ margin: '14px 0' }}>
+      {APPS.map(a => (
+        <details key={a.name} style={{ border: `1px solid ${C.cardBorder}`, background: C.card, borderRadius: 10, padding: '10px 16px', marginBottom: 8 }}>
+          <summary style={{ cursor: 'pointer', fontSize: 14, fontWeight: 800, color: accent }}>{a.name}</summary>
+          <div style={{ fontSize: 14, color: C.text, lineHeight: 1.7, marginTop: 10 }}>
+            <strong>Why connect it:</strong> {a.why}
+            <ol style={{ margin: '8px 0 12px', paddingLeft: 20 }}>
+              <li>In ChatGPT, go to Settings &gt; Plugins (or Apps) and search for {a.find}.</li>
+              <li>Click Install plugin or + Connect, then sign in with your work account.</li>
+              <li>Open your Dot and paste the test below.</li>
+            </ol>
+            <CopyButton text={`Use ${a.find} and list my 3 most recent items. Only read. Do not change, send, share or delete anything.`} />
+          </div>
+        </details>
+      ))}
+    </div>
+  )
+}
+
 function StepExtra({ block, accent }: { block: StepBlock; accent: string }) {
   if (block.type === 'image') return (
     <a href={block.src} target="_blank" rel="noopener noreferrer" style={{ display: 'block', marginTop: 14 }}>
@@ -144,6 +165,7 @@ function StepExtra({ block, accent }: { block: StepBlock; accent: string }) {
     </a>
   )
   if (block.type === 'plugins') return <PluginList accent={accent} />
+  if (block.type === 'apps') return <AppList accent={accent} />
   if (block.type === 'text') return <p style={{ fontSize: 14.5, lineHeight: 1.7, color: C.text, whiteSpace: 'pre-line' }}>{block.text}</p>
   if (block.type === 'example') return <ExampleBox title={block.title} text={block.text} />
   if (block.type === 'note') return (
